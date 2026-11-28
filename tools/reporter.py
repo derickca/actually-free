@@ -73,7 +73,7 @@ checks stand quarantined is the machine-readable record
 beside this file, tools/quarantine.json; docs/E2E.md names
 the same record, so the prose and the sender cannot drift.
 The skipped counts stand in a small state file (default
-~/.actually-free/quarantine-state.json, overridden by
+~/standing/actually-free/quarantine-state.json, overridden by
 AF_QUARANTINE_STATE_FILE), advanced once per finish per
 quarantined check. When nothing stands quarantined the
 block stands in the report as an empty list, never omitted.
@@ -190,7 +190,8 @@ def read_quarantine_record(file=QUARANTINE_FILE):
 
 
 def _default_state_file():
-    return Path(os.path.expanduser("~/.actually-free/quarantine-state.json"))
+    return Path(os.path.expanduser(
+        "~/standing/actually-free/quarantine-state.json"))
 
 
 class RunReporter:

@@ -28,7 +28,7 @@ Standing notes:
   sign-in.
 - The public-readiness guard (tools/check-public-readiness.py)
   reads the names it looks for from one machine-local private
-  file per machine (~/.actually-free-private/names.txt), never
+  file per machine (~/standing/actually-free/private/names.txt), never
   from a list in this repo (the standard, sections 3 and 6).
   That file is provisioned by the owner; it does not stand on
   the Muse VM, so the guard reports NOT RUN there — which is

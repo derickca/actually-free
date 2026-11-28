@@ -12,7 +12,7 @@ name: Scenario Review
 # blocks anything: its exit is 0 whatever it found.
 #
 # Screenshots stay on this runner, in weekday folders under
-# ~/.actually-free/scenario-review/; they never leave the
+# ~/standing/actually-free/scenario-review/; they never leave the
 # machine. The reporter credential is the repository secret
 # the centre placed for this app, handed to the job for
 # that run only; the GitHub token is the workflow's own,
