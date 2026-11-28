@@ -67,7 +67,8 @@ workflow sets to the staged tree it just published):
                          (default https://actually-free.com)
   BING_SUBMIT_ENDPOINT   the SubmitUrlbatch address
   BING_MANIFEST          the manifest path (default
-                         ~/.actuallyfree-bing-manifest.json)
+                         ~/standing/actually-free/
+                         actuallyfree-bing-manifest.json)
   BING_STAGED_DIR        the tree to read (default the repo
                          root, whose committed tree is the
                          site; the deploy workflow names the
@@ -95,7 +96,8 @@ KEY_REF = "op://Service Accounts/Bing Webmaster API Key/credential"
 STAGED = Path(os.environ.get("BING_STAGED_DIR", ROOT))
 MANIFEST = Path(os.environ.get(
     "BING_MANIFEST",
-    Path.home() / ".actuallyfree-bing-manifest.json"))
+    os.path.expanduser(
+        "~/standing/actually-free/actuallyfree-bing-manifest.json")))
 # SubmitUrlbatch takes up to 10,000 URLs at once, but the
 # API's daily quota for this site stood at 100 on 2026-11-15
 # (the ErrorCode 8 answer to the first production run), and
