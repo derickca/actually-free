@@ -36,7 +36,7 @@ every publish so far. The runner never blocks anything; it
 reports, and its own exit is 0 whatever it found.
 
 Coverage state stands on the runner at
-~/.actually-free/release-review-state.json (AF_RELEASE_
+~/standing/actually-free/release-review-state.json (AF_RELEASE_
 REVIEW_STATE overrides it): the publish run ids each day's
 standing review covered. State advances only when the
 centre accepted the finish, so a refused send is retried by
@@ -311,7 +311,7 @@ def main(env=None, now=None, api=None, fetch=None):
                 or "https://actually-free.com").rstrip("/")
     state_path = (env.get("AF_RELEASE_REVIEW_STATE")
                   or os.path.expanduser(
-                      "~/.actually-free/release-review-state.json"))
+                      "~/standing/actually-free/release-review-state.json"))
     if api is None:
         token = env.get("GITHUB_TOKEN") or env.get("GH_TOKEN")
         repo = env.get("GITHUB_REPOSITORY") or env.get("AF_GITHUB_REPO")

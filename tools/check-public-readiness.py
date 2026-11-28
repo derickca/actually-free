@@ -10,7 +10,7 @@ machine-local private file, provisioned by the owner once per
 machine (the policy, section 3).
 
 The file: the path in the AF_PRIVATE_FILE environment variable,
-or ~/.actually-free-private/names.txt when the variable is unset.
+or ~/standing/actually-free/private/names.txt when the variable is unset.
 One value per line; blank lines and lines starting with # are
 ignored. Values are matched case-insensitively, on word
 boundaries — so the GitHub account name, which the policy's
@@ -36,7 +36,8 @@ import subprocess
 import sys
 
 DEFAULT_PRIVATE_FILE = os.path.join(
-    os.path.expanduser("~"), ".actually-free-private", "names.txt"
+    os.path.expanduser("~"), "standing", "actually-free", "private",
+    "names.txt"
 )
 
 

@@ -199,7 +199,7 @@ the home page, the catalogue and the first listings when the
 change stands for the whole tree. The report goes under the day's
 run name, release-review-<UTC day>, naming each publish it covers
 in its details. Coverage state stands on the runner at
-~/.actually-free/release-review-state.json and advances only when
+~/standing/actually-free/release-review-state.json and advances only when
 the centre accepted the finish.
 
 Two honest differences from the bare declaration above, recorded
@@ -269,7 +269,7 @@ The twice-daily run is the Scenario Review workflow
 (.github/workflows/scenario-review.yml): 06:10 and 18:10 UTC
 on this repo's own self-hosted runner on Certifiable99,
 internal only. Screenshots stay on the runner in weekday
-folders under ~/.actually-free/scenario-review/ and never go
+folders under ~/standing/actually-free/scenario-review/ and never go
 to the centre; the round's full record stands beside
 them as a results file. The round reports to the centre's
 run-record home through the reporter seam (see Results) under

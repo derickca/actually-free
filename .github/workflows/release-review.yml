@@ -15,9 +15,9 @@ name: Release Review
 # and reports to the centre's run-record home under the day's
 # run name. It never blocks anything: its exit is 0 whatever
 # it found. Coverage state stands on this runner at
-# ~/.actually-free/release-review-state.json, beside the
-# Bing manifest — the runner is the same self-hosted machine
-# the deploy publishes from.
+# ~/standing/actually-free/release-review-state.json — the
+# runner is the same self-hosted machine the deploy
+# publishes from.
 #
 # The reporter credential is the repository secret the
 # centre placed for this app; it is handed to the job for

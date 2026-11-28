@@ -10,7 +10,7 @@ One round, in order:
 2. Walk the contract's journeys (journey.py) as a visitor
    walks the public directory, photographing each walked
    page. Screenshots stay on this machine, in a weekday
-   folder — ~/.actually-free/scenario-review/<Weekday>/ by
+   folder — ~/standing/actually-free/scenario-review/<Weekday>/ by
    default, AF_SCENARIO_SHOTS names another root — and
    never go to the centre.
 3. Report the round to the centre's run-record home through
@@ -81,7 +81,7 @@ def shots_root():
     named = os.environ.get("AF_SCENARIO_SHOTS")
     if named:
         return Path(named)
-    return Path(os.path.expanduser("~/.actually-free/scenario-review"))
+    return Path(os.path.expanduser("~/standing/actually-free/scenario-review"))
 
 
 def quarantine_state_file(root):
