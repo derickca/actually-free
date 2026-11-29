@@ -8,6 +8,11 @@ run's first minutes. Three happy paths:
   2. data/apps.json answers 200, parses, and holds listings.
   3. The first listing's page answers 200 and carries its name.
 
+And one door: the Ops sign-in start (/auth/memberspark/sign-in)
+answers a redirect to MemberSpark carrying this product's client
+id (issue #68). A door whose settings do not stand answers the
+ordinary 404, and that dark door fails the run (issue #67).
+
 Read-only. Exit 1 on any failure: in the deploy workflow that red
 run is the loud alarm the E2E standard names, there being no
 promotion to hold. Run by hand any time:
@@ -18,11 +23,12 @@ promotion to hold. Run by hand any time:
 { checks: [{ name, ok, detail? }], result } — the shape the
 deploy's Build Tests report sends to the centre's run-
 record home (issue #29). The Release Review runner imports
-run_checks() for its heartbeat: the same three checks, one
-source.
+run_checks() for its heartbeat: the same checks, one source.
 """
 import json
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 
 BASE = "https://actually-free.com"
@@ -37,6 +43,23 @@ def get(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.status, resp.read().decode("utf-8", "replace")
+
+
+class _NoFollow(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def peek(url):
+    """One GET that never follows a redirect: the status and the
+    Location header (None where the answer carries none)."""
+    req = urllib.request.Request(url, headers=UA)
+    opener = urllib.request.build_opener(_NoFollow)
+    try:
+        with opener.open(req, timeout=20) as resp:
+            return resp.status, resp.headers.get("Location")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location")
 
 
 def check(name, cond, detail=""):
@@ -86,6 +109,19 @@ def run_checks(base=BASE):
                   first["name"])
         except Exception as e:
             check("listing: answers 200", False, str(e))
+
+    try:
+        status, location = peek(base + "/auth/memberspark/sign-in")
+        target = urllib.parse.urlsplit(location or "")
+        host = target.hostname or ""
+        query = urllib.parse.parse_qs(target.query)
+        check("ops sign-in: starts at MemberSpark",
+              status in (302, 303)
+              and (host == "memberspark.ca" or host.endswith(".memberspark.ca"))
+              and query.get("client_id") == ["actually-free"],
+              f"status {status}, location {location}")
+    except Exception as e:
+        check("ops sign-in: starts at MemberSpark", False, str(e))
 
     return list(results)
 

@@ -160,6 +160,14 @@ def fake_fetch(url):
     return 404, "nope"
 
 
+def fake_peek(url):
+    # The Ops sign-in start (issue #68): the redirect to
+    # MemberSpark, read and never followed.
+    if url.endswith("/auth/memberspark/sign-in"):
+        return 302, "https://memberspark.ca/authorize?client_id=actually-free"
+    return 404, None
+
+
 def main():
     # Case 1: publish detection.
     records = [
@@ -228,6 +236,7 @@ def main():
             "AF_SITE_BASE": "https://actually-free.com",
         }
         smoke.get = fake_fetch
+        smoke.peek = fake_peek
 
         # Case 4: a full review, then a quiet second tick.
         records = [

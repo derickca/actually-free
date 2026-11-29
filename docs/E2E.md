@@ -80,6 +80,12 @@ Build Tests run on a change, before the push, and they gate the push.
   beside the centre sends, the unconfigured no-op and the
   refused local send that never reaches the run. The real
   intake and the real credentials are never touched.
+- The deploy smoke: `python3 test_smoke.py` — it drives
+  tools/smoke.py against a fake site and a local redirect stub:
+  a working site passes, a dark sign-in door fails its check,
+  a redirect that is not MemberSpark's fails, and the peek reads
+  a redirect without following it. The live site is never
+  touched.
 - The Release Review runner: `python3 test_release_review.py`
   — it drives tools/release-review.py against a fake deploy
   record, a fake site and a stub intake: publish detection,
@@ -164,6 +170,11 @@ and run as `python3 tools/smoke.py`, a step in
 1. The home page answers 200 and carries the directory's grid.
 2. data/apps.json answers 200, parses, and holds listings.
 3. The first listing's page answers 200 and carries its name.
+4. The Ops sign-in start, /auth/memberspark/sign-in, answers a
+   302 or 303 to MemberSpark carrying client_id=actually-free,
+   read without following it (issue #68). A door whose Pages
+   settings do not stand answers the ordinary 404, so a dark
+   door fails the deploy instead of passing silently (#67).
 
 There is no preview copy and no promotion to hold, so a red smoke
 fails the deploy run: that failure is the loud alarm. A held publish
@@ -205,7 +216,7 @@ in the GitHub API — a publish stands when a deploy run's Publish
 step succeeded — groups them by UTC day, and reviews each group
 whose last publish is at least 30 minutes old and whose coverage
 no review has earned yet. The heartbeat is the deploy smoke's own
-three checks; the feature check compares the previous publish to
+checks; the feature check compares the previous publish to
 the day's last, walks each changed view (at most ten), and samples
 the home page, the catalogue and the first listings when the
 change stands for the whole tree. The report goes under the day's

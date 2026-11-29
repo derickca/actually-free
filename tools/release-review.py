@@ -14,7 +14,7 @@ old and whose coverage no review has earned yet.
 
 The review checks the app's heartbeat — the site answers
 and the home page renders with its catalogue, the deploy
-smoke's own three checks from tools/smoke.py — and one
+smoke's own checks from tools/smoke.py — and one
 feature check on what the day's publishes changed: the
 compare from the previous publish to the day's last names
 the changed files, and each changed view is walked as a

@@ -127,7 +127,8 @@ jobs:
 
       - name: Smoke the published copy
         if: steps.hold.outputs.publish == 'true'
-        # The deploy smoke named in docs/E2E.md: three happy paths on
+        # The deploy smoke named in docs/E2E.md: three happy paths and
+        # the Ops sign-in door (#68) on
         # the copy that just published. A red smoke fails this run —
         # there is no promotion to hold, so the failed run is the
         # loud alarm. The run's checks are also written as JSON for
