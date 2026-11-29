@@ -74,64 +74,36 @@ that does not exist.
   inside itself: no enrolments, no per-app operator lists, no
   allowlists. The fleet's operator roles are defined in Admin, and
   nothing here mirrors them.
-- The door's two logs only: the audit log of the Ops door's
-  sign-in refusals and completions, and the error log of
-  Function failures, in the product's own store (issue #50).
-  docs/LOGGING.md carries that standing.
+- The operator door's own records only, in the product's own
+  store (issue #55). The sign-in audit entries the removed Ops
+  door wrote (issue #50) stand there as records; nothing writes
+  them now. docs/LOGGING.md carries that standing.
 
-## The Ops surface
+## No Ops surface (issue #70)
 
-The standard requires every app to carry an Ops surface, and names
-this product's shape: an app with no sign-in of its own still
-carries an Ops surface, at /ops, and MemberSpark provides the
-sign-in for it. The surface stands in this repo (actually-free
-#32): /ops is served by a Pages Function, never as a published
-static page. Sign-in runs on app-kit's `handle()` (issue #58):
-the kits are copied unedited into vendor/app-kit/ at the commit
-app-kit.pin.json records, and `node test_app_kit_pin.mjs` fails
-on any edit to the copy. The Ops session stays in this product's
-own signed cookie, handed to the kit as its session store, so no
-database stands behind it; the kit's back-channel logout and
-events roads stay off for that reason. Admission is the Ops role as
-the verified token carries it — the kit's hasOps judged for this
-product at sign-in, the decision stored in the session, never the
-claim — and the Login Review's test account is admitted
-read-only by its sub, re-judged on every request from the
-TEST_ACCOUNT_SUBS placement. Anyone without the grant, signed
-out or signed in, is answered with the site's ordinary 404 page,
-the same status and the same bytes as any missing page. Every
-answer the surface gives carries Cache-Control: no-store, and
-the service worker never answers for the surface's roads or the
-sign-in road, so no signed-in face can be cached for another
-request.
+The owner ruled (agents-policy DECISIONS, "no Ops page on
+content-only sites", option A) that a content-only site carries no
+Ops page. Actually Free's Ops page at /ops, its data read and
+sign-out, and its staff sign-in through MemberSpark (every
+/auth/memberspark/ road) were removed with that ruling, together
+with the vendored signin-memberspark kit and what only it loaded
+(membership, agents). /ops and every removed road answer the site's
+ordinary 404 page from the static tree: _routes.json sends only
+/operator/* to Functions, and `python3 test_ops_removed.py` fails
+if any of it returns. signin-shared stays in vendor/app-kit/ as the
+home of app-kit's pin checker.
 
-The surface only reads. It fronts the publishing standing and
-the checks' standing from the repo's own Actions records, the
-build record of the tree it rides in, and the backup standing
-above in words. It is never a second writer beside the
-machinery, and it holds no acts.
-
-The Actions records are read from GitHub's public API with no
-credential: the repo is public, so its workflow runs stand
-readable to anyone, and the panels show them as they stand.
-OPS_GITHUB_TOKEN is optional — the surface sends it when the
-Pages project carries one, and it is owed only if the repo
-ever goes private, when the unauthenticated read would be
-refused and the panels would stand at Not read until the
-token is placed. A read GitHub refuses stands in the panels
-as Not read; the surface invents none of it.
-
-The surface stands live on the door settings the centre
-placed on the Pages project — MEMBERSPARK_CLIENT_ID and
-MEMBERSPARK_CLIENT_SECRET (the client the centre registered
-for this product) and TEST_ACCOUNT_SUBS (the centre's
-placement, subs only) — proven with real accounts on #32.
-The names stand in docs/secrets-inventory.md.
+The machine operator door above is the product's one Functions
+surface, so Admin still reads the product's health. The door's
+settings are OPERATOR_DOOR_SECRET and AF_RUN_RECORD_KEY
+(docs/secrets-inventory.md); the deploy smoke checks the door
+answers its credential refusal (docs/E2E.md).
 
 ## If the shape changes
 
 If this product grows accounts, a backend or acts of its own, the
-standing ends. The Ops surface at /ops and a door contract naming
-the product's own acts are owed in the same act as the feature that
-needs them, and the two logs come first (docs/LOGGING.md). This
-file is rewritten then to name the roads.
+standing ends. An Ops surface and a door contract naming the
+product's own acts are then owed in the same act as the feature
+that needs them, under the owner's ruling for sites that are no
+longer content-only, and the two logs come first (docs/LOGGING.md).
+This file is rewritten then to name the roads.

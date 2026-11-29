@@ -1,7 +1,8 @@
 // The operator door's own records (issue #55), standing in
-// the same store as the Ops door's logs (the AF_LOGS
-// binding; functions/lib/ops-log.js carries that door's
-// families). Three families are this door's:
+// the AF_LOGS binding, beside the sign-in families the
+// removed Ops door wrote until issue #70 (they stand as
+// records, and nothing writes them now). Three families are
+// this door's:
 //
 // - operator-lookup: one entry per admitted call, written
 //   before the answer leaves — who looked (the assertion's

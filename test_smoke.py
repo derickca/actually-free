@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""The deploy smoke's own suite (issue #68).
+"""The deploy smoke's own suite (issues #68 and #70).
 
 Drives tools/smoke.py against fixtures: a fake fetch standing
 in for the live site's pages, and a local HTTP stub standing in
-for the Ops sign-in start. The live site is never touched.
+for the operator door. The live site is never touched.
 
 Cases:
-  1. A working site: every check passes, the Ops sign-in check
-     among them — the start answers a redirect to MemberSpark
-     carrying this product's client id.
-  2. A dark door (issue #67): the sign-in start answers the
-     ordinary 404, so the sign-in check fails and the run's
-     failures name it.
-  3. A redirect that is not MemberSpark's sign-in (no client id
-     for this product) fails the check.
-  4. The real peek reads the redirect itself and never follows
-     it: against a local stub that answers 302, it returns the
-     302 and its Location, not the page the Location names.
+  1. A working site: every check passes, the operator door's
+     among them — an empty POST answers the door's JSON
+     credential refusal (401), so its credential stands placed.
+  2. A dark door (issue #67): the door answers the ordinary 404
+     page, its face while no credential stands, so the door
+     check fails and the run's failures name it.
+  3. Any other answer (a 200 page, a 401 that is not JSON)
+     fails the check.
+  4. The real knock sends an empty JSON object as a JSON POST
+     and reads the answer's status and type: against a local
+     stub, a 401 JSON answer and a 404 page each come back as
+     they are.
 
 Usage:  python3 test_smoke.py
 Exit 0 = every case passed, 1 = a failure (named on its line).
@@ -61,14 +62,13 @@ def fake_get(url):
     return 404, "nope"
 
 
-GOOD_START = ("https://memberspark.ca/authorize?client_id=actually-free"
-              "&redirect_uri=https%3A%2F%2Factually-free.com%2Fauth%2Fmemberspark%2Fcallback")
-SIGN_IN = "ops sign-in: starts at MemberSpark"
+REFUSAL = (401, "application/json; charset=utf-8")
+DOOR = "operator door: answers its credential refusal"
 
 
-def run_with(peek):
+def run_with(knock):
     smoke.get = fake_get
-    smoke.peek = peek
+    smoke.knock = knock
     return smoke.run_checks("https://actually-free.com")
 
 
@@ -79,53 +79,54 @@ def by_name(checks, name):
 def main():
     seen = []
 
-    def good_peek(url):
+    def good_knock(url):
         seen.append(url)
-        return 302, GOOD_START
+        return REFUSAL
 
-    checks = run_with(good_peek)
-    sign_in = by_name(checks, SIGN_IN)
-    check("case 1: the sign-in check stands", sign_in is not None,
+    checks = run_with(good_knock)
+    door = by_name(checks, DOOR)
+    check("case 1: the door check stands", door is not None,
           json.dumps(checks))
     check("case 1: a working site passes every check",
           all(c["ok"] for c in checks) and not smoke.failures,
           json.dumps(checks))
-    check("case 1: the check reads the sign-in start itself",
-          seen == ["https://actually-free.com/auth/memberspark/sign-in"],
-          str(seen))
+    check("case 1: the check knocks at the operator door itself",
+          seen == ["https://actually-free.com/operator/door"], str(seen))
+    check("case 1: no sign-in check is left",
+          not [c for c in checks if "sign-in" in c["name"]], json.dumps(checks))
 
-    checks = run_with(lambda url: (404, None))
-    sign_in = by_name(checks, SIGN_IN)
-    check("case 2: a dark door fails the sign-in check",
-          sign_in is not None and sign_in["ok"] is False,
-          json.dumps(checks))
+    checks = run_with(lambda url: (404, "text/html; charset=utf-8"))
+    door = by_name(checks, DOOR)
+    check("case 2: a dark door fails the door check",
+          door is not None and door["ok"] is False, json.dumps(checks))
     check("case 2: the failure is named and carries the status",
-          SIGN_IN in smoke.failures and "404" in (sign_in or {}).get("detail", ""),
-          json.dumps(sign_in))
+          DOOR in smoke.failures and "404" in (door or {}).get("detail", ""),
+          json.dumps(door))
 
-    checks = run_with(lambda url: (302, "https://actually-free.com/"))
-    sign_in = by_name(checks, SIGN_IN)
-    check("case 3: a redirect that is not MemberSpark's fails",
-          sign_in is not None and sign_in["ok"] is False,
-          json.dumps(sign_in))
+    checks = run_with(lambda url: (200, "text/html; charset=utf-8"))
+    check("case 3: a 200 page fails",
+          (by_name(checks, DOOR) or {}).get("ok") is False, json.dumps(checks))
+    checks = run_with(lambda url: (401, "text/html; charset=utf-8"))
+    check("case 3: a 401 that is not JSON fails",
+          (by_name(checks, DOOR) or {}).get("ok") is False, json.dumps(checks))
 
-    checks = run_with(lambda url: (303, GOOD_START))
-    check("case 3: a 303 to MemberSpark passes",
-          (by_name(checks, SIGN_IN) or {}).get("ok") is True, json.dumps(checks))
+    # Case 4: the real knock against a local stub.
+    posts = []
 
-    # Case 4: the real peek against a local stub.
     class Stub(http.server.BaseHTTPRequestHandler):
-        def do_GET(self):
-            if self.path == "/start":
-                self.send_response(302)
-                self.send_header("Location", "/landed")
-                self.end_headers()
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length") or 0)
+            posts.append((self.path, self.headers.get("Content-Type"),
+                          self.rfile.read(length)))
+            if self.path == "/door":
+                body, status, kind = b'{"error":"no credential"}', 401, "application/json"
             else:
-                body = b"landed"
-                self.send_response(200)
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+                body, status, kind = b"<html>404</html>", 404, "text/html; charset=utf-8"
+            self.send_response(status)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
 
         def log_message(self, *args):
             pass
@@ -136,15 +137,18 @@ def main():
     try:
         fresh = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(fresh)
-        status, location = fresh.peek(
-            f"http://127.0.0.1:{server.server_port}/start")
-        check("case 4: peek returns the redirect, not where it leads",
-              status == 302 and location == "/landed",
-              f"{status} {location}")
-        status, location = fresh.peek(
-            f"http://127.0.0.1:{server.server_port}/landed")
-        check("case 4: peek returns a plain answer's status",
-              status == 200 and location is None, f"{status} {location}")
+        status, kind = fresh.knock(
+            f"http://127.0.0.1:{server.server_port}/door")
+        check("case 4: knock returns the door's 401 and its JSON type",
+              status == 401 and kind == "application/json", f"{status} {kind}")
+        check("case 4: knock sends an empty JSON object as a JSON POST",
+              bool(posts) and posts[0][1] == "application/json"
+              and posts[0][2] == b"{}", str(posts))
+        status, kind = fresh.knock(
+            f"http://127.0.0.1:{server.server_port}/dark")
+        check("case 4: knock returns a 404 page as it is",
+              status == 404 and str(kind).startswith("text/html"),
+              f"{status} {kind}")
     finally:
         server.shutdown()
 

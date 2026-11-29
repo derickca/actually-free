@@ -8,10 +8,10 @@ run's first minutes. Three happy paths:
   2. data/apps.json answers 200, parses, and holds listings.
   3. The first listing's page answers 200 and carries its name.
 
-And one door: the Ops sign-in start (/auth/memberspark/sign-in)
-answers a redirect to MemberSpark carrying this product's client
-id (issue #68). A door whose settings do not stand answers the
-ordinary 404, and that dark door fails the run (issue #67).
+And one door: the operator door (/operator/door) answers an
+empty POST with its JSON credential refusal, 401 (issues #68 and
+#70). A door whose credential does not stand answers the ordinary
+404 page, and that dark door fails the run (issue #67).
 
 Read-only. Exit 1 on any failure: in the deploy workflow that red
 run is the loud alarm the E2E standard names, there being no
@@ -28,7 +28,6 @@ run_checks() for its heartbeat: the same checks, one source.
 import json
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
 
 BASE = "https://actually-free.com"
@@ -45,21 +44,17 @@ def get(url):
         return resp.status, resp.read().decode("utf-8", "replace")
 
 
-class _NoFollow(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
-
-
-def peek(url):
-    """One GET that never follows a redirect: the status and the
-    Location header (None where the answer carries none)."""
-    req = urllib.request.Request(url, headers=UA)
-    opener = urllib.request.build_opener(_NoFollow)
+def knock(url):
+    """One POST of an empty JSON object: the answer's status and
+    its Content-Type. Nothing the door could act on is sent."""
+    req = urllib.request.Request(
+        url, data=b"{}", method="POST",
+        headers={**UA, "Content-Type": "application/json"})
     try:
-        with opener.open(req, timeout=20) as resp:
-            return resp.status, resp.headers.get("Location")
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.status, resp.headers.get("Content-Type")
     except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Location")
+        return e.code, e.headers.get("Content-Type")
 
 
 def check(name, cond, detail=""):
@@ -111,17 +106,13 @@ def run_checks(base=BASE):
             check("listing: answers 200", False, str(e))
 
     try:
-        status, location = peek(base + "/auth/memberspark/sign-in")
-        target = urllib.parse.urlsplit(location or "")
-        host = target.hostname or ""
-        query = urllib.parse.parse_qs(target.query)
-        check("ops sign-in: starts at MemberSpark",
-              status in (302, 303)
-              and (host == "memberspark.ca" or host.endswith(".memberspark.ca"))
-              and query.get("client_id") == ["actually-free"],
-              f"status {status}, location {location}")
+        status, kind = knock(base + "/operator/door")
+        check("operator door: answers its credential refusal",
+              status == 401
+              and str(kind or "").split(";")[0].strip() == "application/json",
+              f"status {status}, type {kind}")
     except Exception as e:
-        check("ops sign-in: starts at MemberSpark", False, str(e))
+        check("operator door: answers its credential refusal", False, str(e))
 
     return list(results)
 

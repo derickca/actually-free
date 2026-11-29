@@ -1,8 +1,8 @@
 // The operator door's product-standing answers (issue #55,
 // MemberSpark #1021 and #1260): the per-product questions
 // composed live from this product's own records — the
-// AF_LOGS families the Ops door and this door write
-// (functions/lib/ops-log.js and operator-log.js) and the
+// AF_LOGS families this door writes (operator-log.js), the
+// sign-in families the removed Ops door left (issue #70), and the
 // run records the reporter seats (operator-log.js) — with
 // no summary standing between the page and the data. The
 // shapes are the contract's (MemberSpark docs/spec/
@@ -131,8 +131,10 @@ export function buildErrorsAnswer(siteErrors = [], now = new Date()) {
 
 // The families this product's records cover, in the
 // answer's plain words: the operator door's own lookups
-// and finding explanations, and the Ops door's sign-in
-// audit log. None stands high-risk — this product takes no
+// and finding explanations, and the sign-in audit log the
+// Ops door kept until its removal (issue #70): its entries
+// stand as records, so they are still counted, and nothing
+// writes them now. None stands high-risk — this product takes no
 // payment and makes no decision on a person — so no
 // high_risk mark rides.
 export const AUDIT_FAMILIES = Object.freeze([

@@ -33,8 +33,20 @@ const rec = readPin(ROOT);
 check(
   "the pin names a full app-kit commit and the four kits this site takes",
   /^[0-9a-f]{40}$/.test(rec.commit) &&
-    JSON.stringify(rec.kits) === JSON.stringify(["signin-memberspark", "services", "ops", "ui-memberspark"]),
+    JSON.stringify(rec.kits) === JSON.stringify(["services", "ops", "ui-memberspark", "signin-shared"]),
   JSON.stringify({ commit: rec.commit, kits: rec.kits })
+);
+// Issue #70: the Ops page and its staff sign-in are gone, so the
+// sign-in kit and what only it loaded (membership, agents) are out
+// of the copy. signin-shared stays: it is the home of app-kit's pin
+// checker this suite runs.
+check(
+  "no sign-in kit, membership or agents file is pinned or copied",
+  !Object.keys(rec.files).some((f) =>
+    /^vendor\/app-kit\/(signin-memberspark|membership|agents)\//.test(f)) &&
+    !["signin-memberspark", "membership", "agents"].some((k) =>
+      existsSync(join(ROOT, "vendor/app-kit", k))),
+  Object.keys(rec.files).filter((f) => /signin-memberspark|membership|agents/.test(f)).join(",")
 );
 // Spec 2 (issue #63): the operator door is app-kit's ops/ kit,
 // and the site's own copy of the door's assertion check is gone.
@@ -74,7 +86,7 @@ function scratch() {
 }
 {
   const dir = scratch();
-  const file = "vendor/app-kit/signin-memberspark/handle.js";
+  const file = "vendor/app-kit/ops/ops.js";
   appendFileSync(join(dir, file), "\n// an edit\n");
   const r = checkPin(dir);
   check(

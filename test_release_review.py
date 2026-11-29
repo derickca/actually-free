@@ -160,12 +160,12 @@ def fake_fetch(url):
     return 404, "nope"
 
 
-def fake_peek(url):
-    # The Ops sign-in start (issue #68): the redirect to
-    # MemberSpark, read and never followed.
-    if url.endswith("/auth/memberspark/sign-in"):
-        return 302, "https://memberspark.ca/authorize?client_id=actually-free"
-    return 404, None
+def fake_knock(url):
+    # The operator door (issues #68 and #70): an empty POST
+    # answers the door's JSON credential refusal.
+    if url.endswith("/operator/door"):
+        return 401, "application/json"
+    return 404, "text/html; charset=utf-8"
 
 
 def main():
@@ -236,7 +236,7 @@ def main():
             "AF_SITE_BASE": "https://actually-free.com",
         }
         smoke.get = fake_fetch
-        smoke.peek = fake_peek
+        smoke.knock = fake_knock
 
         # Case 4: a full review, then a quiet second tick.
         records = [

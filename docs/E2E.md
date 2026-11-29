@@ -6,10 +6,11 @@ standards/engineering/e2e-testing.md; this file is the app's own
 contract under it.
 
 Actually Free is a generated static directory. The public directory
-has no backend, no visitor sign-in and no visitor accounts. Its one
-signed-in surface is the Ops page at /ops, signed in through
-MemberSpark (issue #32; docs/OPS.md carries that surface's own
-contract). The pages a visitor sees are built by generate.py from
+has no backend, no sign-in of any kind and no accounts. The Ops
+page at /ops and its staff sign-in through MemberSpark were removed
+by the owner's ruling (issue #70); /ops answers the site's ordinary
+404 page. Its one Functions surface is the machine operator door
+under /operator/ (docs/OPS.md). The pages a visitor sees are built by generate.py from
 the seed files and committed; publishing uploads the committed
 tree. Every group below is read against that shape.
 
@@ -34,14 +35,13 @@ Build Tests run on a change, before the push, and they gate the push.
   tools/check-publish-set.py and tools/check-removal-tripwire.py
   against fixture trees and a local stub sitemap. The live site
   is never touched.
-- The Ops surface: `node test_ops.mjs` — it drives the /ops
-  Pages Functions against the MemberSpark kit's own fake (a
-  stub centre with its own signing key): the sign-in journey,
-  admission on the ops claim, the ordinary-404 face for
-  non-holders, the test account's read-only standing and
-  banner, the session lifetimes, and the cache fences (the
-  no-store answers and the service worker's bypass). Real
-  MemberSpark and the live site are never touched.
+- The Ops removal: `python3 test_ops_removed.py` — it proves the
+  removal stands (issue #70): no Function serves /ops or any
+  /auth/memberspark/ road, _routes.json sends only /operator/*,
+  no Function reads the sign-in's settings, the sign-in kit is
+  out of vendor/ and the pin, the operator door's Functions
+  still load, and generate.py's own sw.js, stylesheet and 404
+  module header match the committed files.
 - The operator door: `node test_operator_door.mjs` — it
   drives the /operator/door and /operator/run-record Pages
   Functions against a stub centre (a real EC signing key
@@ -66,9 +66,7 @@ Build Tests run on a change, before the push, and they gate the push.
   pages and stylesheet and proves the footer is app-kit
   ui-memberspark's family footer around the site's own
   words, and that the kit's account and initials styles and
-  font are served (issue #65). The Ops header's signed-in
-  mark is checked in the Ops suite, with a test identity on
-  Mint Waves so a default Aurora mark is caught.
+  font are served (issue #65).
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the
@@ -81,11 +79,11 @@ Build Tests run on a change, before the push, and they gate the push.
   refused local send that never reaches the run. The real
   intake and the real credentials are never touched.
 - The deploy smoke: `python3 test_smoke.py` — it drives
-  tools/smoke.py against a fake site and a local redirect stub:
-  a working site passes, a dark sign-in door fails its check,
-  a redirect that is not MemberSpark's fails, and the peek reads
-  a redirect without following it. The live site is never
-  touched.
+  tools/smoke.py against a fake site and a local door stub: a
+  working site passes, a dark operator door fails its check,
+  any answer but the door's JSON 401 fails, and the knock sends
+  an empty JSON POST and reads the answer as it is. The live
+  site is never touched.
 - The Release Review runner: `python3 test_release_review.py`
   — it drives tools/release-review.py against a fake deploy
   record, a fake site and a stub intake: publish detection,
@@ -170,11 +168,12 @@ and run as `python3 tools/smoke.py`, a step in
 1. The home page answers 200 and carries the directory's grid.
 2. data/apps.json answers 200, parses, and holds listings.
 3. The first listing's page answers 200 and carries its name.
-4. The Ops sign-in start, /auth/memberspark/sign-in, answers a
-   302 or 303 to MemberSpark carrying client_id=actually-free,
-   read without following it (issue #68). A door whose Pages
-   settings do not stand answers the ordinary 404, so a dark
-   door fails the deploy instead of passing silently (#67).
+4. The operator door, /operator/door, answers an empty JSON POST
+   with its JSON credential refusal, 401 (issues #68 and #70). A
+   door whose credential does not stand answers the ordinary 404
+   page, so a dark door fails the deploy instead of passing
+   silently (#67). The knock carries no credential and asks
+   nothing the door could act on.
 
 There is no preview copy and no promotion to hold, so a red smoke
 fails the deploy run: that failure is the loud alarm. A held publish
@@ -184,9 +183,7 @@ The checks that run on production — this smoke and the Release
 Review below — write nothing on production. They read the site and
 the deploy record; their only writes are their results reports and
 runner-local state. No repo test sends email, and no repo suite
-signs in through Google: the repo's sign-in tests run against the
-kit's fake, and any real sign-in proof is the centre's Login Review
-alone.
+signs in anywhere: the site keeps no sign-in (issue #70).
 
 The smoke's checks also go to the centre's run-record home as the
 deploy's Build Tests report (see Results): a step after the smoke
@@ -244,8 +241,7 @@ starts with the runner.
 Scenario Review runs twice a day, internal on Certifiable99,
 against a throwaway local copy of the committed tree. It never runs
 on production and never on staging. The journeys use no account and
-no person's data: they walk the public directory as a visitor does
-and never walk the Ops surface.
+no person's data: they walk the public directory as a visitor does.
 
 The contract, in the order a person lives it:
 
@@ -312,37 +308,25 @@ Login Review, Heartbeat Check and Standards Review are the centre's
 groups, run by MemberSpark. None of them is built or run from this
 repo.
 
-Login Review walks this app on production: the public home, and,
-once a day, the app's owner surface — the Ops page at /ops, through
-its MemberSpark sign-in. The standing test account is admitted
-there read-only: its standing is judged on every request by its sub
-against the TEST_ACCOUNT_SUBS placement the centre made on the
-Pages project, with the test account's banner on the page, its
-X-Viewer mark on the other answers and a 15-minute session, under
-the test-accounts standard. Its live proof stands on issue #32: on
-2026-11-17 the centre's Login Review legs signed the test account
-in at this site's door and /ops served with the banner standing.
-Login Review is the only road that signs in through Google; no
-repo group, suite or lane does.
+Login Review walks this app on production: the public home only.
+The site keeps no sign-in since the Ops page's removal (issue #70),
+so there is no owner surface for Login Review to sign in at and no
+test account is admitted anywhere here. Login Review is the only
+road that signs in through Google; no repo group, suite or lane
+does.
 
 Heartbeat Check is the centre's, every 30 minutes on production:
-the live site answers, and the Ops sign-in starts cleanly. Its
-alarms are the centre's to raise. The Release Review runner's own
-heartbeat above covers the public site alone; the sign-in start
-stands under this check and Login Review, not under that runner.
+the live site answers. Its alarms are the centre's to raise. The
+operator door's health is read by Admin through the door itself.
 
 Standards Review is the centre's, twice a day: it renders the live
 site, measures the shared chrome the site standards require and
 reports only. No group compares screenshots automatically.
 
-The product keeps no sign-ins, arrivals, claim rows or account
-counts of its own, so there are no product numbers for the standing
-test accounts to be left out of; the standings the Ops page shows
-are machinery standings — listings, publishes and checks — not
-account counts. The visitor counter on the pages is MemberSpark's;
-its counting is the centre's side of the line. The test accounts'
-identifiers stand only as subs in the centre's TEST_ACCOUNT_SUBS
-placement; no tracked file in this repo carries the list.
+The product keeps no sign-ins, arrivals, claim rows or accounts,
+so there are no product numbers for the standing test accounts to
+be left out of. The visitor counter on the pages is MemberSpark's;
+its counting is the centre's side of the line.
 
 ## Results
 

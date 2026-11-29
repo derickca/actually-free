@@ -1498,116 +1498,9 @@ def build_404(forms):
 """
 
 
-def build_ops_page():
-    # The Ops page's full face (issue #32). Served by the /ops
-    # Pages Function (functions/ops.js) to a session holding the
-    # Ops grant or the test standing; everyone else is served
-    # the 404 page. The function's substitutions stand as the
-    # two HTML comments: the account control (app-kit
-    # ui-memberspark's signed-in control, issue #65) and the
-    # test banner.
-    # The standings themselves are read from /ops/data by the
-    # page's script, so the face carries no standing of its own.
-    # The Doors panel also fronts the door's own log (issue
-    # #50): the recent sign-in refusals and completions and
-    # the Function failures, read from the same answer.
-    return """<!DOCTYPE html>
-<html lang="en" data-mode="playful" data-theme="default">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ops \\u2014 Actually Free</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="/assets/mascot-friendly.webp">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-<link rel="stylesheet" href="/assets/styles.css">
-</head>
-<body>
-<header class="ops-header">
-  <div class="ops-header-inner">
-    <a class="ops-brand" href="/">
-      <img src="/assets/mascot-friendly.webp" alt="" width="36" height="36">
-      <span>Actually Free <em>Ops</em></span>
-    </a>
-    <div class="ops-account">
-      <form method="post" action="/ops-signout"><button type="submit" id="signout-btn" class="ops-signout">Sign out</button></form>
-      <!--ACCOUNT_CONTROL-->
-    </div>
-  </div>
-</header>
-<!--TEST_BANNER-->
-<main class="ops-main">
-  <h1>Ops</h1>
-  <p class="ops-sub">Actually Free's standing, read from its own machinery. This page only reads; the controls live where they always have.</p>
-  <section class="ops-panel"><h2>Publishing</h2><div data-panel="publishing"><p class="ops-note">Reading\\u2026</p></div></section>
-  <section class="ops-panel"><h2>Checks</h2><div data-panel="checks"><p class="ops-note">Reading\\u2026</p></div></section>
-  <section class="ops-panel"><h2>The site</h2><div data-panel="site"><p class="ops-note">Reading\\u2026</p></div></section>
-  <section class="ops-panel"><h2>Backup</h2><div data-panel="backup"><p class="ops-note">Reading\\u2026</p></div></section>
-  <section class="ops-panel"><h2>Doors</h2><div data-panel="doors"><p class="ops-note">Reading\\u2026</p></div></section>
-</main>
-<script>
-(function () {
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function when(iso) { return iso ? String(iso).replace("T", " ").slice(0, 16) + " UTC" : "\\u2014"; }
-  function rows(el, pairs) {
-    el.innerHTML = pairs.map(function (p) {
-      return '<div class="ops-row"><span class="k">' + esc(p[0]) + '</span><span class="v">' + esc(p[1]) + "</span></div>";
-    }).join("");
-  }
-  function note(el, text) { el.innerHTML = '<p class="ops-note">' + esc(text) + "</p>"; }
-  fetch("/ops/data", { headers: { "accept": "application/json" } })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      rows(document.querySelector('[data-panel="publishing"]'), [
-        ["Last publish run", when(d.publishing.at)],
-        ["Run result", d.publishing.result],
-        ["Publish step", d.publishing.published],
-        ["Commit", d.publishing.commit]
-      ]);
-      rows(document.querySelector('[data-panel="checks"]'),
-        d.checks.rows.map(function (c) { return [c.name, c.result + " \\u00b7 " + when(c.at)]; }));
-      rows(document.querySelector('[data-panel="site"]'), [
-        ["Listings", String(d.build.listings)],
-        ["App pages", String(d.build.appPages)],
-        ["Sitemap addresses", String(d.build.sitemapUrls)],
-        ["Site built", when(d.build.generatedAt)],
-        ["Build stamp", d.build.buildStamp]
-      ]);
-      note(document.querySelector('[data-panel="backup"]'), d.backup.line);
-      var doorRows = [
-        ["Signed in as", d.identity.name || d.identity.email],
-        ["Standing", d.identity.standing],
-        ["Sign-in", "MemberSpark"]
-      ];
-      (d.doorLog.entries || []).forEach(function (e) {
-        doorRows.push([e.label, e.detail + ", " + when(e.at)]);
-      });
-      (d.doorLog.errors || []).forEach(function (e) {
-        doorRows.push(["Function failure", e.detail + ", " + when(e.at)]);
-      });
-      if (d.doorLog.note) doorRows.push(["Door log", d.doorLog.note]);
-      rows(document.querySelector('[data-panel="doors"]'), doorRows);
-    })
-    .catch(function () {
-      document.querySelectorAll("[data-panel]").forEach(function (el) {
-        note(el, "The standing could not be read just now.");
-      });
-    });
-})();
-</script>
-</body>
-</html>
-"""
-
-
 def js_string_module(export_name, value, header):
     """A generated JS module carrying one string, byte for byte
-    (the certifiablemedia shop's ops-page module shape)."""
+    (the certifiablemedia shop's page-module shape)."""
     return header + "export const " + export_name + " = " + json.dumps(value) + ";\n"
 
 
@@ -2408,29 +2301,6 @@ a.store-badge:hover { filter: brightness(0.96); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .detail-card { padding: 18px; }
 }
-
-/* ---------- Ops surface (issue #32) ---------- */
-/* The /ops page is served by a Pages Function to a session with
-   standing; these rules dress it in the site's own tokens. */
-.ops-header { background: var(--header-bg); border-bottom: 1px solid var(--card-edge); }
-.ops-header-inner { max-width: 880px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.ops-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; }
-.ops-brand img { width: 36px; height: 36px; }
-.ops-brand em { font-style: normal; color: var(--accent); }
-.ops-account { margin-left: auto; display: flex; align-items: center; gap: 4px; }
-.ops-account form { margin: 0; }
-.ops-signout { font: inherit; font-size: 0.88rem; color: var(--muted); background: none; border: none; padding: 8px; min-height: 44px; cursor: pointer; text-decoration: underline; }
-.ops-banner { background: var(--accent-soft); color: var(--ink); text-align: center; padding: 8px 12px; font-weight: 600; }
-.ops-main { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
-.ops-main h1 { margin: 6px 0 4px; }
-.ops-sub { color: var(--muted); margin: 0 0 18px; }
-.ops-panel { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 16px 18px; margin: 0 0 14px; }
-.ops-panel h2 { margin: 0 0 10px; font-size: 1.05rem; }
-.ops-row { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--card-edge); }
-.ops-row:first-of-type { border-top: none; }
-.ops-row .k { color: var(--muted); }
-.ops-row .v { text-align: right; font-weight: 600; }
-.ops-note { color: var(--muted); margin: 8px 0 0; }
 """
 
 JS_CONTENT = r"""
@@ -3344,14 +3214,10 @@ self.addEventListener("activate", (e) => {{
 self.addEventListener("fetch", (e) => {{
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
-  // The Ops surface, the MemberSpark sign-in road and the
-  // operator door are fenced from this cache by construction
-  // (issues #32 and #55): the worker never answers for them
-  // and never stores their answers, so no signed-in face can
-  // be served to another request.
-  if (u.pathname === "/ops" || u.pathname.startsWith("/ops/") ||
-      u.pathname === "/ops-signout" || u.pathname.startsWith("/auth/memberspark/") ||
-      u.pathname.startsWith("/operator/")) return;
+  // The operator door is fenced from this cache by
+  // construction (issues #55 and #70): the worker never
+  // answers for it and never stores its answers.
+  if (u.pathname.startsWith("/operator/")) return;
   e.respondWith(
     caches.match(e.request).then((hit) => {{
       if (hit) return hit;
@@ -3554,43 +3420,17 @@ def main():
     write("manifest.webmanifest", MANIFEST)
     write("sw.js", build_sw(build_id))
     print("pwa: manifest, sw.js (%s), icons" % build_id)
-    # The Ops surface's generated modules (issue #32): the /ops
-    # Function serves the Ops page and the 404 page from these
-    # modules, never from published static files, and reads the
-    # build record for the site panel. The 404 module carries
-    # build_404's exact bytes, so the face the Function serves
-    # to a non-holder is the site's ordinary 404 page.
+    # The operator door's 404 module (issues #32, #55 and #70):
+    # it carries build_404's exact bytes, so the door's dark face
+    # is the site's ordinary 404 page.
     write("functions/lib/not-found-page.js", js_string_module(
         "NOT_FOUND_HTML", not_found_html,
         "// The site's ordinary 404 page, generated from\n"
         "// build_404 in generate.py \u2014 do not edit by hand\n"
-        "// (issue #32). Served by functions/ops.js, with status\n"
-        "// 404, to anyone who does not hold the Ops grant: the\n"
+        "// (issue #32). Served by functions/operator/door.js,\n"
+        "// with status 404, while the door stands dark: the\n"
         "// same bytes Pages serves for any missing page.\n"))
-    write("functions/lib/ops-page.js", js_string_module(
-        "OPS_PAGE_HTML", build_ops_page(),
-        "// The Ops page's full face, generated from\n"
-        "// build_ops_page in generate.py \u2014 do not edit by\n"
-        "// hand (issue #32). Served by functions/ops.js only\n"
-        "// to a session with standing; everyone else is served\n"
-        "// the not-found page (functions/lib/not-found-page.js).\n"))
-    build_record = {
-        "generatedAt": datetime.datetime.now(
-            datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "buildStamp": build_id,
-        "listings": len(apps),
-        "appPages": len(apps),
-        "sitemapUrls": sitemap_text.count("<loc>"),
-    }
-    write("functions/lib/build-record.js",
-          "// The build record the Ops surface reads for its\n"
-          "// site panel, generated by generate.py \u2014 do not\n"
-          "// edit by hand (issue #32). It states what this\n"
-          "// tree's generation knew: when it ran and what the\n"
-          "// catalogue held. It is a read, never a writer.\n"
-          "export const BUILD_RECORD = "
-          + json.dumps(build_record, indent=1) + ";\n")
-    print("ops: page, not-found and build-record modules written")
+    print("operator door: not-found module written")
     write("README.md", build_readme())
     print("done: index, %d detail pages, sitemap, robots, assets, README"
           % len(apps))

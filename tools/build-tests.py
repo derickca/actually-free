@@ -48,7 +48,7 @@ SUITES = [
       "test_apple_catalog.py"], 600),
     ("Bing submission suite", ["python3", "test_bing_submit.py"], 600),
     ("Deploy guards suite", ["python3", "test_deploy_guards.py"], 600),
-    ("Ops surface suite", ["node", "test_ops.mjs"], 600),
+    ("Ops removal suite", ["python3", "test_ops_removed.py"], 600),
     ("Operator door suite", ["node", "test_operator_door.mjs"], 600),
     ("App-kit pin suite", ["node", "test_app_kit_pin.mjs"], 600),
     ("Look kit suite", ["node", "test_look_kit.mjs"], 600),

@@ -5,14 +5,22 @@ standard lives in agents-policy at
 standards/operations/log-monitoring.md; this file is the app's own
 contract under it.
 
-Actually Free is a generated static directory with one signed-in
-surface. The pages a visitor sees are built by generate.py from
-the seed files and committed; publishing uploads the committed
-tree. The visitor side has no accounts and no store of its own.
-Since actually-free #32 the product also carries server-side
-Functions: the MemberSpark sign-in road and the Ops surface at
-/ops, with standing judged per request from the session. Every
-part of the standard below is read against that shape.
+Actually Free is a generated static directory with no sign-in.
+The pages a visitor sees are built by generate.py from the seed
+files and committed; publishing uploads the committed tree. The
+visitor side has no accounts and no store of its own. Its one set
+of server-side Functions is the machine operator door under
+/operator/ (issue #55). Every part of the standard below is read
+against that shape.
+
+**Since issue #70** the Ops surface at /ops and its MemberSpark
+sign-in road are removed (the owner's ruling, docs/OPS.md), and
+so is their writer, functions/lib/ops-log.js. The sign-in audit
+entries and the Function error entries those roads wrote stand in
+AF_LOGS as records, and the operator door's audit answer still
+counts them. Nothing writes them now. The sections below that
+describe the Ops door's writes and gates are the record of what
+those roads did while they stood.
 
 ## The logs the product keeps
 
