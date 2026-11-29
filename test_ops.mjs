@@ -342,8 +342,11 @@ let opsCookie;
       d.checks && Array.isArray(d.checks.rows) &&
       !("note" in d.publishing) && !("note" in d.checks)
   );
-  const tampered =
-    opsCookie.slice(0, -2) + (opsCookie.endsWith("A") ? "B" : "A") + opsCookie.slice(-1);
+  // The replacement is chosen by the character it replaces, so
+  // the tampered value always differs (issue #60).
+  const swapped = opsCookie.slice(-2, -1) === "A" ? "B" : "A";
+  const tampered = opsCookie.slice(0, -2) + swapped + opsCookie.slice(-1);
+  check("the tampered session differs from the real one", tampered !== opsCookie);
   const forged = await opsPage.onRequest({
     request: get("/ops", tampered),
     env: ENV,
