@@ -26,6 +26,10 @@ const KITFILES = {
   "kit/signin-memberspark/memberspark.js": "export const a = 1;\n",
   "kit/signin-memberspark/test/a.test.mjs": "// t\n",
   "kit/signin-shared/test-pin.mjs": "// pin\n",
+  "kit/agents/agents.js": "// agents\n",
+  "kit/membership/membership.js": "// membership\n",
+  "kit/ui-memberspark/initials.js": "// initials\n",
+  "kit/ui-shared/account-control.js": "// shared\n",
   "kit/services/mail.js": "// mail\n",
   "src/app.js": "// the product code, never pinned\n",
 };
@@ -54,14 +58,18 @@ test("hashFile normalises CRLF to LF before hashing", () => {
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
-test("buildPin records every file in each kit, plus signin-shared, and none of the product code", () => {
+test("buildPin records every file in each kit, plus signin-shared, membership, agents, ui-memberspark and ui-shared, and none of the product code", () => {
   const { root, rec } = pinned();
   try {
     assert.deepEqual(Object.keys(rec.files).sort(), [
+      "kit/agents/agents.js",
+      "kit/membership/membership.js",
       "kit/services/mail.js",
       "kit/signin-memberspark/memberspark.js",
       "kit/signin-memberspark/test/a.test.mjs",
       "kit/signin-shared/test-pin.mjs",
+      "kit/ui-memberspark/initials.js",
+      "kit/ui-shared/account-control.js",
     ]);
     assert.deepEqual(rec.kits, ["signin-memberspark", "services"]);
     assert.equal(rec.commit, "a".repeat(40));
@@ -113,6 +121,21 @@ test("a missing file fails", () => {
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+// signin-memberspark loads agents/agents.js (Spec 2, "agents/"), so a
+// copy of it carries agents/ beside it, as every signin-* kit carries
+// signin-shared.
+test("signin-memberspark is pinned with agents/, and a copy without it fails as missing", () => {
+  const { root, rec } = pinned();
+  try {
+    assert.ok(rec.files["kit/agents/agents.js"], "agents/ is recorded");
+    const bare = { ...rec, files: Object.fromEntries(Object.entries(rec.files).filter(([f]) => !f.startsWith("kit/agents/"))) };
+    rmSync(path.join(root, "kit/agents"), { recursive: true, force: true });
+    const r = checkPin(root, bare);
+    assert.equal(r.ok, false);
+    assert.deepEqual(r.missing, ["agents/"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("a kit named in kits with no copied files fails as missing", () => {
   const { root } = pinned();
   try {
@@ -126,7 +149,7 @@ test("a kit named in kits with no copied files fails as missing", () => {
 });
 
 test("the pin record is excluded even when one sits inside a kit folder", () => {
-  const root = app({ "signin-memberspark/memberspark.js": "x\n", "signin-shared/test-pin.mjs": "y\n" });
+  const root = app({ "signin-memberspark/memberspark.js": "x\n", "signin-shared/test-pin.mjs": "y\n", "membership/membership.js": "z\n", "agents/agents.js": "z\n", "ui-memberspark/initials.js": "i\n", "ui-shared/account-control.js": "c\n" });
   try {
     writeFileSync(path.join(root, "signin-memberspark", PIN_FILE), "{}");
     const rec = buildPin(root, { commit: "b".repeat(40), pinned_on: "2026-11-29", kits: ["signin-memberspark"] });
@@ -163,7 +186,54 @@ test("--write writes a record that then checks clean", () => {
     const rec = JSON.parse(readFileSync(path.join(root, PIN_FILE), "utf8"));
     assert.equal(rec.commit, "c".repeat(40));
     assert.match(rec.pinned_on, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(Object.keys(rec.files).length, 4);
+    assert.equal(Object.keys(rec.files).length, 8);
     assert.equal(run([root]).status, 0);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+// app-kit #21 (Spec 2): signin-memberspark imports membership/, so a pin
+// of signin-memberspark carries membership/ the way it carries
+// signin-shared, and a copy without it fails as missing.
+test("a pin of signin-memberspark carries membership/ too, and fails without it", () => {
+  const root = app({ "signin-memberspark/memberspark.js": "x\n", "signin-shared/test-pin.mjs": "y\n", "membership/membership.js": "z\n", "agents/agents.js": "a\n", "ui-memberspark/initials.js": "i\n", "ui-shared/account-control.js": "c\n" });
+  try {
+    const rec = buildPin(root, { commit: "c".repeat(40), pinned_on: "2026-11-29", kits: ["signin-memberspark"] });
+    assert.equal(typeof rec.files["membership/membership.js"], "string");
+    writeFileSync(path.join(root, PIN_FILE), JSON.stringify(rec));
+    assert.equal(checkPin(root).ok, true);
+    rmSync(path.join(root, "membership"), { recursive: true, force: true });
+    const r = checkPin(root);
+    assert.equal(r.ok, false);
+    assert.deepEqual(r.missing, ["membership/membership.js"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("a pin of signin-local alone does not ask for membership/", () => {
+  const root = app({ "signin-local/local.js": "x\n", "signin-shared/test-pin.mjs": "y\n" });
+  try {
+    const rec = buildPin(root, { commit: "d".repeat(40), pinned_on: "2026-11-29", kits: ["signin-local"] });
+    writeFileSync(path.join(root, PIN_FILE), JSON.stringify(rec));
+    assert.equal(checkPin(root).ok, true);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("buildPin records ui-shared with any ui-* kit (app-kit #81)", () => {
+  const root = app({ "kit/ui-local/control.js": "// local\n", "kit/ui-shared/account-control.js": "// shared\n" });
+  try {
+    const rec = buildPin(root, { commit: "b".repeat(40), pinned_on: "2026-11-29", kits: ["ui-local"] });
+    assert.deepEqual(Object.keys(rec.files).sort(), ["kit/ui-local/control.js", "kit/ui-shared/account-control.js"]);
+    assert.deepEqual(rec.kits, ["ui-local"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("buildPin records ui-memberspark and ui-shared with signin-memberspark, which draws its initials from them (app-kit #83)", () => {
+  const root = app({
+    "kit/signin-memberspark/memberspark.js": "x\n", "kit/signin-shared/s.js": "s\n", "kit/membership/m.js": "m\n", "kit/agents/a.js": "a\n",
+    "kit/ui-memberspark/initials.js": "i\n", "kit/ui-shared/account-control.js": "c\n",
+  });
+  try {
+    const rec = buildPin(root, { commit: "c".repeat(40), pinned_on: "2026-11-29", kits: ["signin-memberspark"] });
+    assert.ok("kit/ui-memberspark/initials.js" in rec.files);
+    assert.ok("kit/ui-shared/account-control.js" in rec.files);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

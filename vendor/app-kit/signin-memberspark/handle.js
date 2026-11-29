@@ -16,8 +16,12 @@
 //                and it reads and writes its own cookie. d1SessionStore(db)
 //                unless set
 //   secret       the app's secret for sealing cookies (16+ characters)
+//   signInPage   the product's own sign-in address, e.g. "/sign-in" (app-kit
+//                #99): a GET there starts the sign-in road at once, its
+//                returnTo kept, so the product needs no button page
 //   roads        switches: { signIn, popup, silent, initiateLogin, callback,
-//                signOut, backchannelLogout, events, completionScript } are on unless set
+//                signOut, backchannelLogout, events, completionScript, arrivalScript }
+//                are on unless set
 //                false; { fedcm, recover } are off unless set true
 //   publicDevice true when the product knows its device is public
 //   lengths      sessionLengths(...), to shorten a session
@@ -61,6 +65,7 @@ import {
   POPUP_COMPLETE_TYPE, POPUP_FAILED_TYPE, POPUP_CANCELLED_TYPE, SILENT_REQUIRED_TYPE, SILENT_UNKNOWN_TYPE,
 } from "./memberspark.js";
 import { fedcmJudge } from "./fedcm.js";
+import { arrivalScriptResponse } from "./arrival.js";
 import { newSession, isShared, isLive, SESSION_LENGTHS } from "../signin-shared/sessions.js";
 import { d1SessionStore } from "../signin-shared/d1-sessions.js";
 import { refusalPages } from "../signin-shared/refusals.js";
@@ -72,6 +77,8 @@ import { htmlResponse, readCookie, safeReturnPath } from "../signin-shared/html.
 export const APP_ROUTES = Object.freeze({
   ...ROUTES, signOut: "/auth/memberspark/sign-out", fedcm: "/auth/memberspark/fedcm",
   completionScript: "/auth/memberspark/complete.js",
+  // #93: the page-side arrival check (arrival.js), FedCM first and the frame second
+  arrivalScript: "/auth/memberspark/arrival.js",
 });
 export const ARRIVAL_SECONDS = 15 * 60;
 const ARRIVAL_COOKIE = "app_ms_arrival";
@@ -79,7 +86,7 @@ const RETRY_COOKIE = "app_ms_retry"; // #690: this callback has already been res
 const RETRY_SECONDS = 10 * 60;
 const FEDCM_COOKIE = "app_ms_fedcm";
 const FEDCM_SECONDS = 10 * 60;
-const ROADS_ON = { signIn: true, popup: true, silent: true, initiateLogin: true, callback: true, signOut: true, backchannelLogout: true, events: true, completionScript: true, fedcm: false, recover: false };
+const ROADS_ON = { signIn: true, popup: true, silent: true, initiateLogin: true, callback: true, signOut: true, backchannelLogout: true, events: true, completionScript: true, arrivalScript: true, fedcm: false, recover: false };
 const judges = new WeakMap();
 const STORE_CALLS = ["create", "get", "touch", "end", "endBySid", "endBySub", "endAllForAccount", "readCookie", "cookieLines"];
 
@@ -107,6 +114,7 @@ function roadOf(pathname) {
   if (pathname === APP_ROUTES.signOut) return "signOut";
   if (pathname === APP_ROUTES.fedcm) return "fedcm";
   if (pathname === APP_ROUTES.completionScript) return "completionScript";
+  if (pathname === APP_ROUTES.arrivalScript) return "arrivalScript";
   return routeName(pathname);
 }
 
@@ -333,7 +341,7 @@ async function recover(request, hooks, o, options, env, returnTo, why) {
   const to = returnTo ? safeReturnPath(returnTo) : "/";
   if (await currentSession(request, options, env)) return seeOther(to);
   if (readCookie(request, RETRY_COOKIE)) return refuse(hooks, "failed", [clear(RETRY_COOKIE, "/auth/memberspark")], { road: "callback", reason: "the callback failed again after its one restart: " + why, request });
-  const restart = to === "/" ? APP_ROUTES.signIn : APP_ROUTES.signIn + "?returnTo=" + encodeURIComponent(to);
+  const restart = APP_ROUTES.signIn + "?again=1" + (to === "/" ? "" : "&returnTo=" + encodeURIComponent(to));
   return seeOther(restart, [`${RETRY_COOKIE}=1; Path=/auth/memberspark; HttpOnly; Secure; SameSite=Lax; Max-Age=${RETRY_SECONDS}`]);
 }
 
@@ -349,7 +357,7 @@ async function callbackRoad(request, hooks, o, options, env) {
       return htmlResponse(signInNotReturnPage({ productName: hooks.pages?.productName ?? "Home", homeUrl: "/" }), 400);
     }
     if (o.roads.recover) return recover(request, hooks, o, options, env, err?.returnTo, String(err?.message || err));
-    if (err?.noFlow) return seeOther(APP_ROUTES.signIn);
+    if (err?.noFlow) return seeOther(APP_ROUTES.signIn + "?again=1");
     return refuse(hooks, "failed", [], { road: "callback", reason: String(err?.message || err), request });
   }
   // The word outcomes (a decline, a popup failure, the silent verdicts)
@@ -421,7 +429,8 @@ async function fedcmRoad(request, hooks, o) {
   if (request.method === "GET") {
     const nonce = crypto.randomUUID();
     const note = await seal(o.secret, "fedcm", JSON.stringify({ nonce, exp: o.now + FEDCM_SECONDS }));
-    return json({ nonce }, [`${FEDCM_COOKIE}=${note}; Path=${path}; HttpOnly; Secure; SameSite=Lax; Max-Age=${FEDCM_SECONDS}`]);
+    // #93: the ask names the centre's config and this product, so the page holds no setting
+    return json({ nonce, configURL: o.kit.issuer + "/fedcm/config.json", clientId: o.kit.clientId }, [`${FEDCM_COOKIE}=${note}; Path=${path}; HttpOnly; Secure; SameSite=Lax; Max-Age=${FEDCM_SECONDS}`]);
   }
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "GET, POST" } });
   const from = request.headers.get("origin");
@@ -453,8 +462,22 @@ async function fedcmRoad(request, hooks, o) {
   return json({ signedIn: true }, [...spent, ...cookies]);
 }
 
+// app-kit #99 (#98): the product's own sign-in address, when it names
+// one, is the kit's sign-in road itself, so no product shows a button
+// page between a person and MemberSpark. It must be a path of the
+// product's own, and not one of the kit's addresses.
+function signInPageOf(options) {
+  const page = options.signInPage;
+  if (page === undefined) return null;
+  if (typeof page !== "string" || !page.startsWith("/") || page.startsWith("//") || page.includes("\\") || roadOf(page)) {
+    throw new Error("handle: options.signInPage must be a path of the product's own, such as \"/sign-in\", and not a kit address");
+  }
+  return page;
+}
+
 export async function handle(request, env, ctx, hooks = {}, options = {}) {
-  const road = roadOf(new URL(request.url).pathname);
+  const pathname = new URL(request.url).pathname;
+  const road = roadOf(pathname) ?? (pathname === signInPageOf(options) ? "signIn" : null);
   if (!road || road === "signedOut") return null; // signedOut: the product's own page
   const o = settings(options, env);
   if (!o.roads[road]) return null;
@@ -462,7 +485,13 @@ export async function handle(request, env, ctx, hooks = {}, options = {}) {
   switch (road) {
     case "signIn": {
       const fresh = url.searchParams.get("fresh") === "1";
-      return o.kit.signIn(request, { returnTo: url.searchParams.get("returnTo") || "/", ...(fresh ? { maxAge: 0 } : {}) });
+      // app-kit #99: a restart the kit itself sends (again=1, after a
+      // callback that lost its flow) goes to MemberSpark's own screen,
+      // never prompt=none: a browser that does not carry the flow cookie
+      // back would otherwise ride prompt=none round and round with no
+      // person in it.
+      const interactive = url.searchParams.get("again") === "1";
+      return o.kit.signIn(request, { returnTo: url.searchParams.get("returnTo") || "/", ...(fresh ? { maxAge: 0 } : {}), ...(interactive ? { interactive } : {}) });
     }
     case "popup": return o.kit.startPopupSignIn(request);
     case "silent": return o.kit.startSilentCheck(request);
@@ -473,6 +502,7 @@ export async function handle(request, env, ctx, hooks = {}, options = {}) {
     case "events": return eventsRoad(request, hooks, o);
     case "fedcm": return fedcmRoad(request, hooks, o);
     case "completionScript": return completionScriptResponse();
+    case "arrivalScript": return arrivalScriptResponse();
     default: return null;
   }
 }

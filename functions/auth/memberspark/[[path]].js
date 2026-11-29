@@ -183,13 +183,14 @@ export async function viaKit(settings, request) {
 
 // app-kit gap (issue #58): the no-flow restart and the
 // not-a-return page are not told to hooks.refused. Each has one
-// shape on the callback road — the bare 303 to the sign-in
-// start, and the 400 page carrying no refusal code — so their
-// entries are written from that.
+// shape on the callback road — the 303 to the sign-in start
+// marked again=1 (app-kit #99's interactive restart), and the
+// 400 page carrying no refusal code — so their entries are
+// written from that.
 async function auditUntold(settings, answer) {
   if (
     answer.status === 303 &&
-    answer.headers.get("location") === APP_ROUTES.signIn
+    answer.headers.get("location") === APP_ROUTES.signIn + "?again=1"
   ) {
     await recordSignInRefusal(settings, { door: "ops-door", reason: "no-flow" });
   } else if (answer.status === 400 && !answer.headers.get("x-refusal-code")) {

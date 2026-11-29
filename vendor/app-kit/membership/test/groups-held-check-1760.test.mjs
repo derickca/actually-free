@@ -7,8 +7,12 @@
 // the fake, as the real centre sends them.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createMemberSparkKit } from "../memberspark.js";
-import { fakeMemberSpark } from "../fake.js";
+import { createMemberSparkKit } from "../../signin-memberspark/memberspark.js";
+import { createMembership } from "../membership.js";
+import { fakeMemberSpark } from "../../signin-memberspark/fake.js";
+
+// The app's shape (Spec 2): the sign-in kit, with membership/ built on it.
+const withMembership = (kit) => ({ ...kit, ...createMembership(kit) });
 
 const REDIRECT = "https://product.example.test/auth/callback";
 const asSent = (token) => ({
@@ -24,7 +28,7 @@ async function rig() {
     calls: [], answers: new Map(), feed: [], cursor: 0, down: false,
   };
   let clock = 1_000_000;
-  const kit = createMemberSparkKit({
+  const kit = withMembership(createMemberSparkKit({
     clientId: "testproduct",
     clientSecret: "test-secret",
     redirectUri: REDIRECT,
@@ -47,7 +51,7 @@ async function rig() {
       }
       return fake.fetch(new Request(url, opts));
     },
-  });
+  }));
   const tick = (ms) => { clock += ms; };
   const checks = () => centre.calls.filter((c) => c.includes("/check/")).length;
   const send = async (claims, handlers = {}) => {

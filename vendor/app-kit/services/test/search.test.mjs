@@ -1,0 +1,138 @@
+// services/search: search.notify(urls) sends on search-discovery's road
+// (spec 02, "services/search"), up to 10,000 URLs a call, drops a URL
+// already sent that day (the day's list in the app's D1), checks the
+// app's <key>.txt answers first, and tells a failure once.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { init } from "../index.js";
+import { d1 } from "./d1.mjs";
+
+const HOST = "dinnertips.test";
+const KEY = "0123456789abcdef0123456789abcdef";
+const DAY = Date.UTC(2026, 10, 29, 12);
+const page = (n) => `https://${HOST}/tips/${n}`;
+const count = (db) => db.raw.prepare("SELECT count(*) AS n FROM search_sent").get().n;
+
+function world({ answer = 200, keyFile = { status: 200, body: KEY }, now = () => DAY } = {}) {
+  const calls = [];
+  const problems = [];
+  const db = d1();
+  const fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), method: init.method ?? "GET", body: init.body, headers: init.headers });
+    if (String(url) === `https://${HOST}/${KEY}.txt`) {
+      if (keyFile instanceof Error) throw keyFile;
+      return new Response(keyFile.body, { status: keyFile.status });
+    }
+    if (String(url) === "https://api.indexnow.org/indexnow") {
+      if (answer instanceof Error) throw answer;
+      return new Response("", { status: answer });
+    }
+    throw new Error(`reached outside the test: ${url}`);
+  };
+  const svc = init({ product: "dinnertips", search: { key: KEY, host: HOST, db, problem: (p) => problems.push(p) } }, { fetch, now });
+  const posts = () => calls.filter((c) => c.method === "POST").map((c) => JSON.parse(c.body));
+  return { svc, calls, posts, problems, db };
+}
+
+test("notify posts search-discovery's payload to api.indexnow.org after the key file answers", async () => {
+  const w = world();
+  const out = await w.svc.search.notify([page(1), page(2)]);
+  assert.deepEqual(out, { ok: true, status: 200, sent: 2, dropped: 0 });
+  assert.equal(w.calls[0].url, `https://${HOST}/${KEY}.txt`);
+  assert.equal(w.calls[0].method, "GET");
+  const post = w.calls[1];
+  assert.equal(post.url, "https://api.indexnow.org/indexnow");
+  assert.equal(new Headers(post.headers).get("content-type"), "application/json; charset=utf-8");
+  assert.deepEqual(JSON.parse(post.body), { host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: [page(1), page(2)] });
+  assert.deepEqual(w.problems, []);
+});
+
+test("a 202 is accepted too", async () => {
+  const w = world({ answer: 202 });
+  assert.deepEqual(await w.svc.search.notify([page(1)]), { ok: true, status: 202, sent: 1, dropped: 0 });
+});
+
+test("a URL already sent today is dropped, kept in D1 one row per URL; a new day sends it again", async () => {
+  let now = DAY;
+  const w = world({ now: () => now });
+  await w.svc.search.notify([page(1), page(2)]);
+  const again = await w.svc.search.notify([page(2), page(3), page(3)]);
+  assert.deepEqual(again, { ok: true, status: 200, sent: 1, dropped: 2 });
+  assert.deepEqual(w.posts()[1].urlList, [page(3)]);
+  const rows = w.db.raw.prepare("SELECT day, url FROM search_sent ORDER BY url").all().map((r) => ({ ...r }));
+  assert.deepEqual(rows, [1, 2, 3].map((n) => ({ day: "2026-11-29", url: page(n) })));
+
+  const allSent = await w.svc.search.notify([page(1)]);
+  assert.deepEqual(allSent, { ok: true, status: 0, sent: 0, dropped: 1 });
+  assert.equal(w.calls.length, 4, "nothing left to send sends nothing, and fetches no key file");
+
+  now = DAY + 24 * 3600 * 1000;
+  assert.deepEqual(await w.svc.search.notify([page(1)]), { ok: true, status: 200, sent: 1, dropped: 0 });
+  const left = w.db.raw.prepare("SELECT day, url FROM search_sent").all().map((r) => ({ ...r }));
+  assert.deepEqual(left, [{ day: "2026-11-30", url: page(1) }], "yesterday's list is cleared");
+});
+
+test("up to 10,000 URLs a call; more throws and sends nothing", async () => {
+  const w = world();
+  const many = Array.from({ length: 10_000 }, (_, i) => page(i));
+  assert.equal((await w.svc.search.notify(many)).sent, 10_000);
+  assert.equal(count(w.db), 10_000);
+  const w2 = world();
+  await assert.rejects(w2.svc.search.notify([...many, page("x")]), /10,000/);
+  assert.equal(w2.calls.length, 0);
+});
+
+test("a URL off the app's host, or not https, throws and sends nothing", async () => {
+  const w = world();
+  await assert.rejects(w.svc.search.notify([page(1), "https://other.test/a"]), /dinnertips\.test/);
+  await assert.rejects(w.svc.search.notify([`http://${HOST}/a`]), /https/);
+  await assert.rejects(w.svc.search.notify("not a list"), TypeError);
+  assert.equal(w.calls.length, 0);
+});
+
+for (const [name, keyFile] of [
+  ["missing", { status: 404, body: "no" }],
+  ["wrong", { status: 200, body: "another-key" }],
+  ["unreachable", new Error("down")],
+]) {
+  test(`a ${name} key file sends nothing and is told once as search_notify_failed`, async () => {
+    const w = world({ keyFile });
+    const out = await w.svc.search.notify([page(1), page(2)]);
+    const status = keyFile instanceof Error ? 0 : keyFile.status;
+    assert.deepEqual(out, { ok: false, status, error: "key_file", sent: 0, dropped: 0 });
+    assert.equal(w.posts().length, 0);
+    assert.deepEqual(w.problems, [{ code: "search_notify_failed", product: "dinnertips", host: HOST, reason: "key_file", status, count: 2, at: new Date(DAY).toISOString() }]);
+    assert.equal(count(w.db), 0);
+  });
+}
+
+for (const [answer, reason] of [[422, "refused"], [429, "refused"], [500, "refused"], [new Error("down"), "unreachable"]]) {
+  test(`an IndexNow answer of ${answer instanceof Error ? "none" : answer} is told once, records nothing, and a retry sends again`, async () => {
+    const w = world({ answer });
+    const out = await w.svc.search.notify([page(1)]);
+    assert.deepEqual(out, { ok: false, status: answer instanceof Error ? 0 : answer, error: reason, sent: 0, dropped: 0 });
+    assert.equal(w.problems.length, 1);
+    assert.equal(w.problems[0].code, "search_notify_failed");
+    assert.equal(w.problems[0].reason, reason);
+    assert.equal(count(w.db), 0);
+    await w.svc.search.notify([page(1)]);
+    assert.equal(w.posts().length, 2, "an unsent URL is not on the day's list");
+  });
+}
+
+test("a problem hook that throws does not hide the failure", async () => {
+  const svc = init({ product: "dinnertips", search: { key: KEY, host: HOST, db: d1(), problem: () => { throw new Error("log down"); } } },
+    { fetch: async (u) => String(u).endsWith(".txt") ? new Response(KEY) : new Response("", { status: 500 }), now: () => DAY });
+  assert.deepEqual(await svc.search.notify([page(1)]), { ok: false, status: 500, error: "refused", sent: 0, dropped: 0 });
+});
+
+test("init needs search's key, host, db and problem hook", () => {
+  const base = { key: KEY, host: HOST, db: d1(), problem: () => {} };
+  for (const drop of ["key", "host", "db", "problem"]) {
+    const search = { ...base };
+    delete search[drop];
+    assert.throws(() => init({ product: "dinnertips", search }), new RegExp(`search\\.${drop}`));
+  }
+  assert.throws(() => init({ product: "dinnertips", search: { ...base, host: "https://dinnertips.test" } }), /search\.host/);
+  assert.equal(init({ product: "dinnertips" }).search, undefined);
+});

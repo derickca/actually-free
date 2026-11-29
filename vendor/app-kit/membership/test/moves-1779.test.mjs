@@ -34,7 +34,11 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-import { createMemberSparkKit } from "../memberspark.js";
+import { createMemberSparkKit } from "../../signin-memberspark/memberspark.js";
+import { createMembership } from "../membership.js";
+
+// The app's shape (Spec 2): the sign-in kit, with membership/ built on it.
+const withMembership = (kit) => ({ ...kit, ...createMembership(kit) });
 
 const SERVICE = new URL("../../service/", import.meta.url);
 const jose = await import(pathToFileURL(createRequire(new URL("package.json", SERVICE)).resolve("jose")).href);
@@ -113,13 +117,13 @@ async function centre() {
     sqlite.prepare("INSERT INTO products (id, name, status, created_at, secret_hash, events_uri) VALUES (?, ?, 'active', ?, ?, ?)")
       .run(pid, "Test " + pid, PAST, await sha256hex(secret), "https://" + pid + ".example.test/events");
     const fetcher = (url, opts = {}) => worker.fetch(new Request(url, opts), env, CTX);
-    kits[pid] = createMemberSparkKit({
+    kits[pid] = withMembership(createMemberSparkKit({
       clientId: pid,
       clientSecret: secret,
       redirectUri: "https://" + pid + ".example.test/auth/callback",
       issuer: ORIGIN,
       fetch: fetcher,
-    });
+    }));
     // The same credential, for calls the kit would never make.
     raw[pid] = (path, opts = {}) => fetcher(ORIGIN + path, {
       ...opts, headers: { authorization: "Basic " + btoa(pid + ":" + secret), "content-type": "application/json", ...(opts.headers || {}) },

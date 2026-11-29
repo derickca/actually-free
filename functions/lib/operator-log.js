@@ -34,6 +34,11 @@
 
 export const FINDING_EXPLAINED_ACT = "finding-explained";
 
+// This product's own id at the centre: the audience every
+// operator assertion names, and the product every run record
+// and per-product question is about.
+export const OPERATOR_PRODUCT_ID = "actually-free";
+
 const REFUSAL_REASONS = new Set(["credential", "assertion", "question", "act", "shape"]);
 
 function isoTime(at) {
@@ -63,8 +68,9 @@ async function writeEntry(env, family, entry) {
 }
 
 // One entry per admitted lookup, written before the answer:
-// who looked, at what, which question, and that the road
-// was Admin.
+// who looked, at what, which question, and the road it came
+// by — admin for an owner's session, centre for the centre
+// asking as itself (app-kit ops/'s road words).
 export async function recordOperatorLookup(env, input = {}) {
   return writeEntry(env, "operator-lookup", {
     kind: "operator-lookup",
@@ -72,7 +78,7 @@ export async function recordOperatorLookup(env, input = {}) {
     by: String(input.by || ""),
     subject: String(input.subject || ""),
     question: String(input.question || ""),
-    road: "admin",
+    road: input.road === "centre" ? "centre" : "admin",
     at: isoTime(input.at),
   });
 }

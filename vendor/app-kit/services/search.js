@@ -1,0 +1,80 @@
+// services/search: search.notify(urls) (spec 02, "services/search"). It
+// sends on search-discovery's one road, the request its search-notify.py
+// makes: POST api.indexnow.org/indexnow with host, key, keyLocation and
+// urlList, at most 10,000 URLs. A URL already sent that day is dropped; the
+// day's list is the app's D1 table search_sent (services/migrations), one
+// row per URL, written only for a batch IndexNow accepted. The app's
+// <key>.txt must answer at its host root before anything is sent. A
+// failure is told once to the app's problem hook as search_notify_failed.
+const ENDPOINT = "https://api.indexnow.org/indexnow";
+const BATCH = 10_000;
+
+export function searchClient(product, config, { fetch, now }) {
+  const { key, host, db, problem } = config;
+  const keyLocation = `https://${host}/${key}.txt`;
+
+  function check(urls) {
+    if (!Array.isArray(urls)) throw new TypeError("search.notify: urls must be a list.");
+    if (urls.length > BATCH) throw new RangeError(`search.notify: at most 10,000 URLs a call, given ${urls.length}.`);
+    for (const u of urls) {
+      let url;
+      try { url = new URL(u); } catch { throw new TypeError(`search.notify: ${u} is not a URL.`); }
+      if (url.protocol !== "https:") throw new TypeError(`search.notify: ${u} is not https.`);
+      if (url.hostname !== host) throw new TypeError(`search.notify: ${u} is not on ${host}.`);
+    }
+  }
+
+  async function keyFileAnswers() {
+    try {
+      const r = await fetch(keyLocation, { method: "GET" });
+      const body = (await r.text()).trim();
+      return { ok: r.status === 200 && body === key, status: r.status };
+    } catch {
+      return { ok: false, status: 0 };
+    }
+  }
+
+  async function failed(reason, status, count, dropped) {
+    try {
+      await problem({ code: "search_notify_failed", product, host, reason, status, count, at: new Date(now()).toISOString() });
+    } catch {
+      // The answer below still says it failed.
+    }
+    return { ok: false, status, error: reason, sent: 0, dropped };
+  }
+
+  async function notify(urls) {
+    check(urls);
+    const day = new Date(now()).toISOString().slice(0, 10);
+    const { results } = await db.prepare("SELECT url FROM search_sent WHERE day = ?").bind(day).all();
+    const sent = new Set(results.map((r) => r.url));
+    const fresh = [...new Set(urls)].filter((u) => !sent.has(u));
+    const dropped = urls.length - fresh.length;
+    if (fresh.length === 0) return { ok: true, status: 0, sent: 0, dropped };
+
+    const keyFile = await keyFileAnswers();
+    if (!keyFile.ok) return failed("key_file", keyFile.status, fresh.length, dropped);
+
+    let status = 0;
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "content-type": "application/json; charset=utf-8" },
+        body: JSON.stringify({ host, key, keyLocation, urlList: fresh }),
+      });
+      status = r.status;
+    } catch {
+      return failed("unreachable", 0, fresh.length, dropped);
+    }
+    if (status !== 200 && status !== 202) return failed("refused", status, fresh.length, dropped);
+
+    const at = Math.floor(now() / 1000);
+    await db.batch([
+      db.prepare("DELETE FROM search_sent WHERE day < ?").bind(day),
+      ...fresh.map((u) => db.prepare("INSERT OR IGNORE INTO search_sent (day, url, sent_at) VALUES (?, ?, ?)").bind(day, u, at)),
+    ]);
+    return { ok: true, status, sent: fresh.length, dropped };
+  }
+
+  return { notify };
+}

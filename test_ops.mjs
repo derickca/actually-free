@@ -219,9 +219,9 @@ check(
     env: ENV,
   });
   check(
-    "a callback with no flow restarts sign-in (303)",
+    "a callback with no flow restarts sign-in on MemberSpark's own screen (303, again=1)",
     res.status === 303 &&
-      (res.headers.get("location") || "").endsWith(ROUTES.signIn),
+      (res.headers.get("location") || "").endsWith(ROUTES.signIn + "?again=1"),
     "status " + res.status
   );
   check(

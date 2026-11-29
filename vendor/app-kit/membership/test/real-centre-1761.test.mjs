@@ -15,7 +15,11 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-import { createMemberSparkKit } from "../memberspark.js";
+import { createMemberSparkKit } from "../../signin-memberspark/memberspark.js";
+import { createMembership } from "../membership.js";
+
+// The app's shape (Spec 2): the sign-in kit, with membership/ built on it.
+const withMembership = (kit) => ({ ...kit, ...createMembership(kit) });
 
 const SERVICE = new URL("../../service/", import.meta.url);
 const jose = await import(pathToFileURL(createRequire(new URL("package.json", SERVICE)).resolve("jose")).href);
@@ -96,13 +100,13 @@ async function centre() {
       sqlite.prepare("INSERT INTO product_grants (id, account_id, product_id, sees, granted_at) VALUES (?, ?, ?, '[\"own_details\"]', ?)")
         .run("grant-" + pid + "-" + p, "sub-" + p, pid, PAST);
     }
-    kits[pid] = createMemberSparkKit({
+    kits[pid] = withMembership(createMemberSparkKit({
       clientId: pid,
       clientSecret: secret,
       redirectUri: "https://" + pid + ".example.test/auth/callback",
       issuer: ORIGIN,
       fetch: (url, opts = {}) => worker.fetch(new Request(url, opts), env, CTX),
-    });
+    }));
     heard[pid] = [];
   }
   // A person's fresh ID token, minted for the product they act in.

@@ -1,59 +1,48 @@
 // The operator door for MemberSpark Admin (issue #55), on
 // the fleet operator contract (MemberSpark docs/spec/
-// operator-doors.md). The shape is the certifiable.media
-// shop's door carried to this product: one POST address
-// carrying the door's credential (the Bearer header against
-// the OPERATOR_DOOR_SECRET placement, read by this door
-// alone) plus a short-lived assertion minted for that one
-// call, verified in functions/lib/operator-auth.js.
+// operator-doors.md). Since issue #63 the door itself is
+// app-kit's ops/ kit (vendor/app-kit/ops/ops.js): the
+// credential, the call's shape, the assertion and its three
+// shapes, the admission table, the audit line written first
+// and the answer envelope are all the kit's. This file holds
+// only what is this product's own:
 //
-// The door ships dark: while no credential stands placed,
-// every call answers the site's ordinary 404 page — the
-// same bytes Pages serves for any missing page — so the
-// door does not confirm it exists; a non-POST call answers
-// the same face with the credential placed. With a
-// credential placed, a call that fails the credential
-// answers 401, and a call that fails the assertion answers
-// 401, in the shop's shapes; a question this door does not
-// name, and every act, answers 400. Refused calls write a
-// best-effort entry to the door's refusal log; no answer
-// ever changes for that write.
+// - The dark face. While no credential stands placed, every
+//   call answers the site's ordinary 404 page — the same
+//   bytes Pages serves for any missing page — so the door
+//   does not confirm it exists; a non-POST call answers the
+//   same face with the credential placed.
+// - The settings the kit reads, from this product's own
+//   placements: the OPERATOR_DOOR_SECRET placement is the
+//   door's credential, the product id is actually-free, and
+//   the issuer is MemberSpark's unless the env names another.
+// - The per-product questions are about this product alone:
+//   a call naming any other subject for one of them is a
+//   request-shape refusal, before any assertion work.
+// - The audit line goes to the product's own audit log
+//   (AF_LOGS, functions/lib/operator-log.js). For
+//   explain_finding — the contract's one question that
+//   writes — the line is the finding entry itself, under the
+//   act name finding-explained. No act is named for this
+//   product, so an act's line is its refusal entry, and the
+//   kit then refuses it as an unknown shape.
+// - The hooks: explain_finding, and the five per-product
+//   questions (errors, audit, backups, test_standing,
+//   adoption) composed live from the product's own records by
+//   functions/lib/operator-standing.js. The three standing
+//   answers go out through app-kit's services checks (issue
+//   #58), so a malformed answer throws in this product's own
+//   suites and never reaches the centre.
+// - Refused calls write a best-effort entry to the door's
+//   refusal log; no answer ever changes for that write.
 //
-// Every admitted call writes its lookup to the product's
-// own audit log (AF_LOGS, functions/lib/operator-log.js)
-// before it answers, and the answer envelope says so —
-// { answered_at, audit: { written: true, at }, answer } —
-// because Admin refuses an answer that does not confirm
-// the write. If the write fails, the door sends no answer.
-//
-// The questions are the ones this door names and no others:
-// - explain_finding (subject: the finding reference,
-//   verbatim) — the contract's one question that writes: an
-//   explanation recorded in Admin for one of this product's
-//   findings is carried into the product's own audit log
-//   under the act name finding-explained, with the
-//   assertion's admin id as the actor, before the door
-//   answers { recorded: true }. A missing, empty or
-//   over-2,000-character explanation is a request-shape
-//   refusal, before any assertion work. For this question
-//   the audit write is the finding entry itself.
-// - errors, audit, backups, test_standing, adoption
-//   (subject: the product's own id) — the per-product
-//   questions, composed live from the product's own records
-//   by functions/lib/operator-standing.js. A call naming
-//   any other subject for one of these is refused: the
-//   questions are about this product alone.
-//
-// No act is named for this product in the scenarios today,
-// so every act is refused, as is every other question —
-// a door that could be asked a new kind of question
-// without a change to the contract is how roads widen
-// quietly.
+// The kit's key-set fetch rides a seam (env.__OPERATOR_FETCH)
+// the suites use to stand a stub centre; production env never
+// carries it.
+import { ops, createOps } from "../../vendor/app-kit/ops/ops.js";
+import { init as servicesInit } from "../../vendor/app-kit/services/index.js";
 import {
-  verifyOperatorAssertion,
   OPERATOR_PRODUCT_ID,
-} from "../lib/operator-auth.js";
-import {
   recordOperatorLookup,
   recordFindingExplanation,
   recordOperatorRefusal,
@@ -69,17 +58,9 @@ import {
   AUDIT_FAMILIES,
 } from "../lib/operator-standing.js";
 import { NOT_FOUND_HTML } from "../lib/not-found-page.js";
-import { init as servicesInit } from "../../vendor/app-kit/services/index.js";
 
 const NO_STORE = { "cache-control": "no-store" };
-const QUESTIONS = new Set([
-  "explain_finding",
-  "errors",
-  "audit",
-  "backups",
-  "test_standing",
-  "adoption",
-]);
+const DEFAULT_ISSUER = "https://api.memberspark.ca";
 const PRODUCT_QUESTIONS = new Set([
   "errors",
   "audit",
@@ -88,11 +69,27 @@ const PRODUCT_QUESTIONS = new Set([
   "adoption",
 ]);
 
-function jsonResponse(body, status) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json", ...NO_STORE },
-  });
+// No act is named for this product, so no act hook stands and
+// nothing is ever confirmed; the kit still asks for a store.
+const NO_ACTS = {
+  async get() {
+    return null;
+  },
+  async putConfirmed() {},
+};
+
+// One door per fetch seam, so a suite's stub centre keeps its
+// key set across calls the way the isolate's own door does.
+const seamDoors = new WeakMap();
+function doorFor(env) {
+  const seam = env.__OPERATOR_FETCH;
+  if (typeof seam !== "function") return ops;
+  let door = seamDoors.get(seam);
+  if (!door) {
+    door = createOps({ fetch: seam });
+    seamDoors.set(seam, door);
+  }
+  return door;
 }
 
 // The dark face: the site's ordinary 404 page, byte for
@@ -104,160 +101,139 @@ function notFoundResponse() {
   });
 }
 
-function envelope(at, answer) {
-  return {
-    answered_at: new Date().toISOString(),
-    audit: { written: true, at },
-    answer,
-  };
+function withNoStore(res) {
+  const headers = new Headers(res.headers);
+  headers.set("cache-control", "no-store");
+  return new Response(res.body, { status: res.status, headers });
 }
 
-async function readJsonBody(request) {
+// The refusal log's fixed word for a refusal the kit answered,
+// or null for an answer that is not a refusal.
+async function refusalWord(res, call) {
+  if (res.status < 400) return null;
+  let body = {};
   try {
-    const body = await request.json();
-    return body && typeof body === "object" ? body : null;
-  } catch {
-    return null;
+    body = await res.clone().json();
+  } catch {}
+  if (res.status === 401) {
+    return body.reason === "credential" ? "credential" : "assertion";
   }
+  if (res.status === 403) {
+    return body.reason === "not a contract shape" ? "question" : "assertion";
+  }
+  if (res.status === 400) {
+    if (body.error === "unknown_shape") {
+      // An act's audit line was its refusal entry already.
+      return call && call.act !== undefined ? null : "question";
+    }
+    return "shape";
+  }
+  return null;
+}
+
+function hooksFor(env, secret) {
+  const svc = () =>
+    servicesInit({ product: OPERATOR_PRODUCT_ID, stats: { key: secret } });
+  return {
+    acts: NO_ACTS,
+    async writeAuditLine(entry) {
+      if (entry.kind === "operator_act") {
+        return recordOperatorRefusal(env, { reason: "act" });
+      }
+      if (entry.name === "explain_finding") {
+        return recordFindingExplanation(env, {
+          by: entry.actor,
+          target: entry.subject,
+          explanation: entry.fields.explanation,
+          at: entry.at,
+        });
+      }
+      return recordOperatorLookup(env, {
+        by: entry.actor,
+        subject: entry.subject,
+        question: entry.name,
+        road: entry.road,
+        at: entry.at,
+      });
+    },
+    async explain_finding() {
+      return { recorded: true };
+    },
+    async errors() {
+      const held = await listFamily(env, "site-error");
+      return svc().problems.report(
+        buildErrorsAnswer(held.map((h) => h.entry), new Date())
+      );
+    },
+    async auditStanding(call) {
+      const gathered = {};
+      for (const [, prefix] of AUDIT_FAMILIES) {
+        const [held, keys] = await Promise.all([
+          listFamily(env, prefix),
+          listFamilyKeys(env, prefix),
+        ]);
+        gathered[prefix] = { entries: held.map((h) => h.entry), keys };
+      }
+      // The contract's hour form rides the body: a window
+      // field naming "hour" asks for the last closed hour in
+      // the same shape; no field, or one naming "day", asks
+      // for the newest closed day.
+      return buildAuditAnswer(gathered, new Date(), {
+        window: call.fields.window,
+      });
+    },
+    async backups() {
+      return buildBackupsAnswer(new Date());
+    },
+    async test_standing() {
+      const held = await listFamily(env, "test-run");
+      const answer = buildTestStandingAnswer(
+        held.map((h) => h.entry),
+        new Date()
+      );
+      return svc().release.answer(answer.groups);
+    },
+    async adoption() {
+      return svc().stats.report(buildAdoptionAnswer(new Date()));
+    },
+  };
 }
 
 export async function onRequest(context) {
   const env = context.env || {};
   const secret = env.OPERATOR_DOOR_SECRET || "";
   if (!secret) return notFoundResponse();
-  if (context.request.method !== "POST") return notFoundResponse();
-  if (context.request.headers.get("authorization") !== "Bearer " + secret) {
-    await recordOperatorRefusal(env, { reason: "credential" });
-    return jsonResponse({ error: "Not admitted." }, 401);
-  }
-  const body = await readJsonBody(context.request);
-  if (!body) return jsonResponse({ error: "Bad request." }, 400);
-  // An act-shaped call: no act is named for this product,
-  // so every act is refused before any assertion work.
-  if (typeof body.act === "string" && body.act) {
-    await recordOperatorRefusal(env, { reason: "act" });
-    return jsonResponse({ error: "Unknown act." }, 400);
-  }
-  const question = body.question;
-  if (!QUESTIONS.has(question)) {
-    await recordOperatorRefusal(env, { reason: "question" });
-    return jsonResponse({ error: "Unknown question." }, 400);
-  }
-  // explain_finding's explanation bound is a request-shape
-  // refusal the contract places before any assertion work:
-  // a missing, empty or over-long explanation answers 400
-  // whatever assertion the call carries.
-  if (question === "explain_finding") {
-    const explanation = body.explanation;
-    if (
-      typeof explanation !== "string" ||
-      explanation.length < 1 ||
-      explanation.length > 2000
-    ) {
-      await recordOperatorRefusal(env, { reason: "shape" });
-      return jsonResponse({ error: "Bad request." }, 400);
-    }
-  }
-  const claims = await verifyOperatorAssertion(env, body.assertion, body);
-  if (!claims) {
-    await recordOperatorRefusal(env, { reason: "assertion" });
-    return jsonResponse({ error: "Not admitted." }, 401);
-  }
-  const subject =
-    body.subject === undefined || body.subject === null
-      ? null
-      : String(body.subject);
-  if (!subject) return jsonResponse({ error: "Bad request." }, 400);
-  // The per-product questions are about this product alone:
-  // a subject that is not the product's own id is a request
-  // this door does not answer, whatever the assertion the
-  // call carries verified against.
-  if (PRODUCT_QUESTIONS.has(question) && subject !== OPERATOR_PRODUCT_ID) {
-    return jsonResponse({ error: "Bad request." }, 400);
+  const request = context.request;
+  if (request.method !== "POST") return notFoundResponse();
+
+  const text = await request.text();
+  let call = null;
+  try {
+    call = JSON.parse(text);
+  } catch {}
+  // The per-product questions are about this product alone.
+  if (
+    call &&
+    typeof call === "object" &&
+    PRODUCT_QUESTIONS.has(call.question) &&
+    call.subject !== OPERATOR_PRODUCT_ID &&
+    request.headers.get("authorization") === "Bearer " + secret
+  ) {
+    await recordOperatorRefusal(env, { reason: "shape" });
+    return withNoStore(Response.json({ error: "bad_request", reason: "subject" }, { status: 400 }));
   }
 
-  const at = new Date().toISOString();
-
-  if (question === "explain_finding") {
-    // The contract's one question that writes: the
-    // explanation stands in the product's own audit log
-    // before the door answers, and a failed write sends no
-    // answer. The subject is the finding reference, carried
-    // verbatim; the entry is this call's audit write, so
-    // the envelope confirms it as it confirms a lookup.
-    const written = await recordFindingExplanation(env, {
-      by: claims.sub,
-      target: subject,
-      explanation: body.explanation,
-      at,
-    });
-    if (!written) {
-      return jsonResponse(
-        { error: "The audit record could not be written." },
-        500
-      );
-    }
-    return jsonResponse(envelope(at, { recorded: true }), 200);
-  }
-
-  // The audit write comes first: who looked (the
-  // assertion's admin id, or the centre itself), at what,
-  // which question, and that the road was Admin. A failed
-  // write sends no answer.
-  const lookupWritten = await recordOperatorLookup(env, {
-    by: claims.sub,
-    subject,
-    question,
-    at,
-  });
-  if (!lookupWritten) {
-    return jsonResponse(
-      { error: "The audit record could not be written." },
-      500
-    );
-  }
-
-  const now = new Date();
-  let answer;
-  if (question === "errors") {
-    const held = await listFamily(env, "site-error");
-    answer = buildErrorsAnswer(held.map((h) => h.entry), now);
-  } else if (question === "audit") {
-    const gathered = {};
-    for (const [, prefix] of AUDIT_FAMILIES) {
-      const [held, keys] = await Promise.all([
-        listFamily(env, prefix),
-        listFamilyKeys(env, prefix),
-      ]);
-      gathered[prefix] = { entries: held.map((h) => h.entry), keys };
-    }
-    // The contract's hour form rides the body: a window
-    // field naming "hour" asks for the last closed hour in
-    // the same shape; no field, or one naming "day", asks
-    // for the newest closed day.
-    answer = buildAuditAnswer(gathered, now, { window: body.window });
-  } else if (question === "backups") {
-    answer = buildBackupsAnswer(now);
-  } else if (question === "test_standing") {
-    const held = await listFamily(env, "test-run");
-    answer = buildTestStandingAnswer(held.map((h) => h.entry), now);
-  } else if (question === "adoption") {
-    answer = buildAdoptionAnswer(now);
-  }
-  // The three standing answers go out through app-kit's
-  // services checks (issue #58), in the contract's own field
-  // names: a malformed answer throws here, in this product's
-  // own suites, and never reaches the centre.
-  const svc = servicesInit(
-    { product: OPERATOR_PRODUCT_ID, stats: { key: secret } },
-    { now: () => now.getTime() }
+  const kitEnv = {
+    MEMBERSPARK_ISSUER: (env.MEMBERSPARK_ISSUER || DEFAULT_ISSUER).replace(/\/$/, ""),
+    PRODUCT_ID: OPERATOR_PRODUCT_ID,
+    OPERATOR_DOOR_KEY: secret,
+  };
+  const res = await doorFor(env).handle(
+    new Request(request.url, { method: "POST", headers: request.headers, body: text }),
+    kitEnv,
+    hooksFor(env, secret)
   );
-  if (question === "errors") {
-    answer = svc.problems.report(answer);
-  } else if (question === "test_standing") {
-    answer = svc.release.answer(answer.groups);
-  } else if (question === "adoption") {
-    answer = svc.stats.report(answer);
-  }
-  return jsonResponse(envelope(at, answer), 200);
+  const word = await refusalWord(res, call);
+  if (word) await recordOperatorRefusal(env, { reason: word });
+  return withNoStore(res);
 }

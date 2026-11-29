@@ -55,7 +55,11 @@ that does not exist.
   merge, note, email change) do not arise here; they bind a product
   that has persons.
 - The operator door (issue #55) stands at /operator/door, on the
-  fleet operator contract: Admin directs no acts at this product —
+  fleet operator contract, answered since issue #63 by app-kit's
+  ops/ kit (vendor/app-kit/ops/); the five per-product questions
+  are the centre's, asked as itself, and explain_finding an
+  owner's session's, as the kit's admission table holds. Admin
+  directs no acts at this product —
   every act is refused, none being named for it — and asks it the
   questions a door answers from the product's own store:
   explain_finding and the five per-product questions (errors,

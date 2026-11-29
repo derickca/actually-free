@@ -17,8 +17,7 @@
 // for it. The reporter declares its event expectations at
 // the centre alone — a declaration is the centre's row,
 // not a run — so this door takes starts and finishes only.
-import { recordTestRun } from "../lib/operator-log.js";
-import { OPERATOR_PRODUCT_ID } from "../lib/operator-auth.js";
+import { recordTestRun, OPERATOR_PRODUCT_ID } from "../lib/operator-log.js";
 
 const NO_STORE = { "cache-control": "no-store" };
 const GROUPS = new Set(["Build Tests", "Release Review", "Scenario Review"]);

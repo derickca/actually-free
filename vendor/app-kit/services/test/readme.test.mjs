@@ -14,6 +14,7 @@ test("the README lists every call with its fields", () => {
     product: "example-app",
     mail: { key: "k", from: "a@example.test", senderName: "A", mailingAddress: "B", feedbackUrl: "https://example.test/f" },
     feedback: { key: "k" }, stats: { key: "k" },
+    search: { key: "k", host: "example.test", db: { prepare() {} }, problem() {} },
   });
   const calls = [];
   for (const [block, value] of Object.entries(svc)) {

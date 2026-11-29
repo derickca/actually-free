@@ -149,7 +149,7 @@ test("FedCM and callback recovery are off until an app turns them on", async () 
   assert.equal(await handle(new Request(PRODUCT + APP_ROUTES.fedcm), r.env, r.ctx, r.hooks, r.options), null);
   const res = await r.send(APP_ROUTES.callback + "?code=x&state=nope&iss=" + encodeURIComponent(r.fake.issuer));
   assert.equal(res.status, 303);
-  assert.equal(res.headers.get("location"), APP_ROUTES.signIn, "the no-flow redirect, not a recovery");
+  assert.equal(res.headers.get("location"), APP_ROUTES.signIn + "?again=1", "the no-flow redirect, not a recovery");
   assert.equal(r.jar.has("app_ms_retry"), false);
 });
 
@@ -479,7 +479,7 @@ test("recovery: a callback that cannot finish restarts sign-in once, then shows 
   const bad = APP_ROUTES.callback + "?code=x&state=nope&iss=" + encodeURIComponent(r.fake.issuer);
   const first = await r.send(bad);
   assert.equal(first.status, 303);
-  assert.equal(first.headers.get("location"), APP_ROUTES.signIn);
+  assert.equal(first.headers.get("location"), APP_ROUTES.signIn + "?again=1");
   assert.ok(r.jar.has("app_ms_retry"));
   const second = await r.send(bad);
   assert.equal(second.headers.get("x-refusal-code"), "failed");
@@ -506,7 +506,7 @@ test("recovery: the restart carries the journey's returnTo, and signs in back to
   const r = await rig({ roads: { recover: true } });
   const first = await r.send(await failedAnswer(r, APP_ROUTES.signIn + "?returnTo=" + encodeURIComponent("/deep?x=1")));
   assert.equal(first.status, 303);
-  assert.equal(first.headers.get("location"), APP_ROUTES.signIn + "?returnTo=" + encodeURIComponent("/deep?x=1"));
+  assert.equal(first.headers.get("location"), APP_ROUTES.signIn + "?again=1&returnTo=" + encodeURIComponent("/deep?x=1"));
   const { answer } = await r.journey(first.headers.get("location"));
   assert.equal(answer.headers.get("location"), "/deep?x=1");
 });

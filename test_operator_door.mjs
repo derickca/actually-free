@@ -59,7 +59,7 @@ function check(name, cond, extra) {
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-// ---------- the stub centre: a key set and nothing else ----------
+// ---------- the stub centre: its discovery document and a key set ----------
 const { privateKey, publicKey } = generateKeyPairSync("ec", {
   namedCurve: "P-256",
 });
@@ -68,8 +68,18 @@ publicJwk.kid = "op-key-1";
 publicJwk.use = "sig";
 publicJwk.alg = "ES256";
 
+// app-kit's ops/ kit (issue #63) finds the key set through the
+// centre's discovery document, so the set stands at an address
+// only that document names.
+const JWKS_URI = ISSUER + "/keys/operator.json";
 const jwksFetch = async (url) => {
-  if (String(url) === ISSUER + "/.well-known/jwks.json") {
+  if (String(url) === ISSUER + "/.well-known/openid-configuration") {
+    return new Response(JSON.stringify({ issuer: ISSUER, jwks_uri: JWKS_URI }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  }
+  if (String(url) === JWKS_URI) {
     return new Response(JSON.stringify({ keys: [publicJwk] }), {
       status: 200,
       headers: { "content-type": "application/json" },
@@ -81,9 +91,13 @@ const jwksFetch = async (url) => {
 function b64(text) {
   return Buffer.from(text).toString("base64url");
 }
-function mintAssertion(overrides = {}, drop = []) {
+// The centre asking as itself: sub system, sid present and null.
+function mintCentre(overrides = {}) {
+  return mintAssertion({ sub: "system", sid: null, ...overrides });
+}
+function mintAssertion(overrides = {}, drop = [], headerOverrides = {}) {
   const now = Math.floor(Date.now() / 1000);
-  const header = { alg: "ES256", kid: "op-key-1", typ: "ms-operator-assertion" };
+  const header = { alg: "ES256", kid: "op-key-1", typ: "ms-operator-assertion", ...headerOverrides };
   const claims = {
     iss: ISSUER,
     aud: PRODUCT,
@@ -218,8 +232,9 @@ function plant(kv, family, entry) {
 // ---------- the assertion's refusals ----------
 {
   const base = { lookup_id: "lookup-1", question: "errors", subject: PRODUCT };
+  const missing = await callDoor({ ...base });
+  check("a missing assertion is a shape refusal", missing.status === 400, "status " + missing.status);
   const cases = [
-    ["a missing assertion is refused", { ...base }],
     ["an expired assertion is refused", {
       ...base,
       assertion: mintAssertion({ iat: 1000, exp: 1060 }),
@@ -248,54 +263,72 @@ function plant(kv, family, entry) {
       ...base,
       assertion: mintAssertion({ sub: "system", sid: "sess-9" }),
     }],
-    ["a machinery-shaped assertion is refused at the proof gate", {
+    ["an assertion signed by a key the centre does not publish is refused", {
       ...base,
-      assertion: mintAssertion({ sub: "machinery:machinery-acts" }, ["sid"]),
+      assertion: mintAssertion({}, [], { kid: "op-key-unknown" }),
     }],
   ];
   for (const [name, body] of cases) {
     const res = await callDoor(body);
     check(name, res.status === 401, "status " + res.status);
   }
+  // The machinery proof is admitted for the note act alone, so a
+  // question carrying it is refused at the admission table.
+  const machinery = await callDoor({
+    ...base,
+    assertion: mintAssertion({ sub: "machinery:machinery-acts", scope: [PRODUCT] }, ["sid"]),
+  });
+  check(
+    "a machinery-shaped assertion is not admitted for a question",
+    machinery.status === 403,
+    "status " + machinery.status
+  );
 }
 
-// ---------- the two admitted shapes ----------
+// ---------- which shape may ask a standing question ----------
+// The contract's exception: the per-product questions are the
+// centre's, asked as itself; an owner's session is admitted for
+// the owner's questions (explain_finding here) and not for these.
 {
-  const owner = await callDoorOk({
+  const owner = await callDoor({
     lookup_id: "lookup-1",
     question: "errors",
     subject: PRODUCT,
     assertion: mintAssertion({}),
   });
   check(
-    "an owner's call answers in the standing envelope",
-    owner.res.status === 200 &&
-      typeof owner.json.answered_at === "string" &&
-      owner.json.audit && owner.json.audit.written === true &&
-      typeof owner.json.audit.at === "string" &&
-      owner.json.answer && owner.json.answer.log_state === "present",
-    owner.text
+    "an owner's session is not admitted for a standing question",
+    owner.status === 403,
+    "status " + owner.status
   );
-  const lookups = await familyEntries(KV, "operator-lookup");
   check(
-    "the audit entry stands from the call, naming the asker, the subject and the question",
-    lookups.length === 1 &&
-      lookups[0].by === ADMIN_ID &&
-      lookups[0].subject === PRODUCT &&
-      lookups[0].question === "errors" &&
-      lookups[0].road === "admin",
-    JSON.stringify(lookups)
+    "a call refused at the admission table writes no audit lookup",
+    (await familyEntries(KV, "operator-lookup")).length === 0
   );
   const system = await callDoorOk({
     lookup_id: "lookup-1",
     question: "errors",
     subject: PRODUCT,
-    assertion: mintAssertion({ sub: "system", sid: null }),
+    assertion: mintCentre({}),
   });
   check(
-    "the centre-as-itself shape is admitted for a standing question",
-    system.res.status === 200 && system.json.answer.log_state === "present",
+    "the centre-as-itself call answers in the standing envelope",
+    system.res.status === 200 &&
+      typeof system.json.answered_at === "string" &&
+      system.json.audit && system.json.audit.written === true &&
+      typeof system.json.audit.at === "string" &&
+      system.json.answer && system.json.answer.log_state === "present",
     system.text
+  );
+  const lookups = await familyEntries(KV, "operator-lookup");
+  check(
+    "the audit entry stands from the call, naming the asker, the subject, the question and the centre's road",
+    lookups.length === 1 &&
+      lookups[0].by === "system" &&
+      lookups[0].subject === PRODUCT &&
+      lookups[0].question === "errors" &&
+      lookups[0].road === "centre",
+    JSON.stringify(lookups)
   );
 }
 
@@ -306,14 +339,14 @@ function plant(kv, family, entry) {
       lookup_id: "lookup-1",
       question: "errors",
       subject: PRODUCT,
-      assertion: mintAssertion({}),
+      assertion: mintCentre({}),
     },
     { env: { ...ENV, AF_LOGS: brokenKv() } }
   );
   const text = await res.text();
   check(
-    "a failed audit write answers 500 with no answer envelope",
-    res.status === 500 && !text.includes("answered_at"),
+    "a failed audit write answers 503 with no answer envelope",
+    res.status === 503 && !text.includes("answered_at"),
     "status " + res.status + " " + text
   );
 }
@@ -326,9 +359,34 @@ function plant(kv, family, entry) {
     subject: "person-1",
     assertion: mintAssertion({ q: "standing", subject: "person-1" }),
   });
-  check("a question this door does not name is refused", unknown.status === 400);
+  const unknownBody = await unknown.json();
+  check(
+    "a contract question this door does not answer is refused as an unknown shape",
+    unknown.status === 400 && unknownBody.error === "unknown_shape",
+    JSON.stringify(unknownBody)
+  );
+  const outside = await callDoor({
+    lookup_id: "lookup-1",
+    question: "everything",
+    subject: PRODUCT,
+    assertion: mintAssertion({ q: "everything" }),
+  });
+  check("a question outside the contract is refused", outside.status === 403);
   const act = await callDoor({
     act_id: "act-1",
+    act: "note",
+    subject: "person-1",
+    text: "a note",
+    assertion: mintAssertion({ q: "act:note", subject: "person-1", jti: "act-1" }),
+  });
+  const actBody = await act.json();
+  check(
+    "an act is refused as an unknown shape — no act is named for this product",
+    act.status === 400 && actBody.error === "unknown_shape",
+    JSON.stringify(actBody)
+  );
+  const systemAct = await callDoor({
+    act_id: "act-2",
     act: "note",
     subject: "person-1",
     text: "a note",
@@ -337,10 +395,10 @@ function plant(kv, family, entry) {
       sid: null,
       q: "act:note",
       subject: "person-1",
-      jti: "act-1",
+      jti: "act-2",
     }),
   });
-  check("an act is refused — no act is named for this product", act.status === 400);
+  check("the centre-as-itself shape is not admitted for an act", systemAct.status === 403);
   const wrongSubject = await callDoor({
     lookup_id: "lookup-1",
     question: "errors",
@@ -382,7 +440,7 @@ const atMin = (base, min) => new Date(Date.parse(base) + min * 60000).toISOStrin
       lookup_id: "lookup-1",
       question: "errors",
       subject: PRODUCT,
-      assertion: mintAssertion({}),
+      assertion: mintCentre({}),
     },
     { env }
   );
@@ -435,7 +493,7 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
       lookup_id: "lookup-1",
       question: "audit",
       subject: PRODUCT,
-      assertion: mintAssertion({ q: "audit" }),
+      assertion: mintCentre({ q: "audit" }),
     },
     { env }
   );
@@ -466,7 +524,7 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
   check(
     "audit: the ask's own lookup entry stands in the family it was counted in",
     lookupsAfter.length === 2 &&
-      lookupsAfter.some((e) => e.question === "audit" && e.by === ADMIN_ID),
+      lookupsAfter.some((e) => e.question === "audit" && e.by === "system"),
     JSON.stringify(lookupsAfter)
   );
 }
@@ -477,7 +535,7 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
     lookup_id: "lookup-1",
     question: "backups",
     subject: PRODUCT,
-    assertion: mintAssertion({ q: "backups" }),
+    assertion: mintCentre({ q: "backups" }),
   });
   check(
     "backups: no point stands, and the answer says so with its mark",
@@ -490,7 +548,7 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
     lookup_id: "lookup-1",
     question: "adoption",
     subject: PRODUCT,
-    assertion: mintAssertion({ q: "adoption" }),
+    assertion: mintCentre({ q: "adoption" }),
   });
   const a = adoption.json.answer;
   // The contract allows the words on accounts_standing alone;
@@ -581,6 +639,24 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
     okCall.res.status === 200 && okCall.json.answer.recorded === true &&
       okCall.json.audit.written === true,
     okCall.text
+  );
+  const systemExplain = await callDoor({
+    lookup_id: "lookup-2",
+    question: "explain_finding",
+    subject: "audit:sign-in refusals:2026-11-24",
+    explanation: "The centre explaining itself.",
+    assertion: mintAssertion({
+      sub: "system",
+      sid: null,
+      jti: "lookup-2",
+      q: "explain_finding",
+      subject: "audit:sign-in refusals:2026-11-24",
+    }),
+  });
+  check(
+    "explain_finding: the centre-as-itself shape is not admitted — an owner's call only",
+    systemExplain.status === 403,
+    "status " + systemExplain.status
   );
   const entries = await familyEntries(KV, "finding-explanation");
   check(
@@ -678,7 +754,7 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
       lookup_id: "lookup-1",
       question: "test_standing",
       subject: PRODUCT,
-      assertion: mintAssertion({ q: "test_standing" }),
+      assertion: mintCentre({ q: "test_standing" }),
     },
     { env }
   );

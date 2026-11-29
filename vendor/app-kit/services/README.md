@@ -1,6 +1,6 @@
 # app-kit services
 
-Feedback, mail, statistics and problem reports for every app, with or without sign-in (spec 01, "services"). Plain Web-standard JavaScript: it runs in a Worker and in Node 22. It imports nothing outside this folder, so an app with no sign-in copies `services/` alone.
+Feedback, mail, statistics, problem reports and search indexing for every app, with or without sign-in (spec 01, "services"). Plain Web-standard JavaScript: it runs in a Worker and in Node 22. It imports nothing outside this folder, so an app with no sign-in copies `services/` alone.
 
 ## Keys
 
@@ -37,6 +37,7 @@ const svc = init({
 | `feedback` | `service` | no | The feedback service key. Default: `product`. |
 | `feedback` | `url` | no | Default `https://feedback.certifiable.media`. |
 | `stats` | `key` | yes | The operator-door credential the centre sends as a bearer token. |
+| `search` | `key`, `host`, `db`, `problem` | yes | See [search](#search). |
 
 ## mail
 
@@ -79,6 +80,40 @@ The app's road for that form. It sends the form on to the feedback service's `PO
 - The honeypot and `openedAt` are passed on as they arrived. The feedback service judges them.
 - It refuses a GET (`{ ok: false, status: 405 }`) and a post from another site (`{ ok: false, status: 403 }`), and sends nothing.
 - It answers `{ ok: true }`, or `{ ok: false }` for any failure. Show the person a plain "try again" message, never the service's error.
+
+## search
+
+### `search.notify(urls)`
+
+Tells the search engines about pages that are new or changed, for an app that publishes from JavaScript: a Worker at run time or a Node build step (spec 02, "services/search"). It sends on search-discovery's one road, the request search-discovery's `search-notify.py` makes, so one page never travels two roads: `POST https://api.indexnow.org/indexnow` with `{ host, key, keyLocation, urlList }`. Python build steps keep calling search-discovery's road as they do; this adds no tool to them.
+
+```js
+const svc = init({ product: "example-app",
+  search: { key: env.INDEXNOW_KEY, host: "example.test", db: env.DB, problem: (p) => logProblem(p) } });
+await svc.search.notify(["https://example.test/new-page"]);
+```
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `key` | yes | The site's IndexNow key, as search-discovery's `keys.md` records it. Public by design. |
+| `host` | yes | The bare host name, like `example.test`. Every URL must be `https` on it. |
+| `db` | yes | The app's D1, holding `services/migrations` (the `search_sent` table). |
+| `problem(entry)` | yes | Where a failed send is told, once per call. Wire it to the app's problem log, so it shows in the `errors` answer `problems.report` builds. |
+
+- Up to 10,000 URLs a call; more throws, and nothing is sent. List new pages before changed ones: the list is sent in its own order.
+- A URL already sent that day (UTC) is dropped. The day's list is `search_sent`, one row per URL, written only when IndexNow accepts the batch, and an earlier day's rows are cleared on each send.
+- The app still serves `<key>.txt` at its host root. The kit checks it answers 200 with the key before sending.
+- A bad URL or list throws. Every other failure is told to `problem` as `{ code: "search_notify_failed", product, host, reason, status, count, at }`, and nothing is recorded, so a retry sends again.
+
+It answers one of these:
+
+| Answer | When |
+| --- | --- |
+| `{ ok: true, status: 200 or 202, sent, dropped }` | IndexNow accepted the batch. |
+| `{ ok: true, status: 0, sent: 0, dropped }` | Every URL was already sent today. Nothing was sent. |
+| `{ ok: false, status, error: "key_file", sent: 0, dropped }` | `<key>.txt` did not answer with the key. Nothing was sent. |
+| `{ ok: false, status, error: "refused", sent: 0, dropped }` | IndexNow answered anything but 200 or 202 (400, 403, 422, 429). |
+| `{ ok: false, status: 0, error: "unreachable", sent: 0, dropped }` | IndexNow gave no answer. |
 
 ## stats, problems and release: the centre's door questions
 

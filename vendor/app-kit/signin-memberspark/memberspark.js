@@ -10,6 +10,13 @@
 // session lifetime. Each product hands it its client id, client
 // secret and MemberSpark address from its own Worker secrets and
 // settings; session lifetime stays the product's own business.
+//
+// The membership calls live in membership/ and the AI keys in agents/
+// (app-kit Spec 2); a product copies both beside this folder.
+
+import { createMembership } from "../membership/membership.js";
+import { createAgents } from "../agents/agents.js";
+import { silentChecker } from "./arrival.js";
 
 // One flow cookie per sign-in flow, named by the flow's own state
 // (#295/#256): two tabs — or a pop-up start beside a full-page
@@ -23,6 +30,10 @@
 // address; the nonce and PKCE verifier stay in the value.
 const STATE_COOKIE = "__Host-ms_state";
 const flowCookieName = (state) => STATE_COOKIE + "_" + state;
+// The prompt=none refusals that mean only "MemberSpark needs its own
+// screen for this person" (OpenID Connect Core 3.1.2.6). Any other
+// refusal is a real one.
+const NO_SESSION_ANSWERS = new Set(["login_required", "interaction_required", "consent_required", "account_selection_required"]);
 // The completion page's word to its opener (Spec 4, "The popup journey").
 export const POPUP_COMPLETE_TYPE = "memberspark:sign-in-complete";
 // The completion word's sibling (#327; mechanism corrected
@@ -112,8 +123,6 @@ export const COMPLETED_COOKIE = "__Host-ms_completed";
 const COMPLETED_TTL_SECONDS = 300;
 const FLOW_TTL_SECONDS = 900; // the emailed sign-in link lives 15 minutes; the flow cookie lives at least as long (#295)
 const JWKS_TTL_MS = 60 * 60 * 1000; // the key set, cached at most 1 hour
-const MEMBER_TTL_MS = 5 * 60 * 1000; // membership answers, cached at most 5 minutes
-const FEED_TTL_MS = 5 * 60 * 1000; // the change feed is re-read before a kept answer is used past this
 
 // The product's own addresses (MemberSpark#193). The kit names
 // them, so no product spells them for itself: one convention —
@@ -256,116 +265,10 @@ export function opsCovers(ops, productId) {
     (Array.isArray(standing) && standing.includes(productId));
 }
 
-// The initials (#436; the Initials Standard,
-// docs/standards/initials.html at the centre): the twelve
-// combos, the one drawing of a person's mark, and the one
-// picker — the same pieces the centre itself renders (the
-// service's src/initials.js; the two copies are one design).
-// A product renders the letters and the combo the centre hands
-// it — in the sign-in identity beside name and email, and on
-// members.account — and never works letters out from a name
-// itself: the derivation is the centre's alone (Part 2). The
-// picker a product offers in its account screen is this one;
-// its form posts the chosen combo's name in the `combo` field
-// to the address it is handed, and the product writes the pick
-// through members.setInitialsCombo, which answers with the
-// person's mark so the new pick renders at once (Part 5).
-export const INITIALS_COMBOS = ["Meadow Split", "Sunset Rays", "Mint Waves", "Berry Waves", "Dusk Drift", "Halftone Pop", "Peach Halftone", "Contour", "Lagoon Rings", "Mint Glow", "Ember Glow", "Aurora"];
-export const DEFAULT_INITIALS_COMBO = "Aurora";
-const INITIALS_META = [
-  { name: "Meadow Split", font: "ink", shadow: "grey" },
-  { name: "Sunset Rays", font: "paper", shadow: "dark" },
-  { name: "Mint Waves", font: "paper", shadow: "dark" },
-  { name: "Berry Waves", font: "paper", shadow: "dark" },
-  { name: "Dusk Drift", font: "paper", shadow: "dark" },
-  { name: "Halftone Pop", font: "paper", shadow: "dark" },
-  { name: "Peach Halftone", font: "ink", shadow: "grey" },
-  { name: "Contour", font: "ink", shadow: "grey" },
-  { name: "Lagoon Rings", font: "ink", shadow: "grey-wide" },
-  { name: "Mint Glow", font: "ink", shadow: "grey" },
-  { name: "Ember Glow", font: "ink", shadow: "grey" },
-  { name: "Aurora", font: "paper", shadow: "dark" }
-];
-const INITIALS_BY_NAME = new Map(INITIALS_META.map((c) => [c.name, c]));
-const INITIALS_DEFS = `<defs>
-<radialGradient id="i-pink"><stop offset="0%" stop-color="#eb208c" stop-opacity=".95"/><stop offset="100%" stop-color="#eb208c" stop-opacity="0"/></radialGradient>
-<radialGradient id="i-mint"><stop offset="0%" stop-color="#00eeb9" stop-opacity=".9"/><stop offset="100%" stop-color="#00eeb9" stop-opacity="0"/></radialGradient>
-<radialGradient id="i-orange"><stop offset="0%" stop-color="#fa8c2e" stop-opacity=".9"/><stop offset="100%" stop-color="#fa8c2e" stop-opacity="0"/></radialGradient>
-<linearGradient id="i-dusk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#372f8f"/><stop offset="52%" stop-color="#eb208c"/><stop offset="100%" stop-color="#fa8c2e"/></linearGradient>
-<radialGradient id="i-mintglow" cx="50%" cy="46%" r="78%"><stop offset="0%" stop-color="#eafff7"/><stop offset="38%" stop-color="#7df0cd"/><stop offset="72%" stop-color="#12c2a4"/><stop offset="100%" stop-color="#07594f"/></radialGradient>
-<radialGradient id="i-emberglow" cx="50%" cy="46%" r="78%"><stop offset="0%" stop-color="#fffaf0"/><stop offset="38%" stop-color="#ffd9a3"/><stop offset="72%" stop-color="#fa8c2e"/><stop offset="100%" stop-color="#c23a17"/></radialGradient>
-<filter id="i-shd" x="-80%" y="-80%" width="260%" height="260%"><feDropShadow dx="0" dy="3.2" stdDeviation="2.9" flood-color="#1d1a2e" flood-opacity="0.92"/></filter>
-<filter id="i-shg" x="-80%" y="-80%" width="260%" height="260%"><feDropShadow dx="0" dy="2" stdDeviation="3.6" flood-color="#9a9aa6" flood-opacity="0.34"/></filter>
-<filter id="i-shgs" x="-90%" y="-90%" width="280%" height="280%"><feDropShadow dx="0" dy="2.5" stdDeviation="4.6" flood-color="#8f8f9c" flood-opacity="0.42"/></filter>
-</defs>`;
-const INITIALS_BODIES = {
-  "Meadow Split": `<rect width="100" height="100" fill="#7ff3d3"/><path d="M0,60 C30,52 70,40 100,30 L100,100 L0,100 Z" fill="#d1da99"/>`,
-  "Sunset Rays": `<rect width="100" height="100" fill="#fff8ee"/><polygon points="0,100 0.0,-110.0 32.9,-107.4" fill="#f9552c"/><polygon points="0,100 32.9,-107.4 64.9,-99.7" fill="#fa8c2e"/><polygon points="0,100 64.9,-99.7 95.3,-87.1" fill="#f9552c"/><polygon points="0,100 95.3,-87.1 123.4,-69.9" fill="#fa8c2e"/><polygon points="0,100 123.4,-69.9 148.5,-48.5" fill="#f9552c"/><polygon points="0,100 148.5,-48.5 169.9,-23.4" fill="#fa8c2e"/><polygon points="0,100 169.9,-23.4 187.1,4.7" fill="#f9552c"/><polygon points="0,100 187.1,4.7 199.7,35.1" fill="#fa8c2e"/><polygon points="0,100 199.7,35.1 207.4,67.1" fill="#f9552c"/><polygon points="0,100 207.4,67.1 210.0,100.0" fill="#fa8c2e"/>`,
-  "Mint Waves": `<rect width="100" height="100" fill="#00eeb9"/><path d="M0,46 C20,38 35,54 55,47 C75,40 88,50 100,45 L100,100 L0,100 Z" fill="#07b9a7"/><path d="M0,54 C22,47 38,61 58,54 C78,48 88,57 100,52 L100,100 L0,100 Z" fill="#372f8f"/>`,
-  "Berry Waves": `<rect width="100" height="100" fill="#eb208c"/><path d="M0,50 C25,42 40,60 60,52 C80,45 90,54 100,50 L100,100 L0,100 Z" fill="#372f8f"/><path d="M0,76 C25,69 40,83 60,76 C80,70 90,79 100,75 L100,100 L0,100 Z" fill="#f9552c"/>`,
-  "Dusk Drift": `<rect width="100" height="100" fill="url(#i-dusk)"/>`,
-  "Halftone Pop": `<rect width="100" height="100" fill="#372f8f"/><circle cx="5" cy="5" r="0.9" fill="#00eeb9"/><circle cx="16" cy="5" r="1.1" fill="#00eeb9"/><circle cx="27" cy="5" r="1.2" fill="#00eeb9"/><circle cx="38" cy="5" r="1.4" fill="#00eeb9"/><circle cx="49" cy="5" r="1.6" fill="#00eeb9"/><circle cx="60" cy="5" r="1.8" fill="#00eeb9"/><circle cx="71" cy="5" r="2.0" fill="#00eeb9"/><circle cx="82" cy="5" r="2.2" fill="#00eeb9"/><circle cx="93" cy="5" r="2.4" fill="#00eeb9"/><circle cx="5" cy="16" r="1.1" fill="#00eeb9"/><circle cx="16" cy="16" r="1.2" fill="#00eeb9"/><circle cx="27" cy="16" r="1.4" fill="#00eeb9"/><circle cx="38" cy="16" r="1.6" fill="#00eeb9"/><circle cx="49" cy="16" r="1.8" fill="#00eeb9"/><circle cx="60" cy="16" r="2.0" fill="#00eeb9"/><circle cx="71" cy="16" r="2.2" fill="#00eeb9"/><circle cx="82" cy="16" r="2.4" fill="#00eeb9"/><circle cx="93" cy="16" r="2.6" fill="#00eeb9"/><circle cx="5" cy="27" r="1.2" fill="#00eeb9"/><circle cx="16" cy="27" r="1.4" fill="#00eeb9"/><circle cx="27" cy="27" r="1.6" fill="#00eeb9"/><circle cx="38" cy="27" r="1.8" fill="#00eeb9"/><circle cx="49" cy="27" r="2.0" fill="#00eeb9"/><circle cx="60" cy="27" r="2.2" fill="#00eeb9"/><circle cx="71" cy="27" r="2.4" fill="#00eeb9"/><circle cx="82" cy="27" r="2.6" fill="#00eeb9"/><circle cx="93" cy="27" r="2.7" fill="#00eeb9"/><circle cx="5" cy="38" r="1.4" fill="#00eeb9"/><circle cx="16" cy="38" r="1.6" fill="#00eeb9"/><circle cx="27" cy="38" r="1.8" fill="#00eeb9"/><circle cx="38" cy="38" r="2.0" fill="#00eeb9"/><circle cx="49" cy="38" r="2.2" fill="#00eeb9"/><circle cx="60" cy="38" r="2.4" fill="#00eeb9"/><circle cx="71" cy="38" r="2.6" fill="#00eeb9"/><circle cx="82" cy="38" r="2.7" fill="#00eeb9"/><circle cx="93" cy="38" r="2.9" fill="#00eeb9"/><circle cx="5" cy="49" r="1.6" fill="#00eeb9"/><circle cx="16" cy="49" r="1.8" fill="#00eeb9"/><circle cx="27" cy="49" r="2.0" fill="#00eeb9"/><circle cx="38" cy="49" r="2.2" fill="#00eeb9"/><circle cx="49" cy="49" r="2.4" fill="#00eeb9"/><circle cx="60" cy="49" r="2.6" fill="#00eeb9"/><circle cx="71" cy="49" r="2.7" fill="#00eeb9"/><circle cx="82" cy="49" r="2.9" fill="#00eeb9"/><circle cx="93" cy="49" r="3.1" fill="#00eeb9"/><circle cx="5" cy="60" r="1.8" fill="#00eeb9"/><circle cx="16" cy="60" r="2.0" fill="#00eeb9"/><circle cx="27" cy="60" r="2.2" fill="#00eeb9"/><circle cx="38" cy="60" r="2.4" fill="#00eeb9"/><circle cx="49" cy="60" r="2.6" fill="#00eeb9"/><circle cx="60" cy="60" r="2.7" fill="#00eeb9"/><circle cx="71" cy="60" r="2.9" fill="#00eeb9"/><circle cx="82" cy="60" r="3.1" fill="#00eeb9"/><circle cx="93" cy="60" r="3.3" fill="#00eeb9"/><circle cx="5" cy="71" r="2.0" fill="#00eeb9"/><circle cx="16" cy="71" r="2.2" fill="#00eeb9"/><circle cx="27" cy="71" r="2.4" fill="#00eeb9"/><circle cx="38" cy="71" r="2.6" fill="#00eeb9"/><circle cx="49" cy="71" r="2.7" fill="#00eeb9"/><circle cx="60" cy="71" r="2.9" fill="#00eeb9"/><circle cx="71" cy="71" r="3.1" fill="#00eeb9"/><circle cx="82" cy="71" r="3.3" fill="#00eeb9"/><circle cx="93" cy="71" r="3.5" fill="#00eeb9"/><circle cx="5" cy="82" r="2.2" fill="#00eeb9"/><circle cx="16" cy="82" r="2.4" fill="#00eeb9"/><circle cx="27" cy="82" r="2.6" fill="#00eeb9"/><circle cx="38" cy="82" r="2.7" fill="#00eeb9"/><circle cx="49" cy="82" r="2.9" fill="#00eeb9"/><circle cx="60" cy="82" r="3.1" fill="#00eeb9"/><circle cx="71" cy="82" r="3.3" fill="#00eeb9"/><circle cx="82" cy="82" r="3.5" fill="#00eeb9"/><circle cx="93" cy="82" r="3.7" fill="#00eeb9"/><circle cx="5" cy="93" r="2.4" fill="#00eeb9"/><circle cx="16" cy="93" r="2.6" fill="#00eeb9"/><circle cx="27" cy="93" r="2.7" fill="#00eeb9"/><circle cx="38" cy="93" r="2.9" fill="#00eeb9"/><circle cx="49" cy="93" r="3.1" fill="#00eeb9"/><circle cx="60" cy="93" r="3.3" fill="#00eeb9"/><circle cx="71" cy="93" r="3.5" fill="#00eeb9"/><circle cx="82" cy="93" r="3.7" fill="#00eeb9"/><circle cx="93" cy="93" r="3.9" fill="#00eeb9"/>`,
-  "Peach Halftone": `<rect width="100" height="100" fill="#fff8ee"/><circle cx="5" cy="5" r="4.2" fill="#f9552c"/><circle cx="16" cy="5" r="3.8" fill="#f9552c"/><circle cx="27" cy="5" r="3.5" fill="#f9552c"/><circle cx="38" cy="5" r="3.3" fill="#f9552c"/><circle cx="49" cy="5" r="3.2" fill="#f9552c"/><circle cx="60" cy="5" r="3.2" fill="#f9552c"/><circle cx="71" cy="5" r="3.4" fill="#f9552c"/><circle cx="82" cy="5" r="3.7" fill="#f9552c"/><circle cx="93" cy="5" r="4.1" fill="#f9552c"/><circle cx="5" cy="16" r="3.8" fill="#f9552c"/><circle cx="16" cy="16" r="3.3" fill="#f9552c"/><circle cx="27" cy="16" r="3.0" fill="#f9552c"/><circle cx="38" cy="16" r="2.7" fill="#f9552c"/><circle cx="49" cy="16" r="2.6" fill="#f9552c"/><circle cx="60" cy="16" r="2.6" fill="#f9552c"/><circle cx="71" cy="16" r="2.9" fill="#f9552c"/><circle cx="82" cy="16" r="3.3" fill="#f9552c"/><circle cx="93" cy="16" r="3.7" fill="#f9552c"/><circle cx="5" cy="27" r="3.5" fill="#f9552c"/><circle cx="16" cy="27" r="3.0" fill="#f9552c"/><circle cx="27" cy="27" r="2.5" fill="#f9552c"/><circle cx="38" cy="27" r="2.1" fill="#f9552c"/><circle cx="49" cy="27" r="1.8" fill="#f9552c"/><circle cx="60" cy="27" r="2.0" fill="#f9552c"/><circle cx="71" cy="27" r="2.4" fill="#f9552c"/><circle cx="82" cy="27" r="2.9" fill="#f9552c"/><circle cx="93" cy="27" r="3.4" fill="#f9552c"/><circle cx="5" cy="38" r="3.3" fill="#f9552c"/><circle cx="16" cy="38" r="2.7" fill="#f9552c"/><circle cx="27" cy="38" r="2.1" fill="#f9552c"/><circle cx="38" cy="38" r="1.3" fill="#f9552c"/><circle cx="49" cy="38" r="0.9" fill="#f9552c"/><circle cx="60" cy="38" r="1.2" fill="#f9552c"/><circle cx="71" cy="38" r="1.9" fill="#f9552c"/><circle cx="82" cy="38" r="2.6" fill="#f9552c"/><circle cx="93" cy="38" r="3.1" fill="#f9552c"/><circle cx="5" cy="49" r="3.2" fill="#f9552c"/><circle cx="16" cy="49" r="2.6" fill="#f9552c"/><circle cx="27" cy="49" r="1.8" fill="#f9552c"/><circle cx="38" cy="49" r="0.9" fill="#f9552c"/><circle cx="49" cy="49" r="0.3" fill="#f9552c"/><circle cx="60" cy="49" r="0.8" fill="#f9552c"/><circle cx="71" cy="49" r="1.6" fill="#f9552c"/><circle cx="82" cy="49" r="2.5" fill="#f9552c"/><circle cx="93" cy="49" r="3.1" fill="#f9552c"/><circle cx="5" cy="60" r="3.2" fill="#f9552c"/><circle cx="16" cy="60" r="2.6" fill="#f9552c"/><circle cx="27" cy="60" r="2.0" fill="#f9552c"/><circle cx="38" cy="60" r="1.2" fill="#f9552c"/><circle cx="49" cy="60" r="0.8" fill="#f9552c"/><circle cx="60" cy="60" r="1.1" fill="#f9552c"/><circle cx="71" cy="60" r="1.9" fill="#f9552c"/><circle cx="82" cy="60" r="2.5" fill="#f9552c"/><circle cx="93" cy="60" r="3.1" fill="#f9552c"/><circle cx="5" cy="71" r="3.4" fill="#f9552c"/><circle cx="16" cy="71" r="2.9" fill="#f9552c"/><circle cx="27" cy="71" r="2.4" fill="#f9552c"/><circle cx="38" cy="71" r="1.9" fill="#f9552c"/><circle cx="49" cy="71" r="1.6" fill="#f9552c"/><circle cx="60" cy="71" r="1.9" fill="#f9552c"/><circle cx="71" cy="71" r="2.3" fill="#f9552c"/><circle cx="82" cy="71" r="2.8" fill="#f9552c"/><circle cx="93" cy="71" r="3.3" fill="#f9552c"/><circle cx="5" cy="82" r="3.7" fill="#f9552c"/><circle cx="16" cy="82" r="3.3" fill="#f9552c"/><circle cx="27" cy="82" r="2.9" fill="#f9552c"/><circle cx="38" cy="82" r="2.6" fill="#f9552c"/><circle cx="49" cy="82" r="2.5" fill="#f9552c"/><circle cx="60" cy="82" r="2.5" fill="#f9552c"/><circle cx="71" cy="82" r="2.8" fill="#f9552c"/><circle cx="82" cy="82" r="3.2" fill="#f9552c"/><circle cx="93" cy="82" r="3.6" fill="#f9552c"/><circle cx="5" cy="93" r="4.1" fill="#f9552c"/><circle cx="16" cy="93" r="3.7" fill="#f9552c"/><circle cx="27" cy="93" r="3.4" fill="#f9552c"/><circle cx="38" cy="93" r="3.1" fill="#f9552c"/><circle cx="49" cy="93" r="3.1" fill="#f9552c"/><circle cx="60" cy="93" r="3.1" fill="#f9552c"/><circle cx="71" cy="93" r="3.3" fill="#f9552c"/><circle cx="82" cy="93" r="3.6" fill="#f9552c"/><circle cx="93" cy="93" r="4.0" fill="#f9552c"/>`,
-  "Contour": `<rect width="100" height="100" fill="#fff8ee"/><circle cx="82" cy="14" r="9" fill="none" stroke="#07b9a7" stroke-width="4.5"/><circle cx="82" cy="14" r="19.5" fill="none" stroke="#00eeb9" stroke-width="4.5"/><circle cx="82" cy="14" r="30" fill="none" stroke="#a4bc45" stroke-width="4.5"/><circle cx="82" cy="14" r="40.5" fill="none" stroke="#07b9a7" stroke-width="4.5"/><circle cx="82" cy="14" r="51" fill="none" stroke="#00eeb9" stroke-width="4.5"/><circle cx="82" cy="14" r="61.5" fill="none" stroke="#a4bc45" stroke-width="4.5"/><circle cx="82" cy="14" r="72" fill="none" stroke="#07b9a7" stroke-width="4.5"/><circle cx="82" cy="14" r="82.5" fill="none" stroke="#00eeb9" stroke-width="4.5"/><circle cx="82" cy="14" r="93" fill="none" stroke="#a4bc45" stroke-width="4.5"/><circle cx="82" cy="14" r="103.5" fill="none" stroke="#07b9a7" stroke-width="4.5"/><circle cx="82" cy="14" r="114" fill="none" stroke="#00eeb9" stroke-width="4.5"/><circle cx="82" cy="14" r="124.5" fill="none" stroke="#a4bc45" stroke-width="4.5"/>`,
-  "Lagoon Rings": `<rect width="100" height="100" fill="#b8146d"/><circle cx="14" cy="86" r="126" fill="#b8146d"/><circle cx="14" cy="86" r="108" fill="#eb208c"/><circle cx="14" cy="86" r="90" fill="#fbcfe4"/><circle cx="14" cy="86" r="72" fill="#f58ec2"/><circle cx="14" cy="86" r="54" fill="#fbcfe4"/><circle cx="14" cy="86" r="36" fill="#f58ec2"/><circle cx="14" cy="86" r="18" fill="#eb208c"/>`,
-  "Mint Glow": `<rect width="100" height="100" fill="url(#i-mintglow)"/>`,
-  "Ember Glow": `<rect width="100" height="100" fill="url(#i-emberglow)"/>`,
-  "Aurora": `<rect width="100" height="100" fill="#372f8f"/><circle cx="16" cy="12" r="48" fill="url(#i-pink)"/><circle cx="88" cy="84" r="52" fill="url(#i-mint)"/><circle cx="84" cy="8" r="34" fill="url(#i-orange)"/><circle cx="10" cy="88" r="30" fill="url(#i-mint)" opacity="0.7"/>`
-};
-const INITIALS_SHADOW_SUFFIX = { dark: "shd", grey: "shg", "grey-wide": "shgs" };
-const INITIALS_FONT_FILL = { ink: "#1d1a2e", paper: "#fff8ee" };
-// Letter size as a share of the box (Part 2): two letters stand
-// at 34% in paper and 36% in ink; a single letter at 42% in
-// paper and 45% in ink. The box is 100 units, so the share is
-// the font-size.
-const INITIALS_LETTER_SIZE = { ink: { two: 36, one: 45 }, paper: { two: 34, one: 42 } };
-
-// One combo drawn with the letters it is given: the standard's
-// drawing, its pattern clipped by the circle, the letters
-// centred in the combo's colour at Part 2's size, carrying the
-// combo's Part 3 shadow. An unknown combo name draws Aurora,
-// the assigned default. Every id in the drawing is re-prefixed
-// with `prefix` (letters, digits and dashes), so a page can
-// stand many marks at once. Decorative unless a title is
-// handed in.
-export function initialsSvg(combo, letters, prefix = "ix", title = null) {
-  const meta = INITIALS_BY_NAME.get(combo) || INITIALS_BY_NAME.get(DEFAULT_INITIALS_COMBO);
-  const p = String(prefix || "ix").replace(/[^A-Za-z0-9-]/g, "") || "ix";
-  const escText = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const defs = INITIALS_DEFS.replaceAll('id="i-', 'id="' + p + "-");
-  const body = INITIALS_BODIES[meta.name].replaceAll("url(#i-", "url(#" + p + "-");
-  const text = String(letters == null ? "" : letters);
-  const size = INITIALS_LETTER_SIZE[meta.font][text.length > 1 ? "two" : "one"];
-  const label = title ? ' role="img" aria-label="' + escText(title) + '"' : ' aria-hidden="true"';
-  return '<svg viewBox="0 0 100 100"' + label + ">" +
-    defs +
-    '<clipPath id="' + p + '-clip"><circle cx="50" cy="50" r="50"/></clipPath>' +
-    '<g clip-path="url(#' + p + '-clip)">' + body + "</g>" +
-    '<text x="50" y="51" font-family="\'Bricolage Grotesque\',sans-serif" text-anchor="middle" dominant-baseline="central" font-size="' + size + '" font-weight="800" fill="' + INITIALS_FONT_FILL[meta.font] + '" filter="url(#' + p + "-" + INITIALS_SHADOW_SUFFIX[meta.shadow] + ')">' + escText(text) + "</text>" +
-    "</svg>";
-}
-
-// The one picker (Part 5), as markup: a grid of the twelve,
-// each drawn with the person's own letters, the combo's name
-// standing under its drawing, the current pick marked — the
-// radio stands checked and the option carries the current
-// class. Styling rides the ms-picker classes, the centre's own
-// account page carrying the same design.
-export function initialsPicker({ current, letters, action }) {
-  const cur = INITIALS_BY_NAME.has(current) ? current : DEFAULT_INITIALS_COMBO;
-  const options = INITIALS_META.map((c, i) => {
-    const checked = c.name === cur;
-    return '<label class="ms-picker__option' + (checked ? " ms-picker__option--current" : "") + '">' +
-      '<input type="radio" name="combo" value="' + c.name + '"' + (checked ? " checked" : "") + ">" +
-      '<span class="ms-picker__mark">' + initialsSvg(c.name, letters, "pk" + i) + "</span>" +
-      '<span class="ms-picker__name">' + c.name + "</span>" +
-      "</label>";
-  }).join("");
-  return '<form method="post" action="' + action + '" class="ms-picker">' +
-    '<div class="ms-picker__grid" role="radiogroup" aria-label="Initials background">' + options + "</div>" +
-    '<p><button class="ms-btn ms-btn--secondary" type="submit">Save initials</button></p>' +
-    "</form>";
-}
+// The initials (#436) live in ui-memberspark/ now (app-kit #83,
+// spec 02): the owner ruled them MemberSpark's look, not the sign-in
+// kit's. They are re-exported here, one copy, until v2.0.0.
+export { INITIALS_COMBOS, DEFAULT_INITIALS_COMBO, initialsSvg, initialsPicker } from "../ui-memberspark/initials.js";
 
 function b64urlEncode(bytes) {
   let s = "";
@@ -491,31 +394,6 @@ function splitToken(token, expectedTyp) {
   return { header, claims, signingInput: parts[0] + "." + parts[1], signature: parts[2] };
 }
 
-// AI key pieces (Spec 2, "AI keys"): msk_<product>_<id>_<secret>_<check>.
-// The check is the first 6 base32 characters of the body's SHA-256,
-// the same construction the service mints with.
-const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-function base32Of(bytes) {
-  let out = "";
-  let buffer = 0, bits = 0;
-  for (const byte of bytes) {
-    buffer = (buffer << 8) | byte;
-    bits += 8;
-    while (bits >= 5) { bits -= 5; out += B32[(buffer >> bits) & 31]; }
-  }
-  if (bits > 0) out += B32[(buffer << (5 - bits)) & 31];
-  return out;
-}
-async function aiKeyCheck(body) {
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)));
-  return base32Of(digest).slice(0, 6);
-}
-function parseAiKey(key) {
-  const m = /^msk_([a-z0-9-]+)_([A-Z2-7]{16})_([A-Z2-7]{32})_([A-Z2-7]{6})$/.exec(String(key || ""));
-  if (!m) return null;
-  return { product: m[1], keyId: m[2], secret: m[3], check: m[4], body: `msk_${m[1]}_${m[2]}_${m[3]}` };
-}
-
 export function createMemberSparkKit(config) {
   const cfg = {
     scope: "openid profile email orgs",
@@ -616,7 +494,7 @@ export function createMemberSparkKit(config) {
   }
 
   // ---- sign-in ----
-  async function signIn(request, { returnTo, popup = false, silent = false, maxAge } = {}) {
+  async function signIn(request, { returnTo, popup = false, silent = false, maxAge, interactive = false } = {}) {
     if (maxAge !== undefined && !(Number.isInteger(maxAge) && maxAge >= 0)) throw new Error("maxAge must be a whole number of seconds, 0 or more");
     const state = randomText(32);
     const nonce = randomText(32);
@@ -639,6 +517,15 @@ export function createMemberSparkKit(config) {
     // tell the product this journey was a fresh one; the product
     // still judges the token's auth_time itself.
     if (maxAge !== undefined) flow.maxAge = maxAge;
+    // app-kit #99 (#98): the full-page road asks prompt=none first, so
+    // a person already signed in at MemberSpark comes straight back
+    // signed in with no screen at all. The flow is marked, and
+    // callback() answers its no-session refusal by going on at once to
+    // the ordinary authorize (interactive), MemberSpark's own screen.
+    // A pop-up was opened by the person's own click to see the door,
+    // and a fresh ask needs the door's screen, so neither asks first.
+    const askNoneFirst = !popup && !silent && maxAge === undefined && !interactive;
+    if (askNoneFirst) flow.noneFirst = true;
     const authorize = new URL(oauth("/authorize"));
     const authorizeParams = new URLSearchParams({
       client_id: cfg.clientId,
@@ -649,7 +536,7 @@ export function createMemberSparkKit(config) {
       code_challenge: challenge,
       code_challenge_method: "S256",
     });
-    if (silent) authorizeParams.set("prompt", "none");
+    if (silent || askNoneFirst) authorizeParams.set("prompt", "none");
     if (maxAge !== undefined) authorizeParams.set("max_age", String(maxAge));
     authorize.search = authorizeParams.toString();
     const headers = new Headers({ location: authorize.toString() });
@@ -795,6 +682,15 @@ export function createMemberSparkKit(config) {
         headers.set("content-type", "text/html; charset=utf-8");
         return new Response(html, { status: 200, headers });
       };
+      // app-kit #99: the full-page road's prompt=none ask found no
+      // session MemberSpark could answer without its screen. The road
+      // goes on at once to the ordinary authorize, back to the same
+      // page, on a flow of its own that never asks prompt=none again.
+      if (flow.noneFirst && NO_SESSION_ANSWERS.has(answerError)) {
+        const again = await signIn(request, { returnTo: backTo, interactive: true });
+        again.headers.append("set-cookie", clearFlowCookie(found.name));
+        return { restarted: true, mode, returnTo: backTo, redirect: again };
+      }
       if (mode === "silent") {
         // #887: the frame's answer. login_required is the
         // signed-out answer — the required word, and the
@@ -1238,81 +1134,9 @@ export function createMemberSparkKit(config) {
     return res.status === 204 || text.trim() === "" ? null : JSON.parse(text);
   }
 
-  const memberCache = new Map();
-  let feedCursor = null, feedAt = 0;
-  async function refreshFeed() {
-    try {
-      const res = await apiFetch("/changes" + (feedCursor ? "?since=" + encodeURIComponent(feedCursor) : ""));
-      if (res.ok) {
-        const feed = await res.json();
-        for (const change of feed.changes || []) {
-          if (change.group_id) {
-            dropChecks(change.group_id, change.kind === "group.standing_changed" ? change.sub : null);
-            continue;
-          }
-          for (const key of [...memberCache.keys()]) {
-            if (key.includes(change.sub || "") || key.includes(change.organization_id || "")) memberCache.delete(key);
-          }
-        }
-        if (feed.cursor) feedCursor = feed.cursor;
-      }
-    } catch { /* the feed is a freshness aid; the 5-minute cache stands without it */ }
-    feedAt = cfg.now();
-  }
-  async function cached(key, load) {
-    const hit = memberCache.get(key);
-    if (hit && cfg.now() - hit.at < MEMBER_TTL_MS) {
-      if (cfg.now() - feedAt > FEED_TTL_MS) { await refreshFeed(); return cached(key, load); }
-      return hit.value;
-    }
-    const value = await load();
-    memberCache.set(key, { value, at: cfg.now() });
-    return value;
-  }
-
-  const members = {
-    account: (sub) => cached("account:" + sub, () => apiJson(`/accounts/${encodeURIComponent(sub)}`)),
-    // #436: the pick, written from a product's account screen —
-    // the person's own ID token rides as the acting proof (the
-    // createOrganization shape). The answer carries the letters
-    // and the new combo ({ sub, initials, initials_combo }), so
-    // the product renders the person's mark at once; the cached
-    // account read is dropped so the next read is fresh.
-    setInitialsCombo: async (sub, combo, actingIdToken) => {
-      const out = await apiJson(`/accounts/${encodeURIComponent(sub)}/initials`,
-        { method: "POST", body: JSON.stringify({ combo, acting_id_token: actingIdToken }) });
-      memberCache.delete("account:" + sub);
-      return out;
-    },
-    organizations: (sub) => cached("orgs:" + sub, () => apiJson(`/accounts/${encodeURIComponent(sub)}/organizations`)),
-    member: (org, sub) => cached(`member:${org}:${sub}`, async () => {
-      const res = await apiFetch(`/organizations/${encodeURIComponent(org)}/members/${encodeURIComponent(sub)}`);
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("MemberSpark API " + res.status);
-      return res.json();
-    }),
-    members: (org) => cached("members:" + org, () => apiJson(`/organizations/${encodeURIComponent(org)}/members`)),
-    organization: (org) => cached("org:" + org, () => apiJson(`/organizations/${encodeURIComponent(org)}`)),
-    setPaidUpUntil: (org, sub, date) => apiJson(
-      `/organizations/${encodeURIComponent(org)}/members/${encodeURIComponent(sub)}/paid-up-until`,
-      { method: "PUT", body: JSON.stringify({ paid_up_until: date }) }),
-    createOrganization: (name, organizationTermsVersion, actingIdToken) => apiJson("/organizations",
-      { method: "POST", body: JSON.stringify({ name, organization_terms_version: organizationTermsVersion, acting_id_token: actingIdToken }) }),
-    invite: (org, emails, actingIdToken) => apiJson(
-      `/organizations/${encodeURIComponent(org)}/invitations`,
-      { method: "POST", body: JSON.stringify({ emails, acting_id_token: actingIdToken }) }),
-    joinRequest: (org, actingIdToken) => apiJson(
-      `/organizations/${encodeURIComponent(org)}/join-requests`,
-      { method: "POST", body: JSON.stringify({ acting_id_token: actingIdToken }) }),
-    deletedAccounts: (since) => apiJson("/deleted-accounts" + (since ? "?since=" + encodeURIComponent(since) : "")),
-  };
-
-  // ---- groups (Spec 9, #1760) ----
-  // groups.check is held up to 5 minutes (record 0003) and dropped
-  // the moment its notice arrives — pushed to events(), or read
-  // from the change feed when a push was missed. While the centre
-  // is unreachable a held answer serves out its own clock, never
-  // past it: then the call fails with the code unavailable.
+  // ---- the group-check cache (Spec 9, #1760) ----
+  // membership/'s groups.check holds its answers here (record 0003)
+  // so events() can drop them the moment a group notice arrives.
   const checkCache = new Map();
   const checkKey = (group, sub) => group + "\n" + sub;
   function dropChecks(group, sub) {
@@ -1320,277 +1144,22 @@ export function createMemberSparkKit(config) {
     if (sub) { checkCache.delete(checkKey(group, sub)); return; }
     for (const key of [...checkCache.keys()]) if (key.startsWith(group + "\n")) checkCache.delete(key);
   }
-  async function heldCheck(group, sub) {
-    const key = checkKey(group, sub);
-    let hit = checkCache.get(key);
-    if (hit && cfg.now() - hit.at < MEMBER_TTL_MS && cfg.now() - feedAt > FEED_TTL_MS) {
-      await refreshFeed();
-      hit = checkCache.get(key);
-    }
-    if (hit && cfg.now() - hit.at < MEMBER_TTL_MS) return hit.answer;
-    let out;
-    try {
-      out = await apiJson(`/groups/${encodeURIComponent(group)}/check/${encodeURIComponent(sub)}`);
-    } catch (e) {
-      if (e && e.code) throw e;
-      const err = new Error("MemberSpark is unreachable and no held answer stands for this check");
-      err.code = "unavailable";
-      throw err;
-    }
-    checkCache.set(key, { answer: out.answer, at: cfg.now() });
-    return out.answer;
-  }
-  const g = (group) => "/groups/" + encodeURIComponent(group);
-  const post = (path, body, actingIdToken) => apiJson(path, {
-    method: "POST",
-    body: JSON.stringify({ ...(body || {}), ...(actingIdToken ? { acting_id_token: actingIdToken } : {}) }),
-  });
-  // A write that changes a group's people drops its held checks.
-  const peopleWrite = async (group, path, body, actingIdToken) => {
-    const out = await post(path, body, actingIdToken);
-    dropChecks(group, null);
-    return out;
-  };
-  const getActing = (path, actingIdToken) => apiJson(path, actingIdToken ? { headers: { "x-acting-id-token": actingIdToken } } : {});
-  const groups = {
-    // owner: an organization id, or null for a group the signed-in
-    // person owns. options: { leaveSetting } for an organization's
-    // group, { timeZone } for a person's.
-    create: (owner, name, options = {}, actingIdToken) => post("/groups", {
-      name,
-      ...(owner ? { organization_id: owner, leave_setting: options.leaveSetting } : { time_zone: options.timeZone }),
-    }, actingIdToken),
-    get: (group) => apiJson(g(group)),
-    rename: (group, name, actingIdToken) => post(g(group) + "/rename", { name }, actingIdToken),
-    setLeaveSetting: (group, setting, actingIdToken) => post(g(group) + "/leave-setting", { leave_setting: setting }, actingIdToken),
-    delete: async (group, actingIdToken) => { const out = await post(g(group) + "/delete", {}, actingIdToken); dropChecks(group, null); return out; },
-    addPerson: (group, sub, actingIdToken, { endsOn } = {}) =>
-      peopleWrite(group, g(group) + "/people", { sub, ...(endsOn ? { ends_on: endsOn } : {}) }, actingIdToken),
-    removePerson: (group, sub, actingIdToken) => peopleWrite(group, g(group) + "/people/" + encodeURIComponent(sub) + "/remove", {}, actingIdToken),
-    undoRemove: (group, sub, actingIdToken) => peopleWrite(group, g(group) + "/people/" + encodeURIComponent(sub) + "/undo-remove", {}, actingIdToken),
-    setEndsOn: (group, sub, date, actingIdToken) => peopleWrite(group, g(group) + "/people/" + encodeURIComponent(sub) + "/ends-on", { ends_on: date }, actingIdToken),
-    leave: (group, actingIdToken) => peopleWrite(group, g(group) + "/leave", {}, actingIdToken),
-    addOwner: (group, sub, actingIdToken) => post(g(group) + "/owners", { sub }, actingIdToken),
-    removeOwner: (group, sub, actingIdToken) => post(g(group) + "/owners/" + encodeURIComponent(sub) + "/remove", {}, actingIdToken),
-    addManager: (group, sub, actingIdToken) => post(g(group) + "/managers", { sub }, actingIdToken),
-    removeManager: (group, sub, actingIdToken) => post(g(group) + "/managers/" + encodeURIComponent(sub) + "/remove", {}, actingIdToken),
-    memberOf: (sub) => apiJson(`/accounts/${encodeURIComponent(sub)}/groups`),
-    manages: (sub) => apiJson(`/accounts/${encodeURIComponent(sub)}/groups/manages`),
-    people: (group, actingIdToken) => getActing(g(group) + "/people", actingIdToken),
-    personState: (group, sub) => apiJson(g(group) + "/people/" + encodeURIComponent(sub)),
-    joinLink: (group, actingIdToken) => getActing(g(group) + "/join-link", actingIdToken),
-    rotateJoinLink: (group, actingIdToken) => post(g(group) + "/join-link/rotate", {}, actingIdToken),
-    setJoinApproval: (group, on, actingIdToken) => post(g(group) + "/join-approval", { on: !!on }, actingIdToken),
-    join: (token, actingIdToken) => post("/groups/join", { token }, actingIdToken),
-    invite: (group, emails, actingIdToken) => post(g(group) + "/invitations", { emails }, actingIdToken),
-    askToJoin: (group, actingIdToken) => post(g(group) + "/join-requests", {}, actingIdToken),
-    registerUse: (group, actingIdToken) => post(g(group) + "/uses", {}, actingIdToken),
-    // A product ends its own use with no person; naming another
-    // product needs its owner's or admin's fresh sign-in.
-    endUse: async (group, product, actingIdToken) => {
-      const out = await post(g(group) + "/uses/end", product ? { product } : {}, actingIdToken);
-      if (!product) dropChecks(group, null);
-      return out;
-    },
-    check: heldCheck,
-  };
 
-  // ---- organizations, members, invitations, join requests (Spec 9, #1761) ----
-  // The rest of the centre's membership roads, one call each. A
-  // write carries the acting person's fresh ID token; the centre's
-  // failure word rides the thrown error as its code, unchanged.
-  // A write drops the held reads it could change.
-  const o = (org) => "/organizations/" + encodeURIComponent(org);
-  const m = (org, sub) => o(org) + "/members/" + encodeURIComponent(sub);
-  function dropMember(org, sub) {
-    for (const key of [...memberCache.keys()]) {
-      if ((org && key.includes(org)) || (sub && key.includes(sub))) memberCache.delete(key);
-    }
-  }
-  const memberWrite = async (org, sub, run) => {
-    const out = await run();
-    dropMember(org, sub);
-    checkCache.clear();
-    return out;
-  };
-  const isGroup = (target) => String(target).startsWith("grp_");
-  const listPath = (target, tail, { state, cursor } = {}) => {
-    const q = new URLSearchParams();
-    if (state) q.set("state", state);
-    if (cursor) q.set("cursor", cursor);
-    const qs = q.toString();
-    return (isGroup(target) ? g(target) : o(target)) + tail + (qs ? "?" + qs : "");
-  };
-  const orgs = {
-    // options: { termsVersion, grant, timeZone, handle, province }.
-    create: (name, options = {}, actingIdToken) => post("/organizations", {
-      name,
-      organization_terms_version: options.termsVersion,
-      ...(options.grant ? { grant: options.grant } : {}),
-      ...(options.timeZone ? { time_zone: options.timeZone } : {}),
-      ...(options.handle ? { handle: options.handle } : {}),
-      ...(options.province ? { province: options.province } : {}),
-    }, actingIdToken),
-    get: (org) => apiJson(o(org)),
-    // fields as the centre names them: name, handle, province,
-    // time_zone, grace_days, trial_days.
-    update: async (org, fields, actingIdToken) => {
-      const out = await apiJson(o(org), { method: "PATCH", body: JSON.stringify({ ...(fields || {}), acting_id_token: actingIdToken }) });
-      dropMember(org, null);
-      return out;
-    },
-    connect: (org, grant, actingIdToken) => post(o(org) + "/connect", { grant }, actingIdToken),
-    disconnect: async (org) => { const out = await post(o(org) + "/disconnect", {}); dropMember(org, null); return out; },
-    mine: (sub) => apiJson(`/accounts/${encodeURIComponent(sub)}/organizations`),
-  };
-  Object.assign(members, {
-    // options: { state, cursor } — the page's next_cursor reads on.
-    list: (org, { state, cursor } = {}) => {
-      const q = new URLSearchParams();
-      if (state) q.set("state", state);
-      if (cursor) q.set("cursor", cursor);
-      return apiJson(o(org) + "/members" + (q.size ? "?" + q : ""));
-    },
-    get: async (org, sub) => {
-      try { return await apiJson(m(org, sub)); } catch (e) { if (e && e.status === 404) return null; throw e; }
-    },
-    setStanding: (org, sub, standing, actingIdToken) => memberWrite(org, sub, () => post(m(org, sub) + "/standing", { standing }, actingIdToken)),
-    remove: (org, sub, actingIdToken) => memberWrite(org, sub, () => post(m(org, sub) + "/remove", {}, actingIdToken)),
-    leave: (org, actingIdToken) => memberWrite(org, null, () => post(o(org) + "/leave", {}, actingIdToken)),
-    setPaidThrough: (org, sub, date, { graceUntil } = {}) => memberWrite(org, sub, () => apiJson(m(org, sub) + "/paid-through",
-      { method: "PUT", body: JSON.stringify({ paid_through: date, ...(graceUntil ? { grace_until: graceUntil } : {}) }) })),
-  });
-  // target: an organization id, or a group id (grp_...).
-  const invitations = {
-    // { mail: false }: the centre records the invitations and sends no mail (#1780).
-    send: (target, emails, actingIdToken, { mail } = {}) => post((isGroup(target) ? g(target) : o(target)) + "/invitations",
-      mail === undefined ? { emails } : { emails, mail }, actingIdToken),
-    // #1781: an organization's or a group's invitations, 200 a page.
-    list: (target, opts, actingIdToken) => getActing(listPath(target, "/invitations", opts), actingIdToken),
-    accept: (id, actingIdToken) => memberWrite(null, null, () => post("/invitations/" + encodeURIComponent(id) + "/accept", {}, actingIdToken)),
-    decline: (id, actingIdToken) => post("/invitations/" + encodeURIComponent(id) + "/decline", {}, actingIdToken),
-    withdraw: (id, actingIdToken) => post("/invitations/" + encodeURIComponent(id) + "/withdraw", {}, actingIdToken),
-  };
-  const joinRequests = {
-    ask: (target, actingIdToken) => post((isGroup(target) ? g(target) : o(target)) + "/join-requests", {}, actingIdToken),
-    list: (target, opts, actingIdToken) => getActing(listPath(target, "/join-requests", opts), actingIdToken),
-    approve: (id, actingIdToken) => memberWrite(null, null, () => post("/join-requests/" + encodeURIComponent(id) + "/approve", {}, actingIdToken)),
-    refuse: (id, actingIdToken) => post("/join-requests/" + encodeURIComponent(id) + "/refuse", {}, actingIdToken),
-    withdraw: (id, actingIdToken) => post("/join-requests/" + encodeURIComponent(id) + "/withdraw", {}, actingIdToken),
-  };
-  // Rule 5's registry: the product's own role names, which no group
-  // may take. register replaces the whole list.
-  const roleNames = {
-    register: (names) => apiJson("/role-names", { method: "PUT", body: JSON.stringify({ names }) }),
-    list: () => apiJson("/role-names"),
-  };
-  // A product's move (Spec 9 step 8, #1779): its own records copied
-  // into the centre, at most 100 a call, each record once by its
-  // source id. close ends the move; status reads it either way.
-  const movePath = "/moves/" + encodeURIComponent(cfg.clientId);
-  const moves = {
-    write: (records) => post(movePath + "/records", { records }),
-    status: () => apiJson(movePath),
-    close: () => post(movePath + "/close", {}),
-    // #1782: the nightly comparison, { at, tables, differences }.
-    reportComparison: (report) => post(movePath + "/comparison", report),
-    // #1789: the steps the centre does not run, for Membership
-    // health — step 1 { at, product_bookmark, centre_bookmark,
-    // restore_proved }, step 2 { at, tables: [{ table, state,
-    // source_count, centre_count }] }, step 5 { at }.
-    reportRestorePoint: (report) => post(movePath + "/restore-point", report),
-    reportDryRun: (report) => post(movePath + "/dry-run", report),
-    reportDrop: (report) => post(movePath + "/drop", report),
-  };
-  // The change feed, read directly (the kit also reads it itself to
-  // drop held answers).
-  const changes = (since) => apiJson("/changes" + (since ? "?since=" + encodeURIComponent(since) : ""));
-
-  // ---- AI keys ----
-  const aiCache = new Map();
-  const unknownBySource = new Map();
-  async function aiKey(request, route) {
-    const deny = (status, reason, retryAfter) => new Response(
-      JSON.stringify({ error: reason, reason }),
-      { status, headers: { "content-type": "application/json", ...(retryAfter ? { "retry-after": String(retryAfter) } : {}) } });
-    const header = request.headers.get("authorization") || "";
-    if (!header.startsWith("Bearer ")) return deny(401, "invalid");
-    const parsed = parseAiKey(header.slice("Bearer ".length).trim());
-    if (!parsed) return deny(401, "invalid");
-    // Refused with no call: a bad checksum. A key naming another
-    // product is not refused here (#1094, the AI API spec's R1):
-    // the string's home segment names the product the key was
-    // minted at, not the only product it may serve — its scope
-    // list can cover this product too, and only the centre's
-    // check can judge that, because the list, the caller's grant
-    // and the stored hash all stand there. So the key goes to
-    // the check below and the centre's answer decides.
-    if ((await aiKeyCheck(parsed.body)) !== parsed.check) return deny(401, "invalid");
-    const source = request.headers.get("cf-connecting-ip") || "unknown";
-    const attempts = (unknownBySource.get(source) || []).filter((at) => cfg.now() - at < 60 * 1000);
-    if (attempts.length >= 20) return deny(429, "rate_limited", 60);
-    const hash = await sha256b64url(header.slice("Bearer ".length).trim());
-    const hit = aiCache.get(hash);
-    if (hit && cfg.now() < hit.until) {
-      if (!hit.result) return deny(401, "invalid");
-      const need = route && route.access === "read" ? "read" : "write";
-      if (need === "write" && hit.result.access !== "write") return deny(401, "invalid");
-      return hit.result;
-    }
-    let answer;
-    try {
-      const res = await apiFetch("/ai-keys/check", {
-        method: "POST", body: JSON.stringify({ key: header.slice("Bearer ".length).trim() }),
-      });
-      if (!res.ok) throw new Error("check failed " + res.status);
-      answer = await res.json();
-    } catch {
-      return deny(503, "unavailable", 60); // could not check: 503, never 401
-    }
-    if (!answer.valid) {
-      attempts.push(cfg.now()); unknownBySource.set(source, attempts);
-      aiCache.set(hash, { result: null, until: cfg.now() + 60 * 1000 });
-      return deny(401, "invalid");
-    }
-    // An unmarked route is a write; a read key is refused there.
-    const need = route && route.access === "read" ? "read" : "write";
-    if (need === "write" && answer.access !== "write") return deny(401, "invalid");
-    const ttl = answer.access === "write" ? 60 * 1000 : MEMBER_TTL_MS;
-    const result = { sub: answer.sub, keyId: answer.key_id, keyName: answer.key_name, access: answer.access };
-    aiCache.set(hash, { result, until: cfg.now() + ttl });
-    return result;
-  }
-
-  // The agent directions page (Spec 2, "Three answers the AI can
-  // tell apart"): plain text, build stamp at the top, naming 401,
-  // 503 with Retry-After and 429 with Retry-After, and the floor on
-  // how often to check. The standing lines also carry the kit's
-  // own limits and the road's standing (Spec 2, "Directions state
-  // every limit", R7 #1106): the unknown-key rate in numbers, the
-  // check memories and what they mean for a change at MemberSpark,
-  // and the owner's ruling in his words — so every product that
-  // serves this shape states them by standing, and only a
-  // product's own limits are left to its own lines.
-  function directions(lines, buildStamp) {
-    const body = [
-      `Build: ${buildStamp || "unstamped"}`,
-      "",
-      ...(lines || []),
-      "",
-      "Answers you can tell apart:",
-      "401 — your key is not valid. Do not retry it; ask the person for a new key.",
-      "503 (with Retry-After) — MemberSpark could not be checked just now. Wait, then retry; your key may still be good.",
-      "429 (with Retry-After) — too many checks. Wait the time named, then retry.",
-      "Check no more often than every 5 minutes, or use this service's own live updates.",
-      "All API use need to be from real MemberSpark users. No public access.",
-      "Limits that can refuse a call: twenty keys that fail the check from one address inside a minute earn that address a 429 for a minute. This service remembers a check — a write key for a minute, a read key for five minutes, a refusal for a minute — so a change at MemberSpark, a revocation above all, can take that long to stand here.",
-    ].join("\n");
-    return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
-  }
+  // ---- AI keys and the directions page ----
+  // The agents kit (app-kit agents/) holds them; the sign-in kit keeps
+  // aiKey and directions under its own names until v2.0.0. _centre is
+  // the internal seam the kits beside this one reach the centre by.
+  // membership/ reads the group-check cache and dropChecks here too.
+  // Not an app's to call: it may change without a major version.
+  const _centre = { apiFetch, apiJson, config: cfg, checks: checkCache, dropChecks };
+  const agents = createAgents({ _centre });
+  const { aiKey, directions } = agents;
 
   // app-kit #8: issuer, clientId and fetch, so handle()'s FedCM road
   // judges its token against the same centre the kit is set for.
-  return { issuer: cfg.issuer, clientId: cfg.clientId, fetch: cfg.fetch, signIn, startPopupSignIn, startSilentCheck, silentForBrowser: silent.forBrowser, silentForBrowserFromWindow: silent.forBrowserFromWindow, forBrowser, forBrowserFromWindow, callback, initiateLogin, signOutUrl, backchannelLogout, events, members, groups, orgs, invitations, joinRequests, roleNames, moves, changes, aiKey, directions, route, routeName, routes: ROUTES, words: WORDS };
+  const kit = { issuer: cfg.issuer, clientId: cfg.clientId, fetch: cfg.fetch, signIn, startPopupSignIn, startSilentCheck, silentForBrowser: silent.forBrowser, silentForBrowserFromWindow: silent.forBrowserFromWindow, forBrowser, forBrowserFromWindow, callback, initiateLogin, signOutUrl, backchannelLogout, events, aiKey, directions, _centre, route, routeName, routes: ROUTES, words: WORDS };
+  // The membership names stay on the sign-in kit until v2.0.0.
+  return Object.assign(kit, createMembership(kit));
 }
 
 // ---- the page-side half, shared by both factories ----
@@ -2042,130 +1611,8 @@ function popupOpener({ popupStartPath, origin }) {
   return { forBrowser, forBrowserFromWindow };
 }
 
-// The page-side arrival check (#887), sibling to popupOpener
-// and built from the same powers: where the pop-up road opens
-// a window, this road frames the product's silent start
-// address in a hidden frame, and hears the answer in the
-// pop-up road's message shape — the completion word for
-// signed-in, the sign-in-required word for signed-out. A
-// failed word, the unknown word (#897: the centre's negative
-// arrived marked as one the browser may never have carried),
-// and a bound that passes with no word heard (the centre
-// unreachable, the frame refused), all answer onNoAnswer:
-// the check learned nothing, and the page stands exactly as
-// it was — never a sign-out, which only the required word
-// may say. One live check per page, as with the pop-up
-// attempts (#212): a new check retires the last.
-const SILENT_TICK_MS = 500; // the checker's bound poll, the pop-up watch's own interval
-const SILENT_BOUND_MS = 10000; // a check that has heard nothing in ten seconds is no answer
-function silentChecker({ silentStartPath, origin }) {
-  let liveSettle = null;
-  function forBrowser(powers) {
-    const framePower = powers && powers.frame;
-    const hearMessage = powers && powers.addMessageListener;
-    const unhearMessage = powers && powers.removeMessageListener;
-    if (typeof framePower !== "function" || typeof hearMessage !== "function") {
-      throw new Error("silentForBrowser needs the page's frame and addMessageListener");
-    }
-    const everyTimer = powers && powers.every;
-    const stopEveryTimer = powers && powers.stopEvery;
-    function startBound(tick) {
-      try {
-        if (typeof everyTimer === "function") {
-          const handle = everyTimer(SILENT_TICK_MS, tick);
-          if (typeof handle === "function") return handle;
-          if (typeof stopEveryTimer === "function") return () => stopEveryTimer(handle);
-          return () => {};
-        }
-        if (typeof globalThis.setInterval === "function") {
-          const handle = globalThis.setInterval(tick, SILENT_TICK_MS);
-          if (handle && typeof handle.unref === "function") handle.unref();
-          return () => globalThis.clearInterval(handle);
-        }
-      } catch { /* no bound; the check stands until a word or a superseding call */ }
-      return () => {};
-    }
-    function checkSignedIn({ returnTo = "/", onSignedIn, onSignedOut, onNoAnswer } = {}) {
-      if (liveSettle) liveSettle();
-      const own = new URL(silentStartPath, origin);
-      const asked = safeReturnPath(returnTo);
-      if (returnTo) own.searchParams.set("returnTo", asked);
-      let finished = false;
-      let removeFrame = () => {};
-      let stopBound = () => {};
-      let removeListener = () => {};
-      function settle() {
-        if (finished) return;
-        finished = true;
-        removeListener();
-        stopBound();
-        try { removeFrame(); } catch {}
-        if (liveSettle === settle) liveSettle = null;
-      }
-      const listener = (event) => {
-        if (finished || !event || event.origin !== origin) return;
-        const data = event.data || {};
-        if (data.type === POPUP_COMPLETE_TYPE) {
-          const back = safeReturnPath(data.returnTo || asked);
-          settle();
-          if (typeof onSignedIn === "function") onSignedIn(back);
-        } else if (data.type === SILENT_REQUIRED_TYPE) {
-          settle();
-          if (typeof onSignedOut === "function") onSignedOut();
-        } else if (data.type === SILENT_UNKNOWN_TYPE) {
-          settle();
-          if (typeof onNoAnswer === "function") onNoAnswer();
-        } else if (data.type === POPUP_FAILED_TYPE) {
-          settle();
-          if (typeof onNoAnswer === "function") onNoAnswer();
-        }
-      };
-      const stopHearing = hearMessage(listener);
-      if (typeof stopHearing === "function") removeListener = () => stopHearing();
-      else if (typeof unhearMessage === "function") removeListener = () => unhearMessage(listener);
-      liveSettle = settle;
-      let elapsed = 0;
-      stopBound = startBound(() => {
-        elapsed += SILENT_TICK_MS;
-        if (elapsed >= SILENT_BOUND_MS) {
-          settle();
-          if (typeof onNoAnswer === "function") onNoAnswer();
-        }
-      });
-      try {
-        const remover = framePower(own.toString());
-        if (typeof remover === "function") removeFrame = remover;
-      } catch {
-        settle();
-        if (typeof onNoAnswer === "function") onNoAnswer();
-      }
-      return { settle };
-    }
-    return { checkSignedIn };
-  }
-  function forBrowserFromWindow(win) {
-    return forBrowser({
-      frame: (address) => {
-        const f = win.document.createElement("iframe");
-        f.style.display = "none";
-        f.setAttribute("aria-hidden", "true");
-        f.src = address;
-        win.document.body.appendChild(f);
-        return () => { try { f.remove(); } catch {} };
-      },
-      addMessageListener: (fn) => {
-        win.addEventListener("message", fn);
-        return () => win.removeEventListener("message", fn);
-      },
-      removeMessageListener: (fn) => win.removeEventListener("message", fn),
-      every: (ms, fn) => {
-        const handle = win.setInterval(fn, ms);
-        return () => win.clearInterval(handle);
-      },
-    });
-  }
-  return { forBrowser, forBrowserFromWindow };
-}
+// The page-side arrival check's frame road (#887) stands in arrival.js
+// (app-kit #93), served alone to pages by handle(); the kit builds on it.
 
 // The page-safe factory (MemberSpark#202): the page-side half on
 // its own, for a product page script served as a static asset. A

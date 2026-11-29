@@ -7,7 +7,7 @@
 // checker that waved everything through would fail here.
 //
 // Run: node test_app_kit_pin.mjs
-import { cpSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync, appendFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync, appendFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -31,11 +31,30 @@ function check(name, cond, extra) {
 
 const rec = readPin(ROOT);
 check(
-  "the pin names a full app-kit commit and the two kits this site takes",
+  "the pin names a full app-kit commit and the three kits this site takes",
   /^[0-9a-f]{40}$/.test(rec.commit) &&
-    JSON.stringify(rec.kits) === JSON.stringify(["signin-memberspark", "services"]),
+    JSON.stringify(rec.kits) === JSON.stringify(["signin-memberspark", "services", "ops"]),
   JSON.stringify({ commit: rec.commit, kits: rec.kits })
 );
+// Spec 2 (issue #63): the operator door is app-kit's ops/ kit,
+// and the site's own copy of the door's assertion check is gone.
+check(
+  "the ops/ kit is in the copy, with its door and its acts migration",
+  "vendor/app-kit/ops/ops.js" in rec.files &&
+    "vendor/app-kit/ops/migrations/0001_ops_acts.sql" in rec.files,
+  Object.keys(rec.files).filter((f) => f.includes("/ops/")).join(",")
+);
+{
+  const door = readFileSync(join(ROOT, "functions/operator/door.js"), "utf8");
+  check(
+    "the operator door answers through app-kit's ops.handle",
+    door.includes("vendor/app-kit/ops/ops.js") && /\.handle\(/.test(door)
+  );
+  check(
+    "the site's own assertion check is deleted",
+    !existsSync(join(ROOT, "functions/lib/operator-auth.js"))
+  );
+}
 check(
   "every pinned file sits under vendor/app-kit/",
   Object.keys(rec.files).length > 0 &&

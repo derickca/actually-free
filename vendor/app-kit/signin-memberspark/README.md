@@ -13,6 +13,12 @@ pinned commit is the version). Record the commit you copied at.
 Fixes land here first; a product takes a fix by copying again at a
 newer commit.
 
+The membership calls (`members`, `groups`, `orgs`, `invitations`,
+`joinRequests`, `roleNames`, `moves`, `changes`) live in app-kit's
+`membership/` (Spec 2), so a product copies that folder beside this
+one. The kit still carries those names, built by
+`createMembership(kit)`, until app-kit v2.0.0.
+
 Where your service carries a verdict for a kit-carried shape
 (Spec 7, "The pop-up door": a verdict names the kit commit it was
 proven against), the pin record carries the verdict too: a
@@ -377,6 +383,14 @@ if (answer) return answer;
   Two roads from GrabASpot are off until an app turns them on:
   `fedcm` (`/auth/memberspark/fedcm`, GrabASpot #954) and `recover`
   (one automatic restart of a callback that cannot finish, #690).
+- **The arrival check** (#91, #93) is served by `handle()` at
+  `APP_ROUTES.arrivalScript` (`/auth/memberspark/arrival.js`): a page
+  imports `checkArrival` from that address and calls
+  `checkArrival({ returnTo, onSignedIn, onSignedOut, onNoAnswer })`.
+  It asks FedCM first, with silent mediation, where the browser has it
+  and the `fedcm` road is on, and frames the silent start second.
+  `onSignedIn` means the app's session already stands: reload. Turn on
+  `roads.fedcm` for the first road, as GrabASpot does.
 - The identity now carries `email_verified`, and `signIn` takes
   `maxAge`.
 
@@ -751,12 +765,15 @@ The product's Worker routes its own addresses to the kit:
   "read" })`; an unmarked route counts as a write. The answer is
   `{ sub, keyId, keyName, access }` or a Response: 401 (bad key),
   503 with Retry-After (MemberSpark could not be checked), 429 with
-  Retry-After (too many unknown keys from one source).
+  Retry-After (too many unknown keys from one source). Both this and
+  `ms.directions` are app-kit's `agents/` kit (`createAgents(ms)`,
+  which also asks the Ops key question); these names stay until
+  `v2.0.0`. See `agents/README.md`.
 - The agent directions address → `ms.directions(lines, buildStamp)`. The shape carries the three answers, the check floor, the kit's own limits (the unknown-key rate and the check memories) and the owner's no-public-access ruling in his words. The product's own lines carry every limit its own code can refuse a call with, in numbers — the standing rule (Spec 2, "Directions state every limit", R7), pinned by a test in the product.
 
 ## The completeness proof (#1761)
 
-`test/real-centre-1761.test.mjs` makes every membership call the
+`../membership/test/real-centre-1761.test.mjs` makes every membership call the
 kit carries against the real centre — `service/src/index.js` on an
 in-memory store holding every migration — not the fake. Two walks:
 a GallerySpark-shaped one (an organization, `read_members`, its
@@ -767,7 +784,7 @@ invites, accepts, adds, checks, lapses, removes, hears the notice
 ends a use and deletes. The kit suite runs it after the in-process
 suite has installed the service's packages. The sign-in, events and
 AI-key calls are proven by their own files against the fake.
-`test/moves-1779.test.mjs` proves the move road the same way: a
+`../membership/test/moves-1779.test.mjs` proves the move road the same way: a
 GallerySpark-shaped and a GrabASpot-shaped copy, a re-run, every
 refusal, the status and the close.
 

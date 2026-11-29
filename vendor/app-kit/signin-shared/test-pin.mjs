@@ -9,7 +9,9 @@
 // Paths are relative to the app root, with forward slashes. Each hash is
 // the sha256 of the file after CRLF is turned into LF, so a checkout that
 // changed only line endings still matches. signin-shared is pinned with
-// any signin-* kit, since both sign-in kits are built on it.
+// any signin-* kit, since both sign-in kits are built on it; ui-shared
+// with any other ui-* kit, for the same reason (app-kit #81); and agents
+// and membership/ with signin-memberspark, which loads them.
 //
 //   node signin-shared/test-pin.mjs [appRoot]
 //     exit 0: every copied file matches; 1: a file is changed, extra or
@@ -42,6 +44,12 @@ function posix(p) {
 function pinnedKits(kits) {
   const all = [...kits];
   if (kits.some((k) => k.startsWith("signin-")) && !all.includes("signin-shared")) all.push("signin-shared");
+  // signin-memberspark imports membership/ (app-kit Spec 2).
+  if (kits.includes("signin-memberspark") && !all.includes("membership")) all.push("membership");
+  if (kits.includes("signin-memberspark") && !all.includes("agents")) all.push("agents");
+  // signin-memberspark re-exports the initials from ui-memberspark/ (app-kit #83).
+  if (kits.includes("signin-memberspark") && !all.includes("ui-memberspark")) all.push("ui-memberspark");
+  if (all.some((k) => k.startsWith("ui-")) && !all.includes("ui-shared")) all.push("ui-shared");
   return all;
 }
 

@@ -129,7 +129,7 @@ export async function fakeMemberSpark(options = {}) {
   // answers from the key's scope entries. A key minted with
   // levels stands in for its home product at its home level
   // wherever a single access is asked for.
-  async function mintAiKey({ clientId, sub, access, covers, levels }) {
+  async function mintAiKey({ clientId, sub, access, covers, levels, admin = false }) {
     const keyId = randomText(16, B32);
     const secret = randomText(32, B32);
     const check = base32Of(await sha256(`msk_${clientId}_${keyId}_${secret}`)).slice(0, 6);
@@ -139,6 +139,7 @@ export async function fakeMemberSpark(options = {}) {
       access: levels ? levels[clientId] : access,
       covers: levels ? Object.keys(levels) : (covers || [clientId]),
       levels: levels || null,
+      admin,
     });
     return key;
   }
@@ -415,8 +416,14 @@ export async function fakeMemberSpark(options = {}) {
         return json({ accounts: [...accounts.values()].filter((a) => a.deleted).map((a) => ({ sub: a.sub, deleted_at: a.deleted_at || null })) });
       }
       if (rest === "/ai-keys/check" && request.method === "POST") {
-        const { key } = await request.json();
+        const { key, question } = await request.json();
         const found = aiKeys.get(key);
+        // The Ops question (#1315): admin standing for the caller,
+        // judged live; every other case is the bare { admin: false }.
+        if (question === "admin") {
+          const yes = found && found.valid && found.admin && found.covers.includes(clientFromBasic(request));
+          return json(yes ? { admin: true, sub: found.sub, key_id: found.key_id, key_name: found.key_name } : { admin: false });
+        }
         if (!found || !found.valid) return json({ valid: false });
         // The centre answers for the calling product, named by
         // its Basic credential: the key serves the caller only
