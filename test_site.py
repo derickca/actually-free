@@ -196,6 +196,20 @@ def standards_checks():
     check("standards: BingSiteAuth.xml exists with a user entry",
           bing.exists() and "<user>" in bing.read_text(encoding="utf-8"))
 
+    # The shared header carries a Help link on every page (#61): the
+    # Standards Review's header-help measure looks for an a or button
+    # in <header> labelled or pointing at help.
+    no_help = []
+    for rel in list(pages) + ["404.html"]:
+        text = (HERE / rel).read_text(encoding="utf-8")
+        m = re.search(r"<header[\s\S]*?</header>", text)
+        if not m or not re.search(
+                r'<a [^>]*class="header-help"[^>]*aria-label="Help"',
+                m.group(0)):
+            no_help.append(rel)
+    check("standards: every header carries the Help link", not no_help,
+          str(no_help[:5]))
+
 
 def main():
     global PORT
@@ -660,6 +674,29 @@ def main():
     d = json.loads(t)
     check("mobile: subcategory row scrolls (scrollWidth > clientWidth)",
           d["scrollW"] > d["clientW"] + 20, t)
+
+    # 8b. The header is the Standards' 56px band (#61), desktop and
+    # phone, both modes; the Standards Review accepts 55 to 57.
+    for mode in ("playful", "geek"):
+        for w, h in ((1280, 800), (390, 844), (320, 640)):
+            t = chrome_eval("", f"""
+              document.documentElement.setAttribute('data-mode', '{mode}');
+              setTimeout(function(){{
+                var hd = document.querySelector('header');
+                document.title = JSON.stringify({{
+                  h: Math.round(hd.getBoundingClientRect().height),
+                  sw: document.documentElement.scrollWidth,
+                  help: Math.round(hd.querySelector('.header-help')
+                                   .getBoundingClientRect().right)}});
+              }}, 300);
+            """, width=w, height=h)
+            d = json.loads(t)
+            check(f"header: 56px tall at {w}px, {mode} mode",
+                  55 <= d["h"] <= 57, t)
+            check(f"header: no sideways scroll at {w}px, {mode} mode",
+                  d["sw"] <= w, t)
+            check(f"header: Help stands inside the screen at {w}px, "
+                  f"{mode} mode", d["help"] <= w, t)
 
     # 9. Platform filter: Windows button filters the grid and the hero
     # follows. (Windows launch, 2026-10-12.)

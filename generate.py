@@ -790,6 +790,7 @@ def site_header():
             "dark": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>', "Dark"),
         }.items()
     )
+    help_href = FOOTER_LINKS["help"]
     return f"""<header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/">
@@ -808,6 +809,7 @@ def site_header():
         {theme_btns}
       </div>
     </div>
+    <a class="header-help" href="{help_href}" title="Help" aria-label="Help"><span aria-hidden="true">?</span></a>
   </div>
 </header>"""
 
@@ -1633,43 +1635,61 @@ body {
 a { color: var(--accent); }
 
 /* ---------- header ---------- */
+/* The Standards' 56px header band (#61): the height holds the
+   border, in both modes, at every width; everything inside is
+   sized to fit one row. */
 .site-header {
   background: var(--header-bg);
   border-bottom: 1px solid var(--card-edge);
   position: sticky;
   top: 0;
   z-index: 50;
+  box-sizing: border-box;
+  height: 56px;
 }
 .header-inner {
   max-width: 1100px;
+  height: 100%;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 0 16px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 16px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.brand img { border-radius: 12px; box-shadow: var(--shadow); }
-.brand-text { display: flex; flex-direction: column; }
-.brand-text strong { font-size: 1.25rem; letter-spacing: 0.2px; color: var(--accent); }
-.brand-text em { font-style: normal; font-size: 0.8rem; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand img { width: 42px; height: 42px; border-radius: 10px; box-shadow: var(--shadow); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: 1.2rem; letter-spacing: 0.2px; color: var(--accent); }
+.brand-text em { font-style: normal; font-size: 0.78rem; color: var(--muted); }
 /* QR Cards as an Android-style home-screen app icon, next to the switchers */
 .qr-appicon {
   margin-left: auto;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
   text-decoration: none; color: var(--ink);
-  padding: 4px 8px; border-radius: 12px;
+  padding: 2px 6px; border-radius: 10px;
 }
 .qr-appicon:hover { background: var(--accent-soft); }
 .qr-appicon-glyph {
-  width: 46px; height: 46px; border-radius: 12px;
+  width: 32px; height: 32px; border-radius: 8px;
   background: #ffffff; border: 1px solid var(--card-edge);
   display: flex; align-items: center; justify-content: center;
   box-shadow: var(--shadow); overflow: hidden;
 }
-.qr-appicon-glyph svg { width: 36px; height: 36px; display: block; }
-.qr-appicon-label { font-size: 0.68rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.qr-appicon-glyph svg { width: 26px; height: 26px; display: block; }
+.qr-appicon-label { font-size: 0.62rem; font-weight: 600; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+/* Help in the header (the Standards' header-help, #61): a round
+   question mark that opens the Help section of What Is Free. */
+.header-help {
+  flex: none;
+  width: 30px; height: 30px; border-radius: 999px;
+  border: 1px solid var(--card-edge);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.95rem; line-height: 1;
+  color: var(--muted); text-decoration: none;
+}
+.header-help:hover { background: var(--accent-soft); color: var(--ink); }
 .switchers { display: flex; gap: 8px; }
 .switcher { display: flex; border: 1px solid var(--card-edge); border-radius: 999px; overflow: hidden; }
 .switcher button {
@@ -2287,8 +2307,8 @@ a.store-badge:hover { filter: brightness(0.96); }
 @media (max-width: 640px) {
   /* One header row on phones: brand + both toggles side by side, compact.
      Verified at 390/360/320px viewports: no horizontal overflow, no wrap,
-     header 69px tall (was ~90px with the stacked toggles). The brand name
-     folds to two lines to make room. Horizontal scroll is never acceptable. */
+     header held at the Standards' 56px (#61). The brand name folds to
+     two lines to make room. Horizontal scroll is never acceptable. */
   .header-inner { gap: 8px; flex-wrap: nowrap; }
   .switchers { flex-direction: row; align-items: center; gap: 6px; margin-left: auto; }
   .switcher button { padding: 6px 8px; font-size: 0.72rem; }
@@ -2297,9 +2317,24 @@ a.store-badge:hover { filter: brightness(0.96); }
   .brand { gap: 8px; }
   .brand-text em { display: none; } /* tagline hides on phones to save vertical room */
   .brand-text strong { font-size: 1rem; }
-  .brand img { width: 40px; height: 40px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand-text strong { line-height: 1.1; }
+  .header-help { width: 28px; height: 28px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .detail-card { padding: 18px; }
+}
+
+@media (max-width: 360px) {
+  /* The narrowest phones: the brand, both toggles and Help still
+     share one row inside the 56px band (#61). */
+  .header-inner { padding: 0 8px; gap: 4px; }
+  .switchers { gap: 4px; }
+  .switcher button { padding: 5px 5px; }
+  .switcher.theme-switcher button { padding: 4px 4px; }
+  .header-help { width: 26px; height: 26px; }
+  .switcher.theme-switcher button svg { width: 18px; height: 18px; }
+  .brand { gap: 6px; }
+  .brand img { width: 32px; height: 32px; }
 }
 """
 
