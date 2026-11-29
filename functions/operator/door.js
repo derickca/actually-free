@@ -69,6 +69,7 @@ import {
   AUDIT_FAMILIES,
 } from "../lib/operator-standing.js";
 import { NOT_FOUND_HTML } from "../lib/not-found-page.js";
+import { init as servicesInit } from "../../vendor/app-kit/services/index.js";
 
 const NO_STORE = { "cache-control": "no-store" };
 const QUESTIONS = new Set([
@@ -242,6 +243,21 @@ export async function onRequest(context) {
     answer = buildTestStandingAnswer(held.map((h) => h.entry), now);
   } else if (question === "adoption") {
     answer = buildAdoptionAnswer(now);
+  }
+  // The three standing answers go out through app-kit's
+  // services checks (issue #58), in the contract's own field
+  // names: a malformed answer throws here, in this product's
+  // own suites, and never reaches the centre.
+  const svc = servicesInit(
+    { product: OPERATOR_PRODUCT_ID, stats: { key: secret } },
+    { now: () => now.getTime() }
+  );
+  if (question === "errors") {
+    answer = svc.problems.report(answer);
+  } else if (question === "test_standing") {
+    answer = svc.release.answer(answer.groups);
+  } else if (question === "adoption") {
+    answer = svc.stats.report(answer);
   }
   return jsonResponse(envelope(at, answer), 200);
 }

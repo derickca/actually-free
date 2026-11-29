@@ -1,9 +1,9 @@
 // The Ops surface's shared door (issue #32): the settings,
 // the MemberSpark kit instance, the standing judgement and
 // the answers every Ops road gives. The sign-in road itself
-// stands in functions/auth/memberspark/[[path]].js, on the
-// pinned kit (functions/lib/memberspark-kit/, copied at the
-// commit docs/memberspark-kit/PINNED.json records).
+// stands in functions/auth/memberspark/[[path]].js, on
+// app-kit's handle() (vendor/app-kit/, copied at the commit
+// app-kit.pin.json records; issue #58).
 //
 // Admission (EV-OPS-16, EV-ADMIN-7/8): a session reaches the
 // surface only while its standing admits it. The Ops standing
@@ -24,7 +24,7 @@
 import {
   createMemberSparkKit,
   ROUTES,
-} from "./memberspark-kit/memberspark.js";
+} from "../../vendor/app-kit/signin-memberspark/memberspark.js";
 import { NOT_FOUND_HTML } from "./not-found-page.js";
 import { BUILD_RECORD } from "./build-record.js";
 import { readDoorLog } from "./ops-log.js";

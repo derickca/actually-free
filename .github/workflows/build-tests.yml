@@ -1,0 +1,62 @@
+name: Build Tests
+
+# The full Build Tests set (docs/E2E.md, tools/build-tests.py) on
+# this repo's own self-hosted runner on Certifiable99 (issue #58),
+# so a change can be proven on the runner's machine rather than on
+# the machine that wrote it. Dispatched by hand against a commit;
+# it publishes nothing and changes nothing. The run also builds the
+# Pages Functions bundle, proving the functions and the vendored
+# app-kit copy they import compile as the deploy will compile them.
+# It does not report to the centre (--no-report): a change-time run
+# reports from the machine that runs it, as docs/E2E.md says.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The full commit sha (or branch) to test"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-tests-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-tests:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 90
+    steps:
+      - name: Check out the commit under test
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Name the commit
+        run: |
+          echo "Testing $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the Pages Functions bundle
+        run: |
+          npx --yes wrangler@4 pages functions build --outdir "$RUNNER_TEMP/functions-build"
+
+      - name: Run the full Build Tests set
+        run: |
+          set -o pipefail
+          python3 tools/build-tests.py --no-report | tee "$RUNNER_TEMP/build-tests.txt"
+
+      - name: Summarise
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/build-tests.txt" ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            grep -E '^=== .*: (PASS|FAIL)|^BUILD TESTS FAILED|^Build Tests passed' "$RUNNER_TEMP/build-tests.txt" >> "$GITHUB_STEP_SUMMARY" || true
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

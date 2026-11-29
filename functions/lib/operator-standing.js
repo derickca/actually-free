@@ -214,19 +214,16 @@ export function buildBackupsAnswer(now = new Date()) {
 
 // ---------------- adoption ----------------
 
-// The adoption answer: no accounts of its own, so every
-// account field carries the contract's marker — never
-// zeros, never omitted — and no active figure rides, for
-// the reason the header states.
+// The adoption answer: no accounts of its own, so the
+// accounts standing carries the contract's marker, never
+// omitted. The contract allows the words there alone: the
+// window fields are counts, and this product keeps no
+// counts that apply in their place, so they are left out
+// (issue #59). No active figure rides, for the reason the
+// header states.
 export function buildAdoptionAnswer(now = new Date()) {
   return {
     accounts_standing: "not applicable",
-    new_day: "not applicable",
-    new_week: "not applicable",
-    new_month: "not applicable",
-    active_day: "not applicable",
-    active_week: "not applicable",
-    active_month: "not applicable",
     judged_at: now.toISOString(),
   };
 }

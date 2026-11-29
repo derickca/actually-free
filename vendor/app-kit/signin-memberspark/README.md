@@ -86,6 +86,18 @@ The same mode rides the callback's code exchange
 trail when the exchange succeeds. Nothing a product must
 do changes at this pin; the field is there to be recorded.
 
+**Re-pin adoption — the identity carries the issuer
+(#1229).** At this pin the callback's identity carries
+`iss`: the issuer the kit checked the sign-in's token
+against, read from the verified claims beside `sub`, `name`
+and `email`. A product that records its sign-ins can record
+the token's issuer from the identity — FundingSpark's
+callback audit names it beside the arrival's own `iss`
+(FundingSpark #224) — instead of decoding the ID token
+itself. Taking the line asks nothing else of a product: a
+handler that never reads the field is not broken at this
+pin; the identity simply carries one more field.
+
 ## Files
 
 - `memberspark.js` — the kit itself: `createMemberSparkKit(config)`
@@ -107,8 +119,11 @@ do changes at this pin; the field is there to be recorded.
   document's issuer field than the fake answers with, and
   `tokenIssuer` mints its ID tokens under another issuer than the
   answers carry.
-- `test/kit.test.mjs` — the kit's own suite, run with
-  `node --test kit/test/kit.test.mjs`.
+- `test/` — the kit's own suite: the whole directory, run by
+  the gate (`node --test` over every `test/*.test.mjs` except
+  `verdict-pin-363`, the review tool below, which runs against
+  a product's own pin record). `kit.test.mjs` is its core
+  member, not the suite alone.
 - `test/flow-cookies-295-256.test.mjs` — the flow-cookie checks:
   each sign-in flow stands in its own cookie, named by its state
   (`__Host-ms_state_<state>`), living 900 seconds (15 minutes), so two tabs — or
@@ -186,6 +201,14 @@ do changes at this pin; the field is there to be recorded.
   confirm nothing: the event is left unacted and the refusal
   answered, because a transport layer's 410 is not the centre's
   verdict.
+- `test/identity-iss-1229.test.mjs` — the issuer field: a
+  completed sign-in's identity carries `iss`, read from the
+  verified token's own claims — the MemberSpark address the
+  kit was configured with — as plain data that survives the
+  JSON round-trip a storing product makes; a properly signed
+  token whose claims name another issuer, and a payload
+  rewritten after signing to strip the claim, each hand back
+  no identity at all.
 
 ## What the product hands the kit
 
@@ -283,11 +306,79 @@ while it wires the kit's roads:
   the centre never sends the hash: a door waiting for the hash on
   the wire refuses every real call.
 - A call the centre makes as itself — the groups questions, the
-  group_news act and the four per-product questions — carries an
+  group_news and group_first_use acts and the four per-product questions — carries an
   assertion whose `sub` is `system` and whose `sid` claim stands
   present with the value null. The claim is never absent. A door
   checks that shape; a door that checks for a missing `sid`
   refuses every call the centre makes as itself.
+
+## handle(): one entry point (app-kit #8)
+
+`handle.js` owns every road an app wrote around the kit, with no
+framework. Call it first in a Worker's `fetch`, in a Pages
+Functions `_middleware.js`, or in SocietySpark's `hosting/entry.js`.
+It answers a `Response` for its own roads and `null` for anything
+else:
+
+```js
+import { createMemberSparkKit } from "./signin-memberspark/memberspark.js";
+import { handle, currentSession, requireFresh, finishFirstVisit } from "./signin-memberspark/handle.js";
+
+const kit = createMemberSparkKit({ clientId, clientSecret, redirectUri, issuer });
+const options = { kit, db: env.DB, secret: env.APP_SECRET };
+const hooks = {
+  account: (identity) => myAccountFor(identity.sub),  // null for a new person
+  firstVisit: (arrival) => joiningPage(arrival),       // the product's joining screen
+  erase: (account_id) => deleteMyData(account_id),
+  resume: (act, session) => runHeldAct(act, session),
+  pages: { refusals, productName: "My Product" },     // one { title, body } per refusal code
+};
+const answer = await handle(request, env, ctx, hooks, options);
+if (answer) return answer;
+```
+
+- **Sessions** are signin-shared's record in D1 (run every file in
+  `signin-shared/migrations/`). The callback ends this browser's old
+  session and makes a new one: shared when the token's `shared_device`
+  or `options.publicDevice` says so. `fresh_at` is the token's
+  `auth_time` only when that proof is inside the 15-minute window.
+  `currentSession(request, options)` reads it.
+- **A new person** goes to `firstVisit(arrival)`. The kit keeps the
+  arrival in `pending_arrivals` for 15 minutes; the joining screen ends
+  with `finishFirstVisit(request, account_id, hooks, options)`, which
+  starts the session once.
+- **Moving from signin-local.** With a `findLocal(email)` hook, the
+  callback first calls `linkLocalAccount`: only a verified centre email
+  looks, and only one match links (`account_links`). An unverified
+  email or two matches is the `not_allowed` refusal page.
+- **Fresh sign-in.** `requireFresh(request, act, options)` answers
+  `null` when the act may run, or a 303 the app returns: the act is
+  held and the person signs in again with `max_age=0`. The callback
+  refuses a token whose `auth_time` is outside the window, then runs
+  `resume(act, session)` once.
+- **Sign-out** is a POST to `/auth/memberspark/sign-out` from the app's
+  own pages. It ends the session and sends the browser on to the
+  centre's sign-out, back to the signed-out page.
+- **Back-channel logout** calls `endBySid`; a `logout_token` with no
+  `sid` means every session of that person, and calls `endBySub` (#33). **`account.deleted`**,
+  once the centre confirms it, calls `endAllForAccount` and then `erase`.
+- **`hooks.refused({ road, code, reason }, request)`** is the refusal
+  log (#35): every refusal `handle()` gives is told to it first, the
+  callback's, `finishFirstVisit`'s and the FedCM road's `{ signedIn: false }`
+  alike. `code` is a refusal code, `reason` the plain words why. A hook
+  that throws changes no answer.
+- **`fedcmNonce(request, options, env)`** (#38) is the nonce of the FedCM
+  note the browser holds while it stands, or `null`; reading it does not
+  spend it, so an app's own road can check a FedCM token against it.
+  `seal(secret, purpose, value)` and `unseal(secret, purpose, sealed)`
+  are the kit's sealed notes, for an app's own.
+- **`options.roads`** turns a road off: `signIn`, `popup`, `silent`,
+  `initiateLogin`, `callback`, `signOut`, `backchannelLogout`, `events`.
+  Two roads from GrabASpot are off until an app turns them on:
+  `fedcm` (`/auth/memberspark/fedcm`, GrabASpot #954) and `recover`
+  (one automatic restart of a callback that cannot finish, #690).
+- The identity now carries `email_verified`, and `signIn` takes
+  `maxAge`.
 
 ## Wiring
 
@@ -458,7 +549,7 @@ The product's Worker routes its own addresses to the kit:
   apology ("Something went wrong on our side") is false here.
   Every other refusal keeps the problem page, exactly as
   ruled. The identity carries `sub`, `sid`, `name`, `email`,
-  `initials`, `initials_combo`, `auth_time`, `ms_method`,
+  `iss`, `initials`, `initials_combo`, `auth_time`, `ms_method`,
   `shared_device` and — where an Ops grant stands for the
   person — `ops` (#914): the word `all` while an
   every-app grant stands, otherwise the list of product ids
@@ -528,7 +619,13 @@ The product's Worker routes its own addresses to the kit:
   person has proven — MemberSpark holds no other kind, and
   the ID token carries `email_verified` standing true — so
   a product matches and links on it as a proven address, as
-  Spec 4's step 5 describes.
+  Spec 4's step 5 describes. The identity's `iss` is the
+  issuer the kit checked the token against — the
+  MemberSpark address the product configured from the
+  discovery document — read from the same verified claims
+  as every field here, so a product can record which
+  issuer minted the sign-in without decoding the token
+  itself (#1229).
 - The initiate-login address → `ms.initiateLogin(request)`.
 - Sign out → end the product's own session, then send the browser
   to `ms.signOutUrl(sid, postLogoutUri)`. No ID token travels in
@@ -543,14 +640,25 @@ The product's Worker routes its own addresses to the kit:
   per event kind (`account.updated`, `account.deleted`,
   `membership.changed`, `organization.disconnected`,
   `grant.revoked`, `ai_key.revoked`, `ai_key.renamed`,
-  `keys.rotated`). A deletion is confirmed against the API (the
-  account must answer 410) before the handler runs.
+  `keys.rotated`, and Spec 9's `group.standing_changed`,
+  `group.deleted`, `use.ended`). A handler hears `sub`,
+  `organization_id`, `subs`, `key_id`, `change` and `group_id`,
+  ids only. A deletion is confirmed against the API (the
+  account must answer 410) before the handler runs. A group notice
+  drops the kit's held `groups.check` answers it names before the
+  handler runs.
 - Membership reads and acts → `ms.members.account(sub)`,
   `.organizations(sub)`, `.member(org, sub)`, `.members(org)`,
   `.organization(org)`, `.setPaidUpUntil(org, sub, date)`,
   `.createOrganization(name, termsVersion, actingIdToken)`,
   `.invite(org, emails, actingIdToken)`,
-  `.joinRequest(org, actingIdToken)`, `.deletedAccounts(since)`.
+  `.joinRequest(org, actingIdToken)`, `.deletedAccounts(since)`
+  (answers `{ accounts: [{ sub, deleted_at }] }`, the last 60 days,
+  #1770), and Spec 9's `.list(org, { state, cursor })` (a page and
+  its `next_cursor`), `.get(org, sub)` (null for no member),
+  `.setStanding(org, sub, standing, actingIdToken)`,
+  `.remove(org, sub, actingIdToken)`, `.leave(org, actingIdToken)`
+  and `.setPaidThrough(org, sub, date, { graceUntil })`.
   Answers are cached at most 5 minutes against the change feed; a
   stale answer never serves an admin act. A failed read throws an
   error carrying the status, the centre's parsed error body
@@ -558,12 +666,172 @@ The product's Worker routes its own addresses to the kit:
   the word, never on the bare status: a suspension answers 403
   with the code `account_suspended` (Spec 2, the account roads'
   answer table).
+- Groups (Spec 9) → `ms.groups.create(org | null, name, { leaveSetting
+  | timeZone }, actingIdToken)`, `.get(group)`, `.rename`,
+  `.setLeaveSetting`, `.delete`, `.addPerson(group, sub,
+  actingIdToken, { endsOn })`, `.removePerson`, `.undoRemove` (10
+  minutes), `.setEndsOn`, `.leave`, `.addOwner` / `.removeOwner`,
+  `.addManager` / `.removeManager`, `.memberOf(sub)`,
+  `.manages(sub)`, `.people(group, actingIdToken?)`,
+  `.personState(group, sub)`, `.joinLink`, `.rotateJoinLink`,
+  `.setJoinApproval(group, on, ...)`, `.join(token, ...)`,
+  `.invite(group, emails, ...)`, `.askToJoin`, `.registerUse`,
+  `.endUse(group, product?, actingIdToken?)` and `.check(group, sub)`,
+  which answers `in` or `not_in`. Every write by a person carries
+  their ID token as the last argument. `check` is held up to 5
+  minutes and dropped the moment its notice arrives (pushed, or read
+  from the change feed); while MemberSpark is unreachable a held
+  answer serves out its 5 minutes and never longer, after which the
+  call throws with the code `unavailable`. The failure words, passed
+  through unchanged as `err.code`: `not_found`, `not_allowed`,
+  `name_taken`, `bad_name`, `last_owner`, `cap_reached`,
+  `not_connected`, `needs_fresh_sign_in`, `invite_only`,
+  `already_member`, `already_decided`, `too_late` (an undo past 10
+  minutes), `removed` and `lapsed` (join by link), `bad_request`
+  and `unavailable`.
+- Organizations (Spec 9) → `ms.orgs.create(name, { termsVersion,
+  grant, timeZone, handle, province }, actingIdToken)`, `.get(org)`,
+  `.update(org, fields, actingIdToken)` (the centre's field names:
+  `name`, `handle`, `province`, `time_zone`, `grace_days`,
+  `trial_days`), `.connect(org, grant, actingIdToken)`,
+  `.disconnect(org)` and `.mine(sub)`. Invitations →
+  `ms.invitations.send(target, emails, actingIdToken, { mail })`, where the
+  target is an organization or a group (`grp_...`); with `mail: false`
+  the centre records the invitations, answers their ids and mails
+  nothing, for a product that sends its own (#1780), `.list(target,
+  { state, cursor }, actingIdToken)` (#1781), `.accept(id,
+  ...)`, `.decline` and `.withdraw`. Join requests →
+  `ms.joinRequests.ask(target, ...)`, `.list(target, { state, cursor },
+  actingIdToken)`, `.approve(id, ...)`, `.refuse`
+  and `.withdraw`. The two lists read 200 a page (`next_cursor`), by
+  `state`; a sent invitation past its expiry reads as `expired`. A
+  `read_members` product reads an organization's; otherwise the
+  acting person must be able to write the organization or change the
+  group's people (rule 4). Role names (rule 5) →
+  `ms.roleNames.register(names)`, the product's whole list,
+  replacing the last, and `.list()`; no group takes a registered
+  name, whichever product registered it. The feed →
+  `ms.changes(since)`. A write drops the held reads it could change.
+- A move (Spec 9 step 8, #1779) → `ms.moves.write(records)`, at
+  most 100 a call, `.status()` and `.close()`. Each record carries
+  its `kind` (`organization`, `member`, `standing`, `invitation`,
+  `join_request`, `group`, `group_person`, `group_owner`,
+  `group_manager`), its `source_id`, optionally the `source_kind`
+  its map row is kept under (the kind, by default), the centre's
+  field names, and the source ids of the records it names
+  (`organization`, `group`). The answer names each record's
+  outcome: `written` (with its centre id), `already` (copied
+  before; never written twice), `ended` (copied before and since
+  ended, so never brought back), `exists` (the centre held it
+  already), `deleted`, `not_found`, `not_connected`, `bad_name` or
+  `bad_request`. Nothing is mailed, pushed or fed. An organization
+  the move brings is connected with `read_members` and grace days
+  0; a person's group, with a use for the product. `status()`
+  counts the records the move's map names, per table and per state.
+  After `close()`, `write` is refused with `move_closed`. Each night
+  of the move → `ms.moves.reportComparison({ at, tables: [{ table,
+  state, product_count, centre_count }], differences })` (#1782),
+  `differences` a count or one note per difference (counts and ids,
+  never a person's details). One report stands per product and day;
+  `status().comparison` reads the newest. A report with differences,
+  or none for 26 hours during an open move, raises the standing
+  alert; a closed move still reports, and owes none.
+  The steps the centre does not run (#1789) → before the move,
+  `ms.moves.reportRestorePoint({ at, product_bookmark,
+  centre_bookmark, restore_proved })` (the D1 Time Travel bookmarks
+  of both stores, and whether a restore of each was proved on a copy)
+  and `ms.moves.reportDryRun({ at, tables: [{ table, state,
+  source_count, centre_count }] })`; neither needs a move, the newest
+  of each stands, and neither is taken once the move is closed. After
+  the switch, `ms.moves.reportDrop({ at })` when the old tables are
+  dropped; it needs a closed move, the first report stands, and the
+  answer carries `source_map_deletes_on`, 90 days later.
+  `status().stages` and Admin's Membership health read all three.
 - An AI-key route → `const who = await ms.aiKey(request, { access:
   "read" })`; an unmarked route counts as a write. The answer is
   `{ sub, keyId, keyName, access }` or a Response: 401 (bad key),
   503 with Retry-After (MemberSpark could not be checked), 429 with
   Retry-After (too many unknown keys from one source).
 - The agent directions address → `ms.directions(lines, buildStamp)`. The shape carries the three answers, the check floor, the kit's own limits (the unknown-key rate and the check memories) and the owner's no-public-access ruling in his words. The product's own lines carry every limit its own code can refuse a call with, in numbers — the standing rule (Spec 2, "Directions state every limit", R7), pinned by a test in the product.
+
+## The completeness proof (#1761)
+
+`test/real-centre-1761.test.mjs` makes every membership call the
+kit carries against the real centre — `service/src/index.js` on an
+in-memory store holding every migration — not the fake. Two walks:
+a GallerySpark-shaped one (an organization, `read_members`, its
+five role names registered and refused as group names) and a
+GrabASpot-shaped one (a person's group, check only). Each creates,
+invites, accepts, adds, checks, lapses, removes, hears the notice
+(the centre's queue delivers it, signed, to the kit's `events()`),
+ends a use and deletes. The kit suite runs it after the in-process
+suite has installed the service's packages. The sign-in, events and
+AI-key calls are proven by their own files against the fake.
+`test/moves-1779.test.mjs` proves the move road the same way: a
+GallerySpark-shaped and a GrabASpot-shaped copy, a re-run, every
+refusal, the status and the close.
+
+**The roads each kit commit needs.** The pinned commit is the kit's
+version; a product pins no earlier than the centre it calls serves.
+
+| Kit at | Needs the centre roads |
+| --- | --- |
+| 3594b16 (#1759) | `/organizations`, members, `/invitations`, `/join-requests`, `/changes` |
+| dca463c (#1760) | `/groups` and the three group notices |
+| #1761 | `/role-names` and `/deleted-accounts` (#1770) |
+| #1779 | `/moves/{product}` (migration 0048) |
+| #1781 | `GET .../invitations` and `GET .../join-requests` on organizations and groups |
+| #1782 | `POST /moves/{product}/comparison` (migration 0049) |
+| #1789 | `POST /moves/{product}/restore-point`, `/dry-run` and `/drop` (migration 0051) |
+
+**Every call's failure words**, as `err.code`. "Acting" stands for
+the three every write by a person can draw: `needs_fresh_sign_in`,
+`account_suspended` and `not_allowed`. A bad client credential
+answers 401 with no word.
+
+| Call | Words |
+| --- | --- |
+| `orgs.create`, `members.createOrganization` | acting, `bad_name`, `bad_request`, `name_taken` |
+| `orgs.get`, `members.organization` | `not_found`, `not_connected` |
+| `orgs.update` | acting, `bad_name`, `bad_request`, `name_taken`, `not_found`, `not_connected` |
+| `orgs.connect` | acting, `bad_request`, `not_found` |
+| `orgs.disconnect` | `not_found`, `not_connected` |
+| `orgs.mine`, `members.organizations`, `groups.memberOf`, `groups.manages` | `not_found` |
+| `members.list`, `members.members` | `bad_request`, `not_allowed`, `not_found`, `not_connected` |
+| `members.get`, `members.member` | `not_allowed`, `not_connected` (no member reads null) |
+| `members.setStanding` | acting, `bad_request`, `last_owner`, `not_found`, `not_connected` |
+| `members.remove` | acting, `last_owner`, `not_found`, `not_connected` |
+| `members.leave` | acting, `last_owner`, `not_found` |
+| `members.setPaidThrough`, `members.setPaidUpUntil` | `bad_request`, `not_allowed`, `not_found`, `not_connected` |
+| `members.deletedAccounts`, `changes` | `bad_request` |
+| `invitations.send`, `members.invite` | acting, `bad_request`, `not_found`, `not_connected`; a group's adds `cap_reached` |
+| `invitations.accept` | acting, `already_decided`, `already_member`, `not_found`, `not_connected` |
+| `invitations.decline` | acting, `already_decided`, `not_found` |
+| `invitations.withdraw` | acting, `already_decided`, `not_found`, `not_connected` |
+| `joinRequests.ask`, `members.joinRequest`, `groups.askToJoin` | acting, `already_member`, `not_found`; an organization's adds `not_connected`, a group's `cap_reached` |
+| `joinRequests.approve`, `joinRequests.refuse` | acting, `already_decided`, `already_member`, `not_found`, `not_connected` |
+| `joinRequests.withdraw` | acting, `already_decided`, `not_found` |
+| `invitations.list`, `joinRequests.list` | `bad_request`, `not_allowed`, `not_found`, `not_connected` (and acting, when a token is sent) |
+| `roleNames.register` | `bad_name`, `bad_request` |
+| `roleNames.list` | none |
+| `moves.write` | `bad_request` (more than 100), `move_closed`, `not_allowed`; per record, the outcomes above |
+| `moves.status` | `not_allowed` |
+| `moves.reportComparison` | `bad_request`, `not_allowed`, `not_found` (no move yet) |
+| `moves.close` | `not_allowed`, `not_found` (no move yet) |
+| `moves.reportRestorePoint`, `moves.reportDryRun` | `bad_request`, `move_closed`, `not_allowed` |
+| `moves.reportDrop` | `bad_request`, `move_open`, `not_allowed`, `not_found` (no move yet) |
+| `members.account`, `members.setInitialsCombo` | `account_not_found`, `account_deleted`, `account_suspended` (Spec 2, the account roads) |
+| `groups.create` | acting, `bad_name`, `bad_request`, `name_taken`, `not_found`, `not_connected` |
+| `groups.rename` | acting, `bad_name`, `name_taken`, `not_found`, `not_connected` |
+| `groups.get`, `groups.personState` | `not_allowed`, `not_found` |
+| `groups.people`, `groups.leave`, `groups.endUse` | acting, `not_found` |
+| `groups.addPerson` | acting, `already_member`, `bad_request`, `cap_reached`, `invite_only`, `not_found`, `not_connected` |
+| `groups.setEndsOn`, `groups.setLeaveSetting` | acting, `bad_request`, `not_found`, `not_connected` |
+| `groups.addOwner`, `.removeOwner`, `.addManager`, `.removeManager` | acting, `bad_request`, `last_owner`, `not_found`, `not_connected` |
+| `groups.undoRemove` | acting, `too_late`, `not_found`, `not_connected` |
+| `groups.removePerson`, `.delete`, `.joinLink`, `.rotateJoinLink`, `.setJoinApproval`, `.registerUse` | acting, `not_found`, `not_connected` |
+| `groups.join` | acting, `already_member`, `cap_reached`, `lapsed`, `removed`, `not_found` |
+| `groups.check` | `unavailable` (the kit's own, past the 5-minute hold) |
 
 ## The return path is validated by the kit
 

@@ -89,7 +89,7 @@ const POPUP_WATCH_MS = 500; // the opener's closed-state poll while a pop-up att
 // by before closing it (outcomePageScript, below). A window a
 // page script sent to the pop-up start — a tab another page
 // opened, an ordinary tab that began there — does not carry it.
-const POPUP_WINDOW_NAME = "memberspark-sign-in";
+export const POPUP_WINDOW_NAME = "memberspark-sign-in";
 // The completion marker (#267): when a pop-up journey completes,
 // callback() also leaves this cookie at the product's origin —
 // script-readable on purpose (no HttpOnly), naming only the
@@ -616,7 +616,8 @@ export function createMemberSparkKit(config) {
   }
 
   // ---- sign-in ----
-  async function signIn(request, { returnTo, popup = false, silent = false } = {}) {
+  async function signIn(request, { returnTo, popup = false, silent = false, maxAge } = {}) {
+    if (maxAge !== undefined && !(Number.isInteger(maxAge) && maxAge >= 0)) throw new Error("maxAge must be a whole number of seconds, 0 or more");
     const state = randomText(32);
     const nonce = randomText(32);
     const verifier = randomText(32);
@@ -633,6 +634,11 @@ export function createMemberSparkKit(config) {
     // a window of its own. The authorize carries prompt=none —
     // the ask the centre's gate answers without a page.
     if (silent) flow.mode = "silent";
+    // app-kit #8: a fresh sign-in asks the centre for a new proof
+    // (max_age=0). The ask is kept in the flow, so the callback can
+    // tell the product this journey was a fresh one; the product
+    // still judges the token's auth_time itself.
+    if (maxAge !== undefined) flow.maxAge = maxAge;
     const authorize = new URL(oauth("/authorize"));
     const authorizeParams = new URLSearchParams({
       client_id: cfg.clientId,
@@ -644,6 +650,7 @@ export function createMemberSparkKit(config) {
       code_challenge_method: "S256",
     });
     if (silent) authorizeParams.set("prompt", "none");
+    if (maxAge !== undefined) authorizeParams.set("max_age", String(maxAge));
     authorize.search = authorizeParams.toString();
     const headers = new Headers({ location: authorize.toString() });
     headers.append("set-cookie",
@@ -672,7 +679,29 @@ export function createMemberSparkKit(config) {
     return signIn(request, { returnTo: asked, silent: true });
   }
 
+  // app-kit #34: a refusal thrown once this answer's own flow stands
+  // carries the page that flow began on as returnTo, so a product that
+  // restarts the sign-in takes the person back where they were going.
+  // An answer with no flow of its own carries none.
   async function callback(request) {
+    try {
+      return await answerCallback(request);
+    } catch (err) {
+      if (err && typeof err === "object" && err.returnTo === undefined) {
+        const state = new URL(request.url).searchParams.get("state");
+        const found = findFlowCookie(request, state);
+        try {
+          const flow = found && JSON.parse(new TextDecoder().decode(b64urlDecode(found.raw)));
+          if (flow && flow.state === state) err.returnTo = safeReturnPath(flow.path || "/");
+        } catch {
+          // An unreadable flow names no page.
+        }
+      }
+      throw err;
+    }
+  }
+
+  async function answerCallback(request) {
     const url = new URL(request.url);
     const found = findFlowCookie(request, url.searchParams.get("state"));
     // The mode this answer's flow was started with, read before
@@ -738,6 +767,9 @@ export function createMemberSparkKit(config) {
     // never touches the opener. A full-page refusal that is not
     // a decline still throws, and the caller's catch renders the
     // problem page.
+    // app-kit #30: every word outcome names the page the flow began on
+    // as returnTo, so handle() can build the same word as a page with
+    // no inline script.
     const answerError = url.searchParams.get("error");
     if (answerError) {
       const backTo = safeReturnPath(flow.path || "/");
@@ -777,21 +809,21 @@ export function createMemberSparkKit(config) {
         // required word.
         if (answerError === "login_required") {
           if (url.searchParams.get("ms_storage_access") === "withheld") {
-            return { silent: true, signedIn: false, noAnswer: true, mode, redirect: silentWordPage(SILENT_UNKNOWN_TYPE) };
+            return { silent: true, signedIn: false, noAnswer: true, mode, returnTo: backTo, redirect: silentWordPage(SILENT_UNKNOWN_TYPE) };
           }
-          return { silent: true, signedIn: false, mode, redirect: silentWordPage(SILENT_REQUIRED_TYPE) };
+          return { silent: true, signedIn: false, mode, returnTo: backTo, redirect: silentWordPage(SILENT_REQUIRED_TYPE) };
         }
-        return { silent: true, signedIn: false, failed: true, mode, redirect: silentWordPage(POPUP_FAILED_TYPE) };
+        return { silent: true, signedIn: false, failed: true, mode, returnTo: backTo, redirect: silentWordPage(POPUP_FAILED_TYPE) };
       }
       if (answerError === "access_denied") {
         if (flow.mode === "popup") {
-          return { cancelled: true, mode, redirect: wordPage(POPUP_CANCELLED_TYPE) };
+          return { cancelled: true, mode, returnTo: backTo, redirect: wordPage(POPUP_CANCELLED_TYPE) };
         }
         headers.set("location", backTo);
         return { cancelled: true, mode, redirect: new Response(null, { status: 302, headers }) };
       }
       if (flow.mode === "popup") {
-        return { failed: true, mode, redirect: wordPage(POPUP_FAILED_TYPE) };
+        return { failed: true, mode, returnTo: backTo, redirect: wordPage(POPUP_FAILED_TYPE) };
       }
       const refused = new Error("sign-in was refused: " + answerError);
       refused.mode = mode;
@@ -911,6 +943,17 @@ export function createMemberSparkKit(config) {
     return {
       identity: {
         sub: claims.sub, sid: claims.sid, name: claims.name, email: claims.email,
+        // #1229: the issuer, read from these same verified
+        // claims — the MemberSpark address the kit has just
+        // checked the token against — so a product can record
+        // which issuer minted the sign-in (FundingSpark #224
+        // names it in its callback audit, beside the arrival's
+        // own iss) instead of decoding the token itself. The
+        // claims check above refuses a token whose claims name
+        // another issuer, or none, so the field can only ever
+        // state the checked value, and a payload the signature
+        // did not cover reaches no identity at all.
+        iss: claims.iss,
         // #436: the initials beside name and email — the letters
         // the centre worked out from the name and the combo (the
         // person's pick, or Aurora, the assigned default). A
@@ -919,6 +962,9 @@ export function createMemberSparkKit(config) {
         initials: claims.initials, initials_combo: claims.initials_combo,
         auth_time: claims.auth_time, ms_method: claims.ms_method,
         shared_device: claims.shared_device === true,
+        // app-kit #8: whether the centre has verified the email, as
+        // its token says, so a product can link a local account by it.
+        email_verified: claims.email_verified === true,
         // #914: the Ops standing (#812), read from these same
         // verified claims — the word "all", or the list of
         // product ids the person's grant covers — so a product
@@ -946,7 +992,18 @@ export function createMemberSparkKit(config) {
         },
       },
       idToken: tokens.id_token,
+      // app-kit #31: what the centre granted beside the identity, so a
+      // product can keep the access token on its session. Never the ID
+      // token, which the identity above already reads.
+      grant: {
+        access_token: tokens.access_token ?? null, token_type: tokens.token_type ?? null,
+        expires_in: tokens.expires_in ?? null, scope: tokens.scope ?? null,
+      },
       mode,
+      // app-kit #8: true when this journey asked for a new proof.
+      fresh: flow.maxAge === 0,
+      // app-kit #8: the path this journey returns to, as the flow kept it.
+      returnTo,
       // A silent journey's outcome names itself (#887), the
       // way a decline names itself cancelled: the router
       // serves its word page untouched either way, and a
@@ -1122,11 +1179,19 @@ export function createMemberSparkKit(config) {
         return new Response("deletion not confirmed", { status: 400 });
       }
     }
+    // Spec 9 (#1760): a group notice drops the held checks it
+    // names the moment it arrives — the person's in that group,
+    // or every one of the group's when the group or this
+    // product's use of it is gone.
+    if (kind === "group.standing_changed" || kind === "group.deleted" || kind === "use.ended") {
+      dropChecks(claims.group_id, kind === "group.standing_changed" ? claims.sub : null);
+    }
     const handler = handlers[kind];
     if (handler) {
       await handler({
         sub: claims.sub, organization_id: claims.organization_id,
         subs: claims.subs, key_id: claims.key_id,
+        change: claims.change, group_id: claims.group_id,
       });
     }
     return new Response(null, { status: 200 });
@@ -1162,7 +1227,15 @@ export function createMemberSparkKit(config) {
       err.code = body && typeof body.error === "string" ? body.error : null;
       throw err;
     }
-    return res.status === 204 ? null : res.json();
+    // A success with no body reads as an empty result, never
+    // a throw (#1406): the invitations road answers 202 with
+    // an empty body, and parsing that answer as JSON threw
+    // after the centre had already acted, leaving the caller
+    // unable to tell whether the call landed. The body is
+    // read as text once; empty (and the standing 204) reads
+    // null, a non-empty body parses exactly as before.
+    const text = await res.text();
+    return res.status === 204 || text.trim() === "" ? null : JSON.parse(text);
   }
 
   const memberCache = new Map();
@@ -1173,6 +1246,10 @@ export function createMemberSparkKit(config) {
       if (res.ok) {
         const feed = await res.json();
         for (const change of feed.changes || []) {
+          if (change.group_id) {
+            dropChecks(change.group_id, change.kind === "group.standing_changed" ? change.sub : null);
+            continue;
+          }
           for (const key of [...memberCache.keys()]) {
             if (key.includes(change.sub || "") || key.includes(change.organization_id || "")) memberCache.delete(key);
           }
@@ -1229,6 +1306,205 @@ export function createMemberSparkKit(config) {
       { method: "POST", body: JSON.stringify({ acting_id_token: actingIdToken }) }),
     deletedAccounts: (since) => apiJson("/deleted-accounts" + (since ? "?since=" + encodeURIComponent(since) : "")),
   };
+
+  // ---- groups (Spec 9, #1760) ----
+  // groups.check is held up to 5 minutes (record 0003) and dropped
+  // the moment its notice arrives — pushed to events(), or read
+  // from the change feed when a push was missed. While the centre
+  // is unreachable a held answer serves out its own clock, never
+  // past it: then the call fails with the code unavailable.
+  const checkCache = new Map();
+  const checkKey = (group, sub) => group + "\n" + sub;
+  function dropChecks(group, sub) {
+    if (!group) return;
+    if (sub) { checkCache.delete(checkKey(group, sub)); return; }
+    for (const key of [...checkCache.keys()]) if (key.startsWith(group + "\n")) checkCache.delete(key);
+  }
+  async function heldCheck(group, sub) {
+    const key = checkKey(group, sub);
+    let hit = checkCache.get(key);
+    if (hit && cfg.now() - hit.at < MEMBER_TTL_MS && cfg.now() - feedAt > FEED_TTL_MS) {
+      await refreshFeed();
+      hit = checkCache.get(key);
+    }
+    if (hit && cfg.now() - hit.at < MEMBER_TTL_MS) return hit.answer;
+    let out;
+    try {
+      out = await apiJson(`/groups/${encodeURIComponent(group)}/check/${encodeURIComponent(sub)}`);
+    } catch (e) {
+      if (e && e.code) throw e;
+      const err = new Error("MemberSpark is unreachable and no held answer stands for this check");
+      err.code = "unavailable";
+      throw err;
+    }
+    checkCache.set(key, { answer: out.answer, at: cfg.now() });
+    return out.answer;
+  }
+  const g = (group) => "/groups/" + encodeURIComponent(group);
+  const post = (path, body, actingIdToken) => apiJson(path, {
+    method: "POST",
+    body: JSON.stringify({ ...(body || {}), ...(actingIdToken ? { acting_id_token: actingIdToken } : {}) }),
+  });
+  // A write that changes a group's people drops its held checks.
+  const peopleWrite = async (group, path, body, actingIdToken) => {
+    const out = await post(path, body, actingIdToken);
+    dropChecks(group, null);
+    return out;
+  };
+  const getActing = (path, actingIdToken) => apiJson(path, actingIdToken ? { headers: { "x-acting-id-token": actingIdToken } } : {});
+  const groups = {
+    // owner: an organization id, or null for a group the signed-in
+    // person owns. options: { leaveSetting } for an organization's
+    // group, { timeZone } for a person's.
+    create: (owner, name, options = {}, actingIdToken) => post("/groups", {
+      name,
+      ...(owner ? { organization_id: owner, leave_setting: options.leaveSetting } : { time_zone: options.timeZone }),
+    }, actingIdToken),
+    get: (group) => apiJson(g(group)),
+    rename: (group, name, actingIdToken) => post(g(group) + "/rename", { name }, actingIdToken),
+    setLeaveSetting: (group, setting, actingIdToken) => post(g(group) + "/leave-setting", { leave_setting: setting }, actingIdToken),
+    delete: async (group, actingIdToken) => { const out = await post(g(group) + "/delete", {}, actingIdToken); dropChecks(group, null); return out; },
+    addPerson: (group, sub, actingIdToken, { endsOn } = {}) =>
+      peopleWrite(group, g(group) + "/people", { sub, ...(endsOn ? { ends_on: endsOn } : {}) }, actingIdToken),
+    removePerson: (group, sub, actingIdToken) => peopleWrite(group, g(group) + "/people/" + encodeURIComponent(sub) + "/remove", {}, actingIdToken),
+    undoRemove: (group, sub, actingIdToken) => peopleWrite(group, g(group) + "/people/" + encodeURIComponent(sub) + "/undo-remove", {}, actingIdToken),
+    setEndsOn: (group, sub, date, actingIdToken) => peopleWrite(group, g(group) + "/people/" + encodeURIComponent(sub) + "/ends-on", { ends_on: date }, actingIdToken),
+    leave: (group, actingIdToken) => peopleWrite(group, g(group) + "/leave", {}, actingIdToken),
+    addOwner: (group, sub, actingIdToken) => post(g(group) + "/owners", { sub }, actingIdToken),
+    removeOwner: (group, sub, actingIdToken) => post(g(group) + "/owners/" + encodeURIComponent(sub) + "/remove", {}, actingIdToken),
+    addManager: (group, sub, actingIdToken) => post(g(group) + "/managers", { sub }, actingIdToken),
+    removeManager: (group, sub, actingIdToken) => post(g(group) + "/managers/" + encodeURIComponent(sub) + "/remove", {}, actingIdToken),
+    memberOf: (sub) => apiJson(`/accounts/${encodeURIComponent(sub)}/groups`),
+    manages: (sub) => apiJson(`/accounts/${encodeURIComponent(sub)}/groups/manages`),
+    people: (group, actingIdToken) => getActing(g(group) + "/people", actingIdToken),
+    personState: (group, sub) => apiJson(g(group) + "/people/" + encodeURIComponent(sub)),
+    joinLink: (group, actingIdToken) => getActing(g(group) + "/join-link", actingIdToken),
+    rotateJoinLink: (group, actingIdToken) => post(g(group) + "/join-link/rotate", {}, actingIdToken),
+    setJoinApproval: (group, on, actingIdToken) => post(g(group) + "/join-approval", { on: !!on }, actingIdToken),
+    join: (token, actingIdToken) => post("/groups/join", { token }, actingIdToken),
+    invite: (group, emails, actingIdToken) => post(g(group) + "/invitations", { emails }, actingIdToken),
+    askToJoin: (group, actingIdToken) => post(g(group) + "/join-requests", {}, actingIdToken),
+    registerUse: (group, actingIdToken) => post(g(group) + "/uses", {}, actingIdToken),
+    // A product ends its own use with no person; naming another
+    // product needs its owner's or admin's fresh sign-in.
+    endUse: async (group, product, actingIdToken) => {
+      const out = await post(g(group) + "/uses/end", product ? { product } : {}, actingIdToken);
+      if (!product) dropChecks(group, null);
+      return out;
+    },
+    check: heldCheck,
+  };
+
+  // ---- organizations, members, invitations, join requests (Spec 9, #1761) ----
+  // The rest of the centre's membership roads, one call each. A
+  // write carries the acting person's fresh ID token; the centre's
+  // failure word rides the thrown error as its code, unchanged.
+  // A write drops the held reads it could change.
+  const o = (org) => "/organizations/" + encodeURIComponent(org);
+  const m = (org, sub) => o(org) + "/members/" + encodeURIComponent(sub);
+  function dropMember(org, sub) {
+    for (const key of [...memberCache.keys()]) {
+      if ((org && key.includes(org)) || (sub && key.includes(sub))) memberCache.delete(key);
+    }
+  }
+  const memberWrite = async (org, sub, run) => {
+    const out = await run();
+    dropMember(org, sub);
+    checkCache.clear();
+    return out;
+  };
+  const isGroup = (target) => String(target).startsWith("grp_");
+  const listPath = (target, tail, { state, cursor } = {}) => {
+    const q = new URLSearchParams();
+    if (state) q.set("state", state);
+    if (cursor) q.set("cursor", cursor);
+    const qs = q.toString();
+    return (isGroup(target) ? g(target) : o(target)) + tail + (qs ? "?" + qs : "");
+  };
+  const orgs = {
+    // options: { termsVersion, grant, timeZone, handle, province }.
+    create: (name, options = {}, actingIdToken) => post("/organizations", {
+      name,
+      organization_terms_version: options.termsVersion,
+      ...(options.grant ? { grant: options.grant } : {}),
+      ...(options.timeZone ? { time_zone: options.timeZone } : {}),
+      ...(options.handle ? { handle: options.handle } : {}),
+      ...(options.province ? { province: options.province } : {}),
+    }, actingIdToken),
+    get: (org) => apiJson(o(org)),
+    // fields as the centre names them: name, handle, province,
+    // time_zone, grace_days, trial_days.
+    update: async (org, fields, actingIdToken) => {
+      const out = await apiJson(o(org), { method: "PATCH", body: JSON.stringify({ ...(fields || {}), acting_id_token: actingIdToken }) });
+      dropMember(org, null);
+      return out;
+    },
+    connect: (org, grant, actingIdToken) => post(o(org) + "/connect", { grant }, actingIdToken),
+    disconnect: async (org) => { const out = await post(o(org) + "/disconnect", {}); dropMember(org, null); return out; },
+    mine: (sub) => apiJson(`/accounts/${encodeURIComponent(sub)}/organizations`),
+  };
+  Object.assign(members, {
+    // options: { state, cursor } — the page's next_cursor reads on.
+    list: (org, { state, cursor } = {}) => {
+      const q = new URLSearchParams();
+      if (state) q.set("state", state);
+      if (cursor) q.set("cursor", cursor);
+      return apiJson(o(org) + "/members" + (q.size ? "?" + q : ""));
+    },
+    get: async (org, sub) => {
+      try { return await apiJson(m(org, sub)); } catch (e) { if (e && e.status === 404) return null; throw e; }
+    },
+    setStanding: (org, sub, standing, actingIdToken) => memberWrite(org, sub, () => post(m(org, sub) + "/standing", { standing }, actingIdToken)),
+    remove: (org, sub, actingIdToken) => memberWrite(org, sub, () => post(m(org, sub) + "/remove", {}, actingIdToken)),
+    leave: (org, actingIdToken) => memberWrite(org, null, () => post(o(org) + "/leave", {}, actingIdToken)),
+    setPaidThrough: (org, sub, date, { graceUntil } = {}) => memberWrite(org, sub, () => apiJson(m(org, sub) + "/paid-through",
+      { method: "PUT", body: JSON.stringify({ paid_through: date, ...(graceUntil ? { grace_until: graceUntil } : {}) }) })),
+  });
+  // target: an organization id, or a group id (grp_...).
+  const invitations = {
+    // { mail: false }: the centre records the invitations and sends no mail (#1780).
+    send: (target, emails, actingIdToken, { mail } = {}) => post((isGroup(target) ? g(target) : o(target)) + "/invitations",
+      mail === undefined ? { emails } : { emails, mail }, actingIdToken),
+    // #1781: an organization's or a group's invitations, 200 a page.
+    list: (target, opts, actingIdToken) => getActing(listPath(target, "/invitations", opts), actingIdToken),
+    accept: (id, actingIdToken) => memberWrite(null, null, () => post("/invitations/" + encodeURIComponent(id) + "/accept", {}, actingIdToken)),
+    decline: (id, actingIdToken) => post("/invitations/" + encodeURIComponent(id) + "/decline", {}, actingIdToken),
+    withdraw: (id, actingIdToken) => post("/invitations/" + encodeURIComponent(id) + "/withdraw", {}, actingIdToken),
+  };
+  const joinRequests = {
+    ask: (target, actingIdToken) => post((isGroup(target) ? g(target) : o(target)) + "/join-requests", {}, actingIdToken),
+    list: (target, opts, actingIdToken) => getActing(listPath(target, "/join-requests", opts), actingIdToken),
+    approve: (id, actingIdToken) => memberWrite(null, null, () => post("/join-requests/" + encodeURIComponent(id) + "/approve", {}, actingIdToken)),
+    refuse: (id, actingIdToken) => post("/join-requests/" + encodeURIComponent(id) + "/refuse", {}, actingIdToken),
+    withdraw: (id, actingIdToken) => post("/join-requests/" + encodeURIComponent(id) + "/withdraw", {}, actingIdToken),
+  };
+  // Rule 5's registry: the product's own role names, which no group
+  // may take. register replaces the whole list.
+  const roleNames = {
+    register: (names) => apiJson("/role-names", { method: "PUT", body: JSON.stringify({ names }) }),
+    list: () => apiJson("/role-names"),
+  };
+  // A product's move (Spec 9 step 8, #1779): its own records copied
+  // into the centre, at most 100 a call, each record once by its
+  // source id. close ends the move; status reads it either way.
+  const movePath = "/moves/" + encodeURIComponent(cfg.clientId);
+  const moves = {
+    write: (records) => post(movePath + "/records", { records }),
+    status: () => apiJson(movePath),
+    close: () => post(movePath + "/close", {}),
+    // #1782: the nightly comparison, { at, tables, differences }.
+    reportComparison: (report) => post(movePath + "/comparison", report),
+    // #1789: the steps the centre does not run, for Membership
+    // health — step 1 { at, product_bookmark, centre_bookmark,
+    // restore_proved }, step 2 { at, tables: [{ table, state,
+    // source_count, centre_count }] }, step 5 { at }.
+    reportRestorePoint: (report) => post(movePath + "/restore-point", report),
+    reportDryRun: (report) => post(movePath + "/dry-run", report),
+    reportDrop: (report) => post(movePath + "/drop", report),
+  };
+  // The change feed, read directly (the kit also reads it itself to
+  // drop held answers).
+  const changes = (since) => apiJson("/changes" + (since ? "?since=" + encodeURIComponent(since) : ""));
 
   // ---- AI keys ----
   const aiCache = new Map();
@@ -1312,7 +1588,9 @@ export function createMemberSparkKit(config) {
     return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
   }
 
-  return { signIn, startPopupSignIn, startSilentCheck, silentForBrowser: silent.forBrowser, silentForBrowserFromWindow: silent.forBrowserFromWindow, forBrowser, forBrowserFromWindow, callback, initiateLogin, signOutUrl, backchannelLogout, events, members, aiKey, directions, route, routeName, routes: ROUTES, words: WORDS };
+  // app-kit #8: issuer, clientId and fetch, so handle()'s FedCM road
+  // judges its token against the same centre the kit is set for.
+  return { issuer: cfg.issuer, clientId: cfg.clientId, fetch: cfg.fetch, signIn, startPopupSignIn, startSilentCheck, silentForBrowser: silent.forBrowser, silentForBrowserFromWindow: silent.forBrowserFromWindow, forBrowser, forBrowserFromWindow, callback, initiateLogin, signOutUrl, backchannelLogout, events, members, groups, orgs, invitations, joinRequests, roleNames, moves, changes, aiKey, directions, route, routeName, routes: ROUTES, words: WORDS };
 }
 
 // ---- the page-side half, shared by both factories ----
@@ -1400,7 +1678,7 @@ function outcomePageScript(payload, onwardPath) {
 // person's page never moved). Where no parent stands — the
 // page opened on its own, a shape the silent road is never
 // started in — it posts nothing and the page simply stands.
-function silentOutcomePageScript(payload) {
+export function silentOutcomePageScript(payload) {
   return "try{if(window.parent&&window.parent!==window){window.parent.postMessage(" + payload +
     ", window.location.origin);}}catch(e){}";
 }

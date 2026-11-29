@@ -16,7 +16,7 @@
 import {
   DEFAULT_INITIALS_COMBO,
   initialsSvg,
-} from "./lib/memberspark-kit/memberspark.js";
+} from "../vendor/app-kit/signin-memberspark/memberspark.js";
 import { OPS_PAGE_HTML } from "./lib/ops-page.js";
 import {
   recordFunctionError,
