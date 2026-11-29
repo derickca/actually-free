@@ -11,6 +11,17 @@ name: Scenario Review
 # never on production, never on staging — and it never
 # blocks anything: its exit is 0 whatever it found.
 #
+# The clock is a timer on a machine that stays up, never
+# GitHub's schedule (issue #62; the fleet's ruling of
+# 2026-10-23): GitHub's cron fired these rounds 5-10 hours
+# late or not at all, so this workflow carries no schedule
+# trigger. The Windows task on Certifiable99 ('Certifiable99
+# Actually Free Scenario Review Dispatch') fires
+# tools/scenario-review-dispatch.sh twice a day — 23:10 and
+# 11:10 America/Dawson_Creek, 06:10 and 18:10 UTC — and
+# that script dispatches this workflow once. A hand dispatch
+# is the same round started by hand.
+#
 # Screenshots stay on this runner, in weekday folders under
 # ~/standing/actually-free/scenario-review/; they never leave the
 # machine. The reporter credential is the repository secret
@@ -19,8 +30,6 @@ name: Scenario Review
 # used by the report-failure step to comment on #27.
 
 on:
-  schedule:
-    - cron: "10 6,18 * * *"
   workflow_dispatch:
 
 permissions:

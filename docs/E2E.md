@@ -273,7 +273,14 @@ contract:
 The twice-daily run is the Scenario Review workflow
 (.github/workflows/scenario-review.yml): 06:10 and 18:10 UTC
 on this repo's own self-hosted runner on Certifiable99,
-internal only. Screenshots stay on the runner in weekday
+internal only. The workflow carries no schedule trigger —
+GitHub's cron fired the rounds hours late or not at all
+(issue #62) — so the clock is the Windows task on
+Certifiable99, 'Certifiable99 Actually Free Scenario Review
+Dispatch' (23:10 and 11:10 on the household clock), firing
+tools/scenario-review-dispatch.sh, which dispatches the
+workflow. The register act stands in tools/tasks/ and the
+standing copies in ~/standing/actually-free. Screenshots stay on the runner in weekday
 folders under ~/standing/actually-free/scenario-review/ and never go
 to the centre; the round's full record stands beside
 them as a results file. The round reports to the centre's
