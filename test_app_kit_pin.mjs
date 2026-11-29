@@ -31,9 +31,9 @@ function check(name, cond, extra) {
 
 const rec = readPin(ROOT);
 check(
-  "the pin names a full app-kit commit and the three kits this site takes",
+  "the pin names a full app-kit commit and the four kits this site takes",
   /^[0-9a-f]{40}$/.test(rec.commit) &&
-    JSON.stringify(rec.kits) === JSON.stringify(["signin-memberspark", "services", "ops"]),
+    JSON.stringify(rec.kits) === JSON.stringify(["signin-memberspark", "services", "ops", "ui-memberspark"]),
   JSON.stringify({ commit: rec.commit, kits: rec.kits })
 );
 // Spec 2 (issue #63): the operator door is app-kit's ops/ kit,

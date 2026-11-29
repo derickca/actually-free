@@ -1,0 +1,101 @@
+// The look-kit suite (issue #65): the site's footer and the Ops
+// header's account control are app-kit ui-memberspark's, not the
+// site's own. Reads the built files generate.py wrote, so run
+// generate.py first (the Build Tests runner's site suite does).
+//
+// Run: node test_look_kit.mjs
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const kit = (p) => pathToFileURL(join(ROOT, "vendor/app-kit/ui-memberspark", p));
+const { siteFooterHtml } = await import(kit("footer.js"));
+const { UI_MEMBERSPARK_FOOTER_CSS } = await import(kit("footer-styles.js"));
+const { UI_MEMBERSPARK_ACCOUNT_CSS } = await import(kit("styles.js"));
+const { INITIALS_FONT_FILE, uiMembersparkInitialsCss } = await import(kit("initials-styles.js"));
+
+let passed = 0;
+let failed = 0;
+function check(name, cond, extra) {
+  if (cond) {
+    passed++;
+    console.log("PASS " + name);
+  } else {
+    failed++;
+    console.log("FAIL " + name + (extra ? " — " + extra : ""));
+  }
+}
+const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
+
+const pin = JSON.parse(read("app-kit.pin.json"));
+check(
+  "the pin takes ui-memberspark, at app-kit main 6c622f7 or later",
+  pin.kits.includes("ui-memberspark") &&
+    "vendor/app-kit/ui-memberspark/test/class-name.test.mjs" in pin.files,
+  JSON.stringify(pin.kits)
+);
+
+const pages = ["index.html", "suggest.html", "what-is-free.html", "404.html"];
+const year = new Date().getUTCFullYear();
+for (const page of pages) {
+  const html = read(page);
+  const footer = (html.match(/<footer class="ms-footer[\s\S]*?<\/footer>/) || [""])[0];
+  check(page + ": the footer is the kit's family footer", Boolean(footer));
+  check(
+    page + ": About, Feedback and Help, in that order",
+    /About<\/a><\/li><li><a [^>]*>Feedback<\/a><\/li><li><a [^>]*>Help<\/a>/.test(footer)
+  );
+  check(
+    page + ": the closing block — product and year, By MemberSpark, the motto",
+    footer.includes(`Actually Free © ${year}`) &&
+      footer.includes('By <a href="https://memberspark.ca">MemberSpark</a>') &&
+      footer.includes("Crafted by makers, for makers.") &&
+      footer.includes('<div class="ms-footer__bar" aria-hidden="true">')
+  );
+  check(
+    page + ": the site's own words stand above the closing block",
+    footer.includes('<div class="ms-footer__above">') &&
+      footer.includes("The fine print:") &&
+      footer.includes("We count clicks, not people.")
+  );
+  check(
+    page + ": the site's own closing lines are gone",
+    !html.includes('class="made-by"') && !html.includes('class="maker-tagline"')
+  );
+}
+{
+  const html = read("index.html");
+  const footer = (html.match(/<footer class="ms-footer[\s\S]*?<\/footer>/) || [""])[0];
+  const above = (footer.match(/<div class="ms-footer__above">([\s\S]*?)<\/div><div class="ms-footer__bar"/) || ["", ""])[1];
+  check(
+    "the footer is exactly the kit's markup around the site's words",
+    footer ===
+      siteFooterHtml({
+        product: "Actually Free",
+        year,
+        links: { about: "/what-is-free", feedback: "/suggest", help: "/what-is-free#help" },
+        above,
+      })
+  );
+}
+
+const css = read("assets/styles.css");
+check("the stylesheet carries the kit's footer styles", css.includes(UI_MEMBERSPARK_FOOTER_CSS));
+check("the stylesheet carries the kit's account control styles", css.includes(UI_MEMBERSPARK_ACCOUNT_CSS));
+check(
+  "the stylesheet carries the kit's initials styles, with the kit's font served",
+  css.includes(uiMembersparkInitialsCss({ fontUrl: "/assets/fonts/" + INITIALS_FONT_FILE })) &&
+    existsSync(join(ROOT, "assets/fonts", INITIALS_FONT_FILE))
+);
+check(
+  "the site's own account button styles are deleted",
+  !css.includes(".ops-account-btn") && !css.includes(".ops-menu") && !css.includes(".ops-mark")
+);
+check(
+  "no page header carries \"Logged in with\"",
+  pages.every((p) => !/logged in with/i.test(read(p)))
+);
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

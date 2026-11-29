@@ -353,6 +353,11 @@ async function callbackRoad(request, hooks, o, options, env) {
     // A silent frame's parent listens for a word, so a silent answer is
     // the failed word first, even from an unknown issuer (#37).
     if (err?.mode === "silent") return silentFailed();
+    // #97: a hidden frame whose flow cookie the browser withheld (the
+    // centre's prompt=none answer reaches the callback by a cross-site
+    // hop) learned nothing; its parent hears the failed word at once,
+    // never a sign-in restart inside the frame.
+    if (request.headers.get("sec-fetch-dest") === "iframe") return silentFailed();
     if (err?.unknownIssuer) {
       return htmlResponse(signInNotReturnPage({ productName: hooks.pages?.productName ?? "Home", homeUrl: "/" }), 400);
     }

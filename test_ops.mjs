@@ -34,7 +34,7 @@ import { dirname, join } from "node:path";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const ORIGIN = "https://actually-free.test";
 const CLIENT_ID = "actually-free";
-const CLIENT_SECRET = "ops-suite-secret";
+const CLIENT_SECRET = "ops-suite-secret"; // gitleaks:allow the fake centre's test client secret, never a real one
 const TEST_SUB = "test-sub-1";
 
 const { fakeMemberSpark } = await import(
@@ -80,6 +80,15 @@ fake.seedAccount({
   sub: "ops-person-1",
   name: "Ops Person",
   email: "ops@example.test",
+  ops: [CLIENT_ID],
+});
+// Issue #65: an operator whose picked combo is not the default
+// (Aurora), so a header that drew the default would be caught.
+fake.seedAccount({
+  sub: "ops-person-mint",
+  name: "Mint Tester",
+  email: "mint@example.test",
+  initialsCombo: "Mint Waves",
   ops: [CLIENT_ID],
 });
 fake.seedAccount({
@@ -302,8 +311,8 @@ let opsCookie;
   const body = await res.text();
   check("the holder's /ops answers 200", res.status === 200);
   check(
-    "the holder's page carries the panels and their name",
-    body.includes('data-panel="publishing"') && body.includes("Ops Person")
+    "the holder's page carries the panels",
+    body.includes('data-panel="publishing"')
   );
   check(
     "the holder's page has no test banner and no viewer mark",
@@ -480,6 +489,79 @@ async function opsDataWith(env, tag) {
   );
 }
 
+// ---------- the header's account control (issue #65) ----------
+// The signed-in mark is app-kit ui-memberspark's control: the
+// person's initials, as the centre hands them, on the combo they
+// picked. One click opens MemberSpark (app-kit #98): a link, no
+// menu standing between. No "Logged in with" words in the header.
+{
+  const { accountSignedInHtml } = await import(
+    pathToFileURL(join(ROOT, "vendor/app-kit/ui-memberspark/initials.js"))
+  );
+  const j = await journey("ops-person-mint");
+  const payload = sessionPayload(j.sessionCookie);
+  check(
+    "the mint operator's session carries the centre's letters and combo",
+    payload.initials === "MT" && payload.initials_combo === "Mint Waves",
+    JSON.stringify({ i: payload.initials, c: payload.initials_combo })
+  );
+  const res = await opsPage.onRequest({
+    request: get("/ops", j.sessionCookie),
+    env: ENV,
+  });
+  const body = await res.text();
+  const header = (body.match(/<header[\s\S]*?<\/header>/) || [""])[0];
+  const control = (header.match(/<a [^>]*data-ms-account-in[\s\S]*?<\/a>/) || [""])[0];
+  check("the header stands the kit's signed-in control", Boolean(control), header.slice(0, 400));
+  check(
+    "the control is the kit's own markup, the person's letters on Mint Waves",
+    control.includes(">MT</text>") &&
+      control.includes('<rect width="100" height="100" fill="#00eeb9"/>') &&
+      header.includes(
+        accountSignedInHtml({
+          letters: "MT",
+          combo: "Mint Waves",
+          href: "https://memberspark.ca/account",
+          label: "Your MemberSpark account",
+          prefix: "opsmark",
+        })
+      )
+  );
+  check(
+    "the mark is not the Aurora default",
+    !control.includes('fill="#372f8f"/><circle cx="16" cy="12"')
+  );
+  check(
+    "one click opens MemberSpark: the control is a link to the centre's account",
+    /href="https:\/\/memberspark\.ca\/account"/.test(control) &&
+      !header.includes("aria-haspopup") &&
+      !header.includes("account-menu")
+  );
+  check(
+    "no \"Logged in with\" words in the header",
+    !/logged in with/i.test(header) && !/signed in (with|as)/i.test(header)
+  );
+  check(
+    "sign-out still stands in the header",
+    /<form method="post" action="\/ops-signout">/.test(header)
+  );
+  const src = readFileSync(join(ROOT, "functions/ops.js"), "utf8");
+  check(
+    "the site's own initials drawing and glyph are deleted",
+    !src.includes("initialsSvg") && !src.includes("GLYPH") &&
+      src.includes("vendor/app-kit/ui-memberspark/")
+  );
+  const plain = await opsPage.onRequest({
+    request: get("/ops", opsCookie),
+    env: ENV,
+  });
+  const plainBody = await plain.text();
+  check(
+    "an operator with no pick stands on Aurora, the centre's default",
+    plainBody.includes('fill="#372f8f"/><circle cx="16" cy="12"')
+  );
+}
+
 // ---------- the test account: read-only standing ----------
 {
   const j = await journey(TEST_SUB);
@@ -606,7 +688,7 @@ async function oldShapeCookie(payload) {
   const res = await opsPage.onRequest({ request: get("/ops", before), env: ENV });
   check(
     "an Ops session minted before the move still reads (nobody is signed out)",
-    res.status === 200 && (await res.text()).includes("Ops Person"),
+    res.status === 200 && (await res.text()).includes('data-panel="publishing"'),
     "status " + res.status
   );
   const out = await opsSignout.onRequest({

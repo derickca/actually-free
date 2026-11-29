@@ -20,7 +20,9 @@ const RING_GLYPH =
   '<circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>';
 
 // `href` is the app's own sign-in door; MemberSpark's is /account.
-export function accountSignedOutHtml({ href = "/account", label = "Account" } = {}) {
-  return `<a class="ms-account" href="${escapeHtml(href)}" aria-label="${escapeHtml(label)}" data-ak-ui data-ak-account-signin data-ms-account-out>` +
+// `className` is the app's own classes, put after the kit's.
+export function accountSignedOutHtml({ href = "/account", label = "Account", className = "" } = {}) {
+  const cls = className ? " " + escapeHtml(className) : "";
+  return `<a class="ms-account${cls}" href="${escapeHtml(href)}" aria-label="${escapeHtml(label)}" data-ak-ui data-ak-account-signin data-ms-account-out>` +
     RING_GLYPH + '<span class="ms-account__pop" aria-hidden="true">Sign in</span></a>';
 }

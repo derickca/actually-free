@@ -4,7 +4,7 @@
 // app's <key>.txt answers first, and tells a failure once.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { init } from "../index.js";
+import { init, memorySent } from "../index.js";
 import { d1 } from "./d1.mjs";
 
 const HOST = "dinnertips.test";
@@ -13,10 +13,10 @@ const DAY = Date.UTC(2026, 10, 29, 12);
 const page = (n) => `https://${HOST}/tips/${n}`;
 const count = (db) => db.raw.prepare("SELECT count(*) AS n FROM search_sent").get().n;
 
-function world({ answer = 200, keyFile = { status: 200, body: KEY }, now = () => DAY } = {}) {
+function world({ answer = 200, keyFile = { status: 200, body: KEY }, now = () => DAY, sent } = {}) {
   const calls = [];
   const problems = [];
-  const db = d1();
+  const db = sent ? undefined : d1();
   const fetch = async (url, init = {}) => {
     calls.push({ url: String(url), method: init.method ?? "GET", body: init.body, headers: init.headers });
     if (String(url) === `https://${HOST}/${KEY}.txt`) {
@@ -29,7 +29,7 @@ function world({ answer = 200, keyFile = { status: 200, body: KEY }, now = () =>
     }
     throw new Error(`reached outside the test: ${url}`);
   };
-  const svc = init({ product: "dinnertips", search: { key: KEY, host: HOST, db, problem: (p) => problems.push(p) } }, { fetch, now });
+  const svc = init({ product: "dinnertips", search: { key: KEY, host: HOST, db, sent, problem: (p) => problems.push(p) } }, { fetch, now });
   const posts = () => calls.filter((c) => c.method === "POST").map((c) => JSON.parse(c.body));
   return { svc, calls, posts, problems, db };
 }
@@ -126,6 +126,48 @@ test("a problem hook that throws does not hide the failure", async () => {
   assert.deepEqual(await svc.search.notify([page(1)]), { ok: false, status: 500, error: "refused", sent: 0, dropped: 0 });
 });
 
+test("the D1 day's list is read once a call, however many URLs", async () => {
+  const w = world();
+  const prepare = w.db.prepare;
+  const selects = [];
+  w.db.prepare = (sql) => { if (/^SELECT/.test(sql)) selects.push(sql); return prepare(sql); };
+  await w.svc.search.notify(Array.from({ length: 500 }, (_, i) => page(i)));
+  await w.svc.search.notify(Array.from({ length: 501 }, (_, i) => page(i)));
+  assert.equal(selects.length, 2);
+  assert.deepEqual(w.posts().map((p) => p.urlList), [Array.from({ length: 500 }, (_, i) => page(i)), [page(500)]]);
+});
+
+test("a build step with no database passes memorySent(): repeats in one run are dropped, a new day sends again", async () => {
+  let now = DAY;
+  const w = world({ now: () => now, sent: memorySent() });
+  assert.deepEqual(await w.svc.search.notify([page(1), page(2)]), { ok: true, status: 200, sent: 2, dropped: 0 });
+  assert.deepEqual(await w.svc.search.notify([page(2), page(3)]), { ok: true, status: 200, sent: 1, dropped: 1 });
+  assert.deepEqual(await w.svc.search.notify([page(1)]), { ok: true, status: 0, sent: 0, dropped: 1 });
+  now = DAY + 24 * 3600 * 1000;
+  assert.deepEqual(await w.svc.search.notify([page(1)]), { ok: true, status: 200, sent: 1, dropped: 0 });
+  assert.deepEqual(w.posts().map((p) => p.urlList), [[page(1), page(2)], [page(3)], [page(1)]]);
+});
+
+test("memorySent() records nothing for a failed send, so a retry sends again", async () => {
+  const w = world({ answer: 500, sent: memorySent() });
+  assert.equal((await w.svc.search.notify([page(1)])).ok, false);
+  assert.equal((await w.svc.search.notify([page(1)])).ok, false);
+  assert.equal(w.posts().length, 2);
+});
+
+test("any sent store works: has(url, day) for each fresh URL, add(urls, day) only for an accepted batch", async () => {
+  const log = [];
+  const sent = {
+    has: async (url, day) => { log.push(["has", url, day]); return url === page(9); },
+    add: async (urls, day) => { log.push(["add", urls, day]); },
+  };
+  const w = world({ sent });
+  assert.deepEqual(await w.svc.search.notify([page(1), page(9), page(1)]), { ok: true, status: 200, sent: 1, dropped: 2 });
+  assert.deepEqual(log, [["has", page(1), "2026-11-29"], ["has", page(9), "2026-11-29"], ["add", [page(1)], "2026-11-29"]]);
+  const refused = world({ answer: 429, sent: { has: () => false, add: () => { throw new Error("added a refused batch"); } } });
+  assert.equal((await refused.svc.search.notify([page(1)])).error, "refused");
+});
+
 test("init needs search's key, host, db and problem hook", () => {
   const base = { key: KEY, host: HOST, db: d1(), problem: () => {} };
   for (const drop of ["key", "host", "db", "problem"]) {
@@ -135,4 +177,13 @@ test("init needs search's key, host, db and problem hook", () => {
   }
   assert.throws(() => init({ product: "dinnertips", search: { ...base, host: "https://dinnertips.test" } }), /search\.host/);
   assert.equal(init({ product: "dinnertips" }).search, undefined);
+});
+
+test("a sent store stands in for db; a store missing has or add throws", () => {
+  const base = { key: KEY, host: HOST, problem: () => {} };
+  assert.equal(typeof init({ product: "dinnertips", search: { ...base, sent: memorySent() } }).search.notify, "function");
+  assert.throws(() => init({ product: "dinnertips", search: base }), /search\.db.*search\.sent/);
+  for (const sent of [{ has: () => false }, { add: () => {} }, {}, "memory"]) {
+    assert.throws(() => init({ product: "dinnertips", search: { ...base, sent } }), /search\.sent/);
+  }
 });

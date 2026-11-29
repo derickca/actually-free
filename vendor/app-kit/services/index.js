@@ -5,14 +5,17 @@
 //
 //   const svc = init({ product, mail: { key, from, senderName, mailingAddress, feedbackUrl },
 //                      feedback: { key }, stats: { key }, search: { key, host, db, problem } });
+//   // or, a build step with no database: search: { key, host, sent: memorySent(), problem }
 //   await svc.mail.send({ to, kind, subject, text, idempotencyKey });
 //
 // The second argument is for tests and unusual runtimes: fetch, now (ms)
 // and nonce. Every call and its fields are listed in services/README.md.
 import { mailClient } from "./mail.js";
 import { feedbackClient } from "./feedback.js";
-import { searchClient } from "./search.js";
+import { searchClient, memorySent } from "./search.js";
 import { adoption, errors, releaseRun, releaseGroup, testStanding } from "./standing.js";
+
+export { memorySent };
 
 function need(block, name, fields) {
   for (const f of fields) {
@@ -69,7 +72,11 @@ export function init(config, seams = {}) {
   if (search) {
     need(search, "search", ["key", "host"]);
     if (!/^[a-z0-9.-]+$/i.test(search.host)) throw new TypeError("services.init: search.host is a bare host name, like example.test.");
-    if (!search.db || typeof search.db.prepare !== "function") throw new TypeError("services.init: search.db is required: the app's D1, holding services/migrations.");
+    if (search.sent !== undefined) {
+      if (typeof search.sent?.has !== "function" || typeof search.sent?.add !== "function") throw new TypeError("services.init: search.sent needs has(url, day) and add(urls, day).");
+    } else if (!search.db || typeof search.db.prepare !== "function") {
+      throw new TypeError("services.init: search.db is required: the app's D1, holding services/migrations, or pass search.sent (memorySent() for a build step with no database).");
+    }
     if (typeof search.problem !== "function") throw new TypeError("services.init: search.problem is required: where a failed send is told.");
     out.search = searchClient(product, search, { fetch, now });
   }

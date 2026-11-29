@@ -123,7 +123,9 @@ function escapeAttr(value) {
 // the icons' 20px in the 44px touch area. The link's name is the
 // control's; the drawing is decorative. `prefix` keeps the drawing's
 // ids apart where a page stands two controls (two header rows).
-export function accountSignedInHtml({ letters, combo, href = "/account", label = "Account", prefix = "hdr" }) {
-  return `<a class="ms-account ms-account--in" href="${escapeAttr(href)}" aria-label="${escapeAttr(label)}" data-ak-ui data-ms-account-in>` +
+// `className` is the app's own classes, put after the kit's.
+export function accountSignedInHtml({ letters, combo, href = "/account", label = "Account", prefix = "hdr", className = "" }) {
+  const cls = className ? " " + escapeAttr(className) : "";
+  return `<a class="ms-account ms-account--in${cls}" href="${escapeAttr(href)}" aria-label="${escapeAttr(label)}" data-ak-ui data-ms-account-in>` +
     initialsSvg(combo, letters, prefix) + "</a>";
 }

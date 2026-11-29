@@ -13,10 +13,7 @@
 // it carries, so no cache may keep one face for another
 // request (EV-OPS-18). The data read's own answers stand in
 // functions/ops/data.js.
-import {
-  DEFAULT_INITIALS_COMBO,
-  initialsSvg,
-} from "../vendor/app-kit/signin-memberspark/memberspark.js";
+import { accountSignedInHtml } from "../vendor/app-kit/ui-memberspark/initials.js";
 import { OPS_PAGE_HTML } from "./lib/ops-page.js";
 import {
   recordFunctionError,
@@ -24,7 +21,6 @@ import {
 } from "./lib/ops-log.js";
 import {
   TEST_BANNER,
-  escHtml,
   getSettings,
   notFoundResponse,
   sessionOf,
@@ -32,23 +28,19 @@ import {
   testGate,
 } from "./lib/ops-door.js";
 
-const GLYPH =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>';
-
-function accountMark(session) {
-  // The person's own mark, drawn by the kit's initials
-  // drawing from the claim's letters and combo — never
-  // letters worked out from a name here. Where a token
-  // carried no initials, a plain glyph in a solid disc
-  // stands in its place.
-  if (session.initials) {
-    return (
-      '<span class="ops-mark">' +
-      initialsSvg(session.initialsCombo || DEFAULT_INITIALS_COMBO, session.initials, "opsmark") +
-      "</span>"
-    );
-  }
-  return '<span class="ops-mark ops-mark-fallback">' + GLYPH + "</span>";
+// The header's account control (issue #65): app-kit
+// ui-memberspark's signed-in control, the person's initials on
+// the combo they picked, both exactly as the centre handed them
+// (a person with no pick stands on Aurora, the kit's default).
+// One click opens the person's MemberSpark account (app-kit #98).
+function accountControl(session) {
+  return accountSignedInHtml({
+    letters: session.initials || "",
+    combo: session.initialsCombo,
+    href: "https://memberspark.ca/account",
+    label: "Your MemberSpark account",
+    prefix: "opsmark",
+  });
 }
 
 export async function onRequest({ request, env }) {
@@ -98,11 +90,7 @@ async function serve(request, settings) {
   if (!standing) return notFoundResponse(settings, session, standing);
 
   const html = OPS_PAGE_HTML
-    .replace("<!--ACCOUNT_MARK-->", accountMark(session))
-    .replace(
-      "<!--ACCOUNT_NAME-->",
-      escHtml(session.name || session.email || "Your MemberSpark account")
-    )
+    .replace("<!--ACCOUNT_CONTROL-->", accountControl(session))
     .replace(
       "<!--TEST_BANNER-->",
       standing === "test"

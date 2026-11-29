@@ -3,14 +3,58 @@
 // makes: POST api.indexnow.org/indexnow with host, key, keyLocation and
 // urlList, at most 10,000 URLs. A URL already sent that day is dropped; the
 // day's list is the app's D1 table search_sent (services/migrations), one
-// row per URL, written only for a batch IndexNow accepted. The app's
+// row per URL, written only for a batch IndexNow accepted. An app with no
+// database (a static site's Node build step) passes its own day's list as
+// search.sent, two calls: has(url, day) and add(urls, day); memorySent()
+// is one that only drops repeats within one run. The app's
 // <key>.txt must answer at its host root before anything is sent. A
 // failure is told once to the app's problem hook as search_notify_failed.
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const BATCH = 10_000;
 
+// The day's list in the app's D1. The has() calls of one notify share one
+// read of the day, so 10,000 URLs cost one query, not 10,000.
+function d1Sent(db, now) {
+  let load = null;
+  return {
+    has(url, day) {
+      if (!load || load.day !== day) {
+        const urls = db.prepare("SELECT url FROM search_sent WHERE day = ?").bind(day).all()
+          .then(({ results }) => new Set(results.map((r) => r.url)));
+        const mine = { day, urls };
+        load = mine;
+        const done = () => { if (load === mine) load = null; };
+        urls.then(done, done);
+      }
+      return load.urls.then((urls) => urls.has(url));
+    },
+    async add(urls, day) {
+      const at = Math.floor(now() / 1000);
+      await db.batch([
+        db.prepare("DELETE FROM search_sent WHERE day < ?").bind(day),
+        ...urls.map((u) => db.prepare("INSERT OR IGNORE INTO search_sent (day, url, sent_at) VALUES (?, ?, ?)").bind(day, u, at)),
+      ]);
+    },
+  };
+}
+
+// The day's list held in memory, for a build step with no database: it
+// drops a URL already sent in this run, and keeps only the latest day.
+export function memorySent() {
+  let today = null;
+  let urls = new Set();
+  return {
+    has: (url, day) => day === today && urls.has(url),
+    add(list, day) {
+      if (day !== today) { today = day; urls = new Set(); }
+      for (const u of list) urls.add(u);
+    },
+  };
+}
+
 export function searchClient(product, config, { fetch, now }) {
-  const { key, host, db, problem } = config;
+  const { key, host, problem } = config;
+  const sent = config.sent ?? d1Sent(config.db, now);
   const keyLocation = `https://${host}/${key}.txt`;
 
   function check(urls) {
@@ -46,9 +90,9 @@ export function searchClient(product, config, { fetch, now }) {
   async function notify(urls) {
     check(urls);
     const day = new Date(now()).toISOString().slice(0, 10);
-    const { results } = await db.prepare("SELECT url FROM search_sent WHERE day = ?").bind(day).all();
-    const sent = new Set(results.map((r) => r.url));
-    const fresh = [...new Set(urls)].filter((u) => !sent.has(u));
+    const unique = [...new Set(urls)];
+    const known = await Promise.all(unique.map((u) => sent.has(u, day)));
+    const fresh = unique.filter((_, i) => !known[i]);
     const dropped = urls.length - fresh.length;
     if (fresh.length === 0) return { ok: true, status: 0, sent: 0, dropped };
 
@@ -68,11 +112,7 @@ export function searchClient(product, config, { fetch, now }) {
     }
     if (status !== 200 && status !== 202) return failed("refused", status, fresh.length, dropped);
 
-    const at = Math.floor(now() / 1000);
-    await db.batch([
-      db.prepare("DELETE FROM search_sent WHERE day < ?").bind(day),
-      ...fresh.map((u) => db.prepare("INSERT OR IGNORE INTO search_sent (day, url, sent_at) VALUES (?, ?, ?)").bind(day, u, at)),
-    ]);
+    await sent.add(fresh, day);
     return { ok: true, status, sent: fresh.length, dropped };
   }
 

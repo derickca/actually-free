@@ -62,6 +62,13 @@ Build Tests run on a change, before the push, and they gate the push.
   test-pin.mjs) against app-kit.pin.json, then on a scratch
   copy it edits, extends and trims, proving an edit to the
   vendored kit is caught (issue #58).
+- The look kit: `node test_look_kit.mjs` — it reads the built
+  pages and stylesheet and proves the footer is app-kit
+  ui-memberspark's family footer around the site's own
+  words, and that the kit's account and initials styles and
+  font are served (issue #65). The Ops header's signed-in
+  mark is checked in the Ops suite, with a test identity on
+  Mint Waves so a default Aurora mark is caught.
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the

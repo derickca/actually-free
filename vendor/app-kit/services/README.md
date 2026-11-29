@@ -37,7 +37,7 @@ const svc = init({
 | `feedback` | `service` | no | The feedback service key. Default: `product`. |
 | `feedback` | `url` | no | Default `https://feedback.certifiable.media`. |
 | `stats` | `key` | yes | The operator-door credential the centre sends as a bearer token. |
-| `search` | `key`, `host`, `db`, `problem` | yes | See [search](#search). |
+| `search` | `key`, `host`, `problem`, and `db` or `sent` | yes | See [search](#search). |
 
 ## mail
 
@@ -93,15 +93,24 @@ const svc = init({ product: "example-app",
 await svc.search.notify(["https://example.test/new-page"]);
 ```
 
+A Node build step with no database (a static site's deploy step) passes `sent` in place of `db`:
+
+```js
+import { init, memorySent } from "./services/index.js";
+const svc = init({ product: "example-app",
+  search: { key: process.env.INDEXNOW_KEY, host: "example.test", sent: memorySent(), problem: (p) => console.error(p) } });
+```
+
 | Field | Required | What it is |
 | --- | --- | --- |
 | `key` | yes | The site's IndexNow key, as search-discovery's `keys.md` records it. Public by design. |
 | `host` | yes | The bare host name, like `example.test`. Every URL must be `https` on it. |
-| `db` | yes | The app's D1, holding `services/migrations` (the `search_sent` table). |
+| `db` | unless `sent` | The app's D1, holding `services/migrations` (the `search_sent` table). The default day's list. |
+| `sent` | no | The day's list as two calls, `has(url, day)` and `add(urls, day)`, each may answer a promise; `day` is `YYYY-MM-DD` (UTC). Replaces `db`. `memorySent()` is one held in memory that only drops repeats within one run: a deploy sends each changed page once, so that is enough for a build step. |
 | `problem(entry)` | yes | Where a failed send is told, once per call. Wire it to the app's problem log, so it shows in the `errors` answer `problems.report` builds. |
 
 - Up to 10,000 URLs a call; more throws, and nothing is sent. List new pages before changed ones: the list is sent in its own order.
-- A URL already sent that day (UTC) is dropped. The day's list is `search_sent`, one row per URL, written only when IndexNow accepts the batch, and an earlier day's rows are cleared on each send.
+- A URL already sent that day (UTC) is dropped. The day's list is `search_sent`, one row per URL (read once a call), written only when IndexNow accepts the batch, and an earlier day's rows are cleared on each send. With `sent`, `has` is asked once for each distinct URL and `add` is called only with an accepted batch.
 - The app still serves `<key>.txt` at its host root. The kit checks it answers 200 with the key before sending.
 - A bad URL or list throws. Every other failure is told to `problem` as `{ code: "search_notify_failed", product, host, reason, status, count, at }`, and nothing is recorded, so a retry sends again.
 

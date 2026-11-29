@@ -813,29 +813,82 @@ def site_header():
 
 
 
-def site_footer(forms):
-    suggest_link = '<a href="/suggest">Suggest an app</a>'
-    return f"""<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="about"><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac and iPhone apps that are
+# app-kit ui-memberspark (issue #65): the family footer and the
+# header account control's styles are the kit's own, rendered by
+# the kit's JavaScript from the pinned copy in vendor/app-kit/, so
+# the site keeps no footer or account drawing of its own.
+KIT_UI_DIR = os.path.join(HERE, "vendor", "app-kit", "ui-memberspark")
+KIT_FONT_URL_DIR = "/assets/fonts/"
+FOOTER_LINKS = {"about": "/what-is-free", "feedback": "/suggest",
+                "help": "/what-is-free#help"}
+_KIT_UI_SCRIPT = r"""
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const req = JSON.parse(readFileSync(0, "utf8"));
+const kit = (f) => import(pathToFileURL(req.dir + "/" + f).href);
+const { siteFooterHtml } = await kit("footer.js");
+const { UI_MEMBERSPARK_FOOTER_CSS } = await kit("footer-styles.js");
+const { UI_MEMBERSPARK_ACCOUNT_CSS } = await kit("styles.js");
+const { INITIALS_FONT_FILE, uiMembersparkInitialsCss } = await kit("initials-styles.js");
+process.stdout.write(JSON.stringify({
+  footer: siteFooterHtml(req.footer),
+  css: [UI_MEMBERSPARK_ACCOUNT_CSS,
+        uiMembersparkInitialsCss({ fontUrl: req.fontDir + INITIALS_FONT_FILE }),
+        UI_MEMBERSPARK_FOOTER_CSS].join("\n"),
+  fontFile: INITIALS_FONT_FILE,
+}));
+"""
+_KIT_UI = {}
+
+
+def kit_ui():
+    """The kit's footer markup, styles and font file name, rendered
+    once per build by node from the pinned copy."""
+    if not _KIT_UI:
+        req = {"dir": KIT_UI_DIR.replace(os.sep, "/"),
+               "fontDir": KIT_FONT_URL_DIR,
+               "footer": {"product": "Actually Free",
+                          "year": datetime.datetime.now(
+                              datetime.timezone.utc).year,
+                          "links": FOOTER_LINKS,
+                          "above": FOOTER_ABOVE}}
+        out = subprocess.run(
+            ["node", "--input-type=module", "-e", _KIT_UI_SCRIPT],
+            input=json.dumps(req), capture_output=True, text=True,
+            encoding="utf-8", timeout=60)
+        if out.returncode != 0:
+            raise SystemExit("app-kit ui-memberspark could not render: "
+                             + out.stderr.strip())
+        _KIT_UI.update(json.loads(out.stdout))
+    return _KIT_UI
+
+
+# The site's own words, standing above the kit's closing block
+# (MS-LOOK-37): what the directory is, the fine print, its own
+# links, the geek-mode trimmings and the counting line.
+FOOTER_ABOVE = f"""<p class="about"><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac and iPhone apps that are
     actually free. Every app is checked before listing: no ads, no purchases, no subscriptions,
     no trials, no nagging and no surprise bundles.
     If an app breaks the promise, report it and we'll take a look.</p>
     <p class="fine-print"><strong>The fine print:</strong> We don't own these apps (except QR Cards).
     Not every store is equally trustworthy &mdash; download with judgment, use at your own risk.</p>
     <p class="footer-links">
-      {suggest_link} &middot;
+      <a href="/suggest">Suggest an app</a> &middot;
       <a href="/what-is-free">What Is Free?</a> &middot;
       <a href="/">Directory</a> &middot;
       <a href="/app/{QR_CARDS_SLUG}.html">QR Cards</a>
     </p>
-    <p class="made-by">Actually Free is made by <a href="https://certifiable.media">Certifiable Media</a>.</p>
-    <p class="maker-tagline">Built by makers, for makers.</p>
     <p class="geek-webring" aria-hidden="true"><span>&larr; prev</span> &middot; <button id="random-app" type="button">random</button> &middot; <span>next &rarr;</span></p>
     <p class="construction" aria-hidden="true"><span>UNDER CONSTRUCTION</span></p>
-    <p class="count-line">We count clicks, not people.</p>
+    <p class="count-line">We count clicks, not people.</p>"""
+
+
+def site_footer(forms):
+    return f"""<div class="site-footer">
+  <div class="footer-inner">
+{kit_ui()["footer"]}
   </div>
-</footer>
+</div>
 <script src="/assets/config.js"></script>
 <script src="/assets/app.js"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("/sw.js").catch(function(){{}});}}</script>"""
@@ -1407,6 +1460,8 @@ def build_free_bar(forms):
     <p>Anything marked <span class="needs-review">needs &#128064;</span> is still waiting on a human review.</p>
     <p><strong>Why the list is short:</strong> most &ldquo;free&rdquo; apps aren't actually free. They show you ads or sell you things. We'd rather list a few hundred apps we trust than thousands we don't.</p>
     <p>Know an app that belongs here? <a href="/suggest">Suggest it</a>. Spot one that broke the rules? Tell us and we'll pull it.</p>
+    <h2 id="help">Help</h2>
+    <p>Every app's page has a button to report a problem with that listing. To add an app, use <a href="/suggest">Suggest an app</a>.</p>
   </article>
 </main>
 {site_footer(forms)}
@@ -1448,8 +1503,9 @@ def build_ops_page():
     # Pages Function (functions/ops.js) to a session holding the
     # Ops grant or the test standing; everyone else is served
     # the 404 page. The function's substitutions stand as the
-    # three HTML comments: the account mark (the kit's own
-    # initials drawing), the account name, and the test banner.
+    # two HTML comments: the account control (app-kit
+    # ui-memberspark's signed-in control, issue #65) and the
+    # test banner.
     # The standings themselves are read from /ops/data by the
     # page's script, so the face carries no standing of its own.
     # The Doors panel also fronts the door's own log (issue
@@ -1475,12 +1531,8 @@ def build_ops_page():
       <span>Actually Free <em>Ops</em></span>
     </a>
     <div class="ops-account">
-      <button id="account-btn" class="ops-account-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your MemberSpark account"><!--ACCOUNT_MARK--></button>
-      <div class="ops-menu" id="account-menu" hidden>
-        <p class="ops-menu-name"><!--ACCOUNT_NAME--></p>
-        <a href="https://memberspark.ca">Your MemberSpark account</a>
-        <form method="post" action="/ops-signout"><button type="submit" id="signout-btn">Sign out</button></form>
-      </div>
+      <form method="post" action="/ops-signout"><button type="submit" id="signout-btn" class="ops-signout">Sign out</button></form>
+      <!--ACCOUNT_CONTROL-->
     </div>
   </div>
 </header>
@@ -1496,19 +1548,6 @@ def build_ops_page():
 </main>
 <script>
 (function () {
-  var btn = document.getElementById("account-btn");
-  var menu = document.getElementById("account-menu");
-  btn.addEventListener("click", function () {
-    var open = menu.hidden;
-    menu.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  document.addEventListener("click", function (e) {
-    if (!menu.hidden && !e.target.closest(".ops-account")) {
-      menu.hidden = true;
-      btn.setAttribute("aria-expanded", "false");
-    }
-  });
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -2178,12 +2217,11 @@ a.store-badge:hover { filter: brightness(0.96); }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--card-edge); background: var(--header-bg); }
-.footer-inner { max-width: 1100px; margin: 0 auto; padding: 24px 16px 32px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .about { max-width: 640px; color: var(--muted); font-size: 0.92rem; }
 .fine-print { max-width: 640px; color: var(--muted); font-size: 0.85rem; }
 .footer-links { font-size: 0.92rem; }
 .count-line { color: var(--muted); font-size: 0.85rem; font-style: italic; }
-.maker-tagline { color: var(--muted); font-size: 0.92rem; font-style: italic; }
 .geek-webring, .construction { display: none; }
 
 /* ================================================================
@@ -2379,15 +2417,9 @@ a.store-badge:hover { filter: brightness(0.96); }
 .ops-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; }
 .ops-brand img { width: 36px; height: 36px; }
 .ops-brand em { font-style: normal; color: var(--accent); }
-.ops-account { margin-left: auto; position: relative; }
-.ops-account-btn { background: none; border: none; padding: 2px; cursor: pointer; border-radius: 50%; line-height: 0; }
-.ops-mark { display: block; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; }
-.ops-mark svg { display: block; width: 38px; height: 38px; }
-.ops-mark-fallback { display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.ops-menu { position: absolute; right: 0; top: calc(100% + 8px); background: var(--card); border: 1px solid var(--card-edge); border-radius: 12px; box-shadow: var(--shadow); padding: 10px; min-width: 230px; z-index: 20; }
-.ops-menu-name { margin: 2px 6px 8px; font-weight: 600; color: var(--ink); }
-.ops-menu a, .ops-menu form button { display: block; width: 100%; box-sizing: border-box; text-align: left; padding: 8px 6px; color: var(--ink); text-decoration: none; background: none; border: none; font: inherit; cursor: pointer; border-radius: 8px; }
-.ops-menu a:hover, .ops-menu form button:hover { background: var(--accent-soft); }
+.ops-account { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.ops-account form { margin: 0; }
+.ops-signout { font: inherit; font-size: 0.88rem; color: var(--muted); background: none; border: none; padding: 8px; min-height: 44px; cursor: pointer; text-decoration: underline; }
 .ops-banner { background: var(--accent-soft); color: var(--ink); text-align: center; padding: 8px 12px; font-weight: 600; }
 .ops-main { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
 .ops-main h1 { margin: 6px 0 4px; }
@@ -3244,7 +3276,9 @@ def build_readme():
 def write(path, content):
     full = os.path.join(HERE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
+    # LF on every machine: the built files are committed, and a
+    # Windows build must write the same bytes Certifiable99 does.
+    with open(full, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
 
 
@@ -3505,7 +3539,14 @@ def main():
     sitemap_text = build_sitemap(apps)
     write("sitemap.xml", sitemap_text)
     write("robots.txt", ROBOTS)
-    write("assets/styles.css", CSS_CONTENT.strip() + "\n")
+    write("assets/styles.css",
+          CSS_CONTENT.strip()
+          + "\n\n/* ---------- app-kit ui-memberspark (issue #65) ---------- */\n"
+          + kit_ui()["css"].strip() + "\n")
+    os.makedirs(os.path.join(HERE, "assets", "fonts"), exist_ok=True)
+    shutil.copyfile(
+        os.path.join(KIT_UI_DIR, "fonts", kit_ui()["fontFile"]),
+        os.path.join(HERE, "assets", "fonts", kit_ui()["fontFile"]))
     write("assets/app.js", app_js)
     write("assets/config.js", build_config_js())
     build_pwa_icons()
