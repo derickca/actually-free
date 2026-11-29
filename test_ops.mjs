@@ -1,7 +1,12 @@
 // The Ops surface suite (issue #32): drives the /ops Pages
 // Functions against the MemberSpark kit's own fake — a stub
-// centre with its own signing key (functions/lib/memberspark-
-// kit/fake.js) — never real MemberSpark, never the live site.
+// centre with its own signing key (vendor/app-kit/signin-
+// memberspark/fake.js, the pinned app-kit copy) — never real
+// MemberSpark, never the live site. The sign-in road runs
+// through app-kit's handle() (issue #58): the kit's roads, the
+// product's words, and the Ops session kept in its own signed
+// cookie through the store adapter in lib/ops-session.js, so a
+// session minted before the move still reads.
 //
 // What it proves: the sign-in journey end to end; admission on
 // the ops claim judged for this product; the ordinary-404 face
@@ -33,10 +38,19 @@ const CLIENT_SECRET = "ops-suite-secret";
 const TEST_SUB = "test-sub-1";
 
 const { fakeMemberSpark } = await import(
-  pathToFileURL(join(ROOT, "functions/lib/memberspark-kit/fake.js"))
+  pathToFileURL(join(ROOT, "vendor/app-kit/signin-memberspark/fake.js"))
 );
 const { ROUTES } = await import(
-  pathToFileURL(join(ROOT, "functions/lib/memberspark-kit/memberspark.js"))
+  pathToFileURL(join(ROOT, "vendor/app-kit/signin-memberspark/memberspark.js"))
+);
+const { APP_ROUTES } = await import(
+  pathToFileURL(join(ROOT, "vendor/app-kit/signin-memberspark/handle.js"))
+);
+const { checkAdapter } = await import(
+  pathToFileURL(join(ROOT, "vendor/app-kit/signin-shared/adapter-contract.js"))
+);
+const opsSession = await import(
+  pathToFileURL(join(ROOT, "functions/lib/ops-session.js"))
 );
 const { NOT_FOUND_HTML } = await import(
   pathToFileURL(join(ROOT, "functions/lib/not-found-page.js"))
@@ -224,8 +238,9 @@ check(
   });
   const body = await res.text();
   check(
-    "a foreign-issuer callback gets the not-a-return page, no session",
-    res.status === 200 &&
+    "a foreign-issuer callback gets the kit's not-a-return page, no session",
+    res.status === 400 &&
+      body.includes("Actually Free") &&
       body !== NOT_FOUND_HTML &&
       !setCookies(res).some((c) => c.startsWith("af-ops-session=")),
     "status " + res.status
@@ -236,9 +251,17 @@ check(
 {
   const j = await journey("plain-person-1");
   check("plain journey mints a session", Boolean(j.sessionCookie));
+  // The shop's #165, and app-kit #40: a WebView that keeps only
+  // the first Set-Cookie must still get the session, so it goes
+  // first, ahead of the kit's flow-cookie clears.
+  const sessionLines = j.cookies.filter((c) => c.startsWith("af-ops-session="));
   check(
-    "the session cookie stands first on the callback answer",
-    j.cookies.length > 0 && j.cookies[0].startsWith("af-ops-session=")
+    "the session cookie stands first on the callback answer, the one line of its name",
+    j.cookies.length > 1 &&
+      j.cookies[0].startsWith("af-ops-session=") &&
+      sessionLines.length === 1 &&
+      sessionLines[0].includes("; Path=/;"),
+    JSON.stringify(j.cookies)
   );
   const res = await opsPage.onRequest({
     request: get("/ops", j.sessionCookie),
@@ -553,6 +576,157 @@ async function opsDataWith(env, tag) {
   check("sign-out by GET is the 404 face", getOut.status === 404);
 }
 
+// ---------- the app-kit road (issue #58) ----------
+// The sign-in road is app-kit's handle(), with this product's
+// words and its own session cookie. A session minted by the
+// road before the move is the same signed value, and it reads.
+async function oldShapeCookie(payload) {
+  const b64 = (bytes) =>
+    Buffer.from(bytes).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const body = b64(new TextEncoder().encode(JSON.stringify(payload)));
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(CLIENT_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body));
+  return "af-ops-session=" + body + "." + b64(new Uint8Array(sig));
+}
+{
+  const before = await oldShapeCookie({
+    sub: "ops-person-1",
+    email: "ops@example.test",
+    name: "Ops Person",
+    sid: "sid-before-the-move",
+    opsAdmitted: true,
+    exp: Math.floor(Date.now() / 1000) + 3600,
+  });
+  const res = await opsPage.onRequest({ request: get("/ops", before), env: ENV });
+  check(
+    "an Ops session minted before the move still reads (nobody is signed out)",
+    res.status === 200 && (await res.text()).includes("Ops Person"),
+    "status " + res.status
+  );
+  const out = await opsSignout.onRequest({
+    request: new Request(ORIGIN + "/ops-signout", {
+      method: "POST",
+      headers: { cookie: before },
+    }),
+    env: ENV,
+  });
+  check(
+    "signing out a pre-move session hands its sid to the centre's sign-out",
+    out.status === 303 &&
+      (out.headers.get("location") || "").includes("sid-before-the-move"),
+    out.headers.get("location")
+  );
+}
+{
+  const res = await authRoad.onRequest({
+    request: get(APP_ROUTES.completionScript),
+    env: ENV,
+  });
+  check(
+    "the kit's completion script road answers (the road is handle())",
+    res.status === 200 &&
+      /javascript/.test(res.headers.get("content-type") || ""),
+    "status " + res.status
+  );
+}
+for (const road of ["backchannelLogout", "events"]) {
+  const res = await authRoad.onRequest({
+    request: new Request(ORIGIN + ROUTES[road], { method: "POST" }),
+    env: ENV,
+  });
+  check(
+    "the " + road + " road stays dark: the ordinary 404 page",
+    res.status === 404 && (await res.text()) === NOT_FOUND_HTML,
+    "status " + res.status
+  );
+}
+{
+  // A callback whose code the centre refuses: the kit's
+  // refusal page, in this product's words, no session.
+  const start = await authRoad.onRequest({
+    request: new Request(ORIGIN + ROUTES.signIn),
+    env: ENV,
+  });
+  const state = new URL(start.headers.get("location")).searchParams.get("state");
+  const flow = setCookies(start).map(cookiePair).join("; ");
+  const res = await authRoad.onRequest({
+    request: new Request(
+      ORIGIN + ROUTES.callback + "?code=not-a-code&state=" + state +
+        "&iss=" + encodeURIComponent(fake.issuer),
+      { headers: { cookie: flow } }
+    ),
+    env: ENV,
+  });
+  const body = await res.text();
+  check(
+    "a refused code gets the kit's failed page in the product's words",
+    res.headers.get("x-refusal-code") === "failed" &&
+      body.includes("Actually Free") &&
+      !setCookies(res).some((c) => c.startsWith("af-ops-session=") && !c.includes("Max-Age=0")),
+    "status " + res.status + " code " + res.headers.get("x-refusal-code")
+  );
+  check(
+    "the sign-in start always returns to /ops",
+    start.status === 302 || start.status === 303
+  );
+}
+{
+  // The kit's own sign-out road ends the session the same way.
+  const j = await journey("ops-person-1");
+  const res = await authRoad.onRequest({
+    request: new Request(ORIGIN + APP_ROUTES.signOut, {
+      method: "POST",
+      headers: { cookie: j.sessionCookie, origin: ORIGIN },
+    }),
+    env: ENV,
+  });
+  check(
+    "the kit's sign-out road clears the session and goes to the centre",
+    res.status === 303 &&
+      (res.headers.get("location") || "").includes("/oauth2/logout") &&
+      setCookies(res).some(
+        (c) => c.startsWith("af-ops-session=;") && c.includes("Max-Age=0")
+      )
+  );
+  const callback = new URL(j.start.headers.get("location"));
+  check(
+    "the journey started for /ops lands on /ops",
+    (j.cb.headers.get("location") || "") === "/ops" ||
+      (j.cb.headers.get("location") || "").endsWith("/ops"),
+    j.cb.headers.get("location") + " from " + callback.pathname
+  );
+}
+{
+  // The store adapter against app-kit's own contract. The Ops
+  // session is a signed cookie with no table behind it, so the
+  // cookie cases pass and the server-side cases cannot: a
+  // stateless value cannot be fetched by id, slid, or ended
+  // from the server (app-kit #43). The suite
+  // pins exactly that split, so a store that starts passing or
+  // failing anything else is seen.
+  const failures = await checkAdapter(async () =>
+    opsSession.opsSessionStore(CLIENT_SECRET)
+  );
+  const cookieCases = failures.filter(
+    (f) => f.startsWith("cookie:") || f.startsWith("get: unknown") || f.includes(": threw ")
+  );
+  check(
+    "the store passes every cookie case of the adapter contract",
+    cookieCases.length === 0,
+    JSON.stringify(cookieCases)
+  );
+  const serverCases = ["round trip", "touch", "end(id)", "endBySid", "endBySub", "endAllForAccount"];
+  check(
+    "the store fails only the server-side cases a stateless cookie cannot meet",
+    failures.length > 0 &&
+      failures.every((f) => serverCases.some((c) => f.startsWith(c))),
+    JSON.stringify(failures)
+  );
+}
+
 // ---------- the door's own logs (issue #50) ----------
 // The audit log (sign-in refusals and completions) and the
 // error log (Function failures) stand in the product's own
@@ -675,7 +849,7 @@ async function journeyWith(env, sub) {
   const refusals = await logEntries("sign-in-refusal");
   check(
     "a foreign-issuer callback writes its refusal",
-    res.status === 200 &&
+    res.status === 400 &&
       refusals.some(
         (e) => e.door === "ops-door" && e.reason === "foreign-issuer"
       )

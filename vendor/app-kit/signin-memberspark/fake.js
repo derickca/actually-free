@@ -174,10 +174,10 @@ export async function fakeMemberSpark(options = {}) {
       body: "logout_token=" + encodeURIComponent(token),
     });
   }
-  async function sendEvent(url, { clientId, kind, sub, organization_id, subs, key_id }) {
+  async function sendEvent(url, { clientId, kind, sub, organization_id, subs, key_id, change, group_id }) {
     const token = await signJwt({
       iss: issuer, aud: clientId, iat: nowSec(), exp: nowSec() + 120,
-      jti: randomText(16), sub, organization_id, subs, key_id,
+      jti: randomText(16), sub, organization_id, subs, key_id, change, group_id,
       events: { [kind]: {} },
     }, "event+jwt");
     sentTo.push({ kind, url, token });
@@ -186,6 +186,19 @@ export async function fakeMemberSpark(options = {}) {
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: "event_token=" + encodeURIComponent(token),
     });
+  }
+
+  // app-kit #8: the token the FedCM road hands back, in the
+  // centre's shape: ten minutes from iat, the ask's nonce echoed.
+  // life lets a test mint the wrong lifetime.
+  async function mintFedcmToken({ clientId, sub, nonce, life = 600 }) {
+    const account = accounts.get(sub);
+    return signJwt({
+      iss: tokenIssuer, aud: clientId, sub, sid: (account && account.sid) || "fake-session-1",
+      name: account && account.name, email: account && account.email,
+      nonce, auth_time: nowSec(), shared_device: !!(account && account.sharedDevice === true),
+      iat: nowSec(), exp: nowSec() + life,
+    }, "JWT");
   }
 
   function json(body, status = 200) {
@@ -266,6 +279,7 @@ export async function fakeMemberSpark(options = {}) {
         challenge: url.searchParams.get("code_challenge"),
         clientId: url.searchParams.get("client_id"),
         redirectUri: client.redirectUri,
+        maxAge: url.searchParams.get("max_age"),
       });
       const back = new URL(client.redirectUri);
       back.search = new URLSearchParams({
@@ -282,12 +296,17 @@ export async function fakeMemberSpark(options = {}) {
       const verifierHash = b64urlEncode(await sha256(body.get("code_verifier") || ""));
       if (verifierHash !== flow.challenge) return json({ error: "invalid_grant" }, 400);
       const account = accounts.get(flow.sub);
+      // app-kit #8: the person's last proof at the centre stands as
+      // authTime when a test seeds one; max_age=0 asks for a new
+      // proof, which the fake gives at once. emailVerified and
+      // sharedDevice are the token's claims as a test seeds them.
+      if (flow.maxAge === "0" || account.authTime == null) account.authTime = nowSec();
       const claims = {
-        iss: tokenIssuer, aud: flow.clientId, sub: flow.sub, sid: "fake-session-1",
-        email: account.email, email_verified: true, name: account.name,
+        iss: tokenIssuer, aud: flow.clientId, sub: flow.sub, sid: account.sid || "fake-session-1",
+        email: account.email, email_verified: account.emailVerified !== false, name: account.name,
         initials: deriveInitials(account.name), initials_combo: comboOf(account),
-        nonce: flow.nonce, auth_time: nowSec(), ms_method: "passkey",
-        shared_device: false, iat: nowSec(), exp: nowSec() + 300,
+        nonce: flow.nonce, auth_time: account.authTime, ms_method: "passkey",
+        shared_device: account.sharedDevice === true, iat: nowSec(), exp: nowSec() + 300,
       };
       // The Ops standing (#812), minted as the service mints
       // it: the word "all" or the list of named product ids,
@@ -296,7 +315,7 @@ export async function fakeMemberSpark(options = {}) {
       // invented here.
       if (account.ops) claims.ops = account.ops;
       const idToken = await signJwt(claims, "JWT");
-      return json({ id_token: idToken, token_type: "Bearer", expires_in: 300 });
+      return json({ id_token: idToken, access_token: randomText(32), token_type: "Bearer", expires_in: 300 });
     }
 
     if (path === "/oauth2/logout") return new Response("signed out (fake)", { status: 200 });
@@ -392,7 +411,8 @@ export async function fakeMemberSpark(options = {}) {
       }
       if (rest === "/changes") return json({ changes: [], cursor: String(Date.now()) });
       if (rest === "/deleted-accounts") {
-        return json({ accounts: [...accounts.values()].filter((a) => a.deleted).map((a) => a.sub) });
+        // The centre's shape (#1770): { accounts: [{ sub, deleted_at }] }.
+        return json({ accounts: [...accounts.values()].filter((a) => a.deleted).map((a) => ({ sub: a.sub, deleted_at: a.deleted_at || null })) });
       }
       if (rest === "/ai-keys/check" && request.method === "POST") {
         const { key } = await request.json();
@@ -417,5 +437,5 @@ export async function fakeMemberSpark(options = {}) {
     return new Response("not found (fake)", { status: 404 });
   }
 
-  return { issuer, fetch: handle, seedClient, seedAccount, seedOrganization, seedSilent, mintAiKey, sendLogout, sendEvent, sentTo, accounts, orgs, memberships, aiKeys };
+  return { issuer, fetch: handle, mintFedcmToken, seedClient, seedAccount, seedOrganization, seedSilent, mintAiKey, sendLogout, sendEvent, sentTo, accounts, orgs, memberships, aiKeys };
 }

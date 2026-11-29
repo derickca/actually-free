@@ -57,6 +57,11 @@ Build Tests run on a change, before the push, and they gate the push.
   reporter seats finishes through, read back through
   test_standing. Real MemberSpark and the live site are
   never touched.
+- The app-kit pin: `node test_app_kit_pin.mjs` — it runs
+  app-kit's own pin checker (vendor/app-kit/signin-shared/
+  test-pin.mjs) against app-kit.pin.json, then on a scratch
+  copy it edits, extends and trims, proving an edit to the
+  vendored kit is caught (issue #58).
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the

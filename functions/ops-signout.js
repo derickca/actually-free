@@ -1,17 +1,20 @@
-// Sign-out (issue #32): end this product's session, then
-// send the browser to MemberSpark's own sign-out with the
-// session's sid as the hint, the kit's shape — no ID token
-// travels in the address. The landing is the kit's
-// signed-out address, which this product serves itself.
-// Sign-out is one of the two acts the test standard leaves
-// open to a test account (TA-7), so no gate stands here.
-import { ROUTES } from "./lib/memberspark-kit/memberspark.js";
+// Sign-out (issue #32), on app-kit's sign-out road since issue
+// #58. The Ops page's button posts here; the kit's road ends the
+// session (its store clears this product's cookie) and sends the
+// browser to MemberSpark's own sign-out with the session's sid
+// as the hint — no ID token travels in the address — landing on
+// the kit's signed-out address, which this product serves
+// itself. Anything but a POST gets the surface's 404 face.
+// Sign-out is one of the two acts the test standard leaves open
+// to a test account (TA-7), so no gate stands here; its answer
+// carries the read-only mark (TA-9).
+import { APP_ROUTES } from "../vendor/app-kit/signin-memberspark/handle.js";
+import { viaKit } from "./auth/memberspark/[[path]].js";
 import { recordFunctionError } from "./lib/ops-log.js";
 import { clearSessionCookieHeader } from "./lib/ops-session.js";
 import {
   doorConfigured,
   getSettings,
-  kitFor,
   notFoundResponse,
   sessionOf,
   standingOf,
@@ -40,17 +43,18 @@ async function serve(request, settings) {
   if (request.method !== "POST") {
     return notFoundResponse(settings, session, standing);
   }
-  const origin = new URL(request.url).origin;
-  const headers = {
-    location: doorConfigured(settings)
-      ? kitFor(settings, origin).signOutUrl(
-          session ? session.sid : null,
-          origin + ROUTES.signedOut
-        )
-      : "/",
-    "cache-control": "no-store",
-  };
-  headers["set-cookie"] = clearSessionCookieHeader();
-  if (standing === "test") headers["x-viewer"] = "read-only";
-  return new Response(null, { status: 303, headers });
+  let answer;
+  if (doorConfigured(settings)) {
+    const road = new URL(APP_ROUTES.signOut, request.url);
+    answer = await viaKit(settings, new Request(road, request));
+  } else {
+    answer = new Response(null, {
+      status: 303,
+      headers: { location: "/", "set-cookie": clearSessionCookieHeader() },
+    });
+  }
+  const headers = new Headers(answer.headers);
+  headers.set("cache-control", "no-store");
+  if (standing === "test") headers.set("x-viewer", "read-only");
+  return new Response(answer.body, { status: answer.status, headers });
 }

@@ -1,25 +1,34 @@
-// The Ops surface's session (issue #32). The shape is the
-// certifiablemedia shop's owner-door session, carried over:
-// an HMAC-signed value under one cookie at Path=/ — the kit's
-// shape, because the page the session exists for stands at
-// /ops, outside the sign-in road's path, and a cookie kept
-// under that path would never reach it (the shop's #165).
-// The record carries the decision the sign-in made — the
-// Ops boolean the kit's hasOps judged — never the raw ops
-// claim, per the kit's rule: a product stores the decision,
-// never the claims. The test standing is not stored at all:
-// it is re-judged on every request from the TEST_ACCOUNT_SUBS
-// placement, the way the centre re-places it.
+// The Ops surface's session (issue #32, moved onto app-kit in
+// issue #58). The value is an HMAC-signed record under one
+// cookie at Path=/, because the page the session exists for
+// stands at /ops, outside the sign-in road's path (the shop's
+// #165). The record carries the decision the sign-in made — the
+// Ops boolean the kit's hasOps judged — never the raw ops claim:
+// a product stores the decision, never the claims. The test
+// standing is not stored at all: it is re-judged on every
+// request from the TEST_ACCOUNT_SUBS placement, the way the
+// centre re-places it.
 //
-// Lifetimes: ninety days for an Ops session (the session
-// standard's length, 7776000 seconds, carried by both the
-// record's exp and the cookie's Max-Age) and fifteen minutes
-// for a test-standing session (TA-17), never extended. A
-// shared-device sign-in (the token's shared_device word)
-// gets no Max-Age: the session ends when the browser closes.
+// app-kit's handle() runs the sign-in road and starts the
+// session; opsSessionStore below is the store it is handed (the
+// kit's store adapter, signin-shared/adapter-contract.js). The
+// store keeps the session in the signed cookie itself and
+// nowhere else — this site holds no database — so the value it
+// writes is the value the road wrote before the move, and every
+// session minted before it still reads. A stateless value
+// cannot be fetched by id, slid or ended from the server, so the
+// contract's server-side cases do not pass (the gap filed as
+// app-kit #43); sign-out ends a session by clearing
+// its cookie, as it always has.
+//
+// Lifetimes are the kit's: ninety days for a session (the
+// session standard's length, carried by both the record's exp
+// and the cookie's Max-Age), and for a shared-device sign-in the
+// kit's one hour, with no Max-Age so the cookie ends when the
+// browser closes. A test-standing session is cut to fifteen
+// minutes (TA-17) by the road's started hook, never extended.
 
 export const SESSION_COOKIE = "af-ops-session";
-export const SESSION_TTL_SECONDS = 90 * 24 * 60 * 60;
 export const TEST_SESSION_TTL_SECONDS = 15 * 60;
 
 function b64urlEncodeBytes(bytes) {
@@ -65,7 +74,7 @@ async function signValue(secret, payload) {
 // own expiry stands in the future. Anything else reads as
 // absent, in the open.
 async function readSignedValue(secret, value) {
-  if (!value || typeof value !== "string") return null;
+  if (!secret || !value || typeof value !== "string") return null;
   const dot = value.lastIndexOf(".");
   if (dot <= 0) return null;
   const body = value.slice(0, dot);
@@ -92,22 +101,8 @@ async function readSignedValue(secret, value) {
   if (!payload || typeof payload.exp !== "number" || payload.exp * 1000 <= Date.now()) {
     return null;
   }
+  if (!str(payload.sub) && !str(payload.account_id)) return null;
   return payload;
-}
-
-// The cookie attributes are one shape — HttpOnly, Secure,
-// SameSite=Lax at Path=/ — and a clear carries the same
-// attributes its set carried, so the two never disagree. A
-// null Max-Age omits the attribute: the browser keeps the
-// cookie only until it closes (a shared-device session).
-export function sessionCookieHeader(name, value, maxAgeSeconds) {
-  return (
-    name + "=" + value +
-    "; Path=/; HttpOnly; Secure; SameSite=Lax" +
-    (maxAgeSeconds === null || maxAgeSeconds === undefined
-      ? ""
-      : "; Max-Age=" + maxAgeSeconds)
-  );
 }
 
 export function clearSessionCookieHeader() {
@@ -153,64 +148,105 @@ export function parseTestAccountSubs(value) {
   );
 }
 
-// Mint the session cookie for a completed sign-in. standing
-// is "test" or "ops" as judged at the callback, and
-// opsAdmitted is the decision the caller judged from the
-// kit's identity (identity.hasOps for this product) — the
-// session stores the decision, never the claim. Returns the
-// Set-Cookie header value.
-export async function mintSessionCookie(secret, identity, standing, opsAdmitted) {
-  const ttl =
-    standing === "test" ? TEST_SESSION_TTL_SECONDS : SESSION_TTL_SECONDS;
-  const session = {
-    sub: identity.sub ? String(identity.sub) : null,
-    email: identity.email ? String(identity.email) : null,
-    name: identity.name ? String(identity.name) : null,
-    // The person's initials and their picked combo, as the
-    // centre worked them out and the token carried them: the
-    // Ops page renders the person's own mark from them, and
-    // never works letters out from a name itself. Absent
-    // where a token carries none.
-    ...(typeof identity.initials === "string" && identity.initials
-      ? { initials: identity.initials }
-      : {}),
-    ...(typeof identity.initials_combo === "string" && identity.initials_combo
-      ? { initials_combo: identity.initials_combo }
-      : {}),
-    sid: identity.sid ? String(identity.sid) : null,
-    // The decision, never the claim (the kit's rule).
-    opsAdmitted: opsAdmitted === true,
-    exp: Math.floor(Date.now() / 1000) + ttl,
+const str = (value) => (typeof value === "string" && value ? value : null);
+
+// The signed payload for a kit session record: the fields the
+// road wrote before the move, plus the kit's own record fields
+// so a session reads back whole. The ops claim never rides.
+function payloadOf(record) {
+  const payload = {
+    id: record.id,
+    account_id: record.account_id,
+    sub: str(record.sub),
+    email: str(record.email),
+    name: str(record.name),
+    ...(str(record.initials) ? { initials: record.initials } : {}),
+    ...(str(record.initials_combo) ? { initials_combo: record.initials_combo } : {}),
+    sid: str(record.sid),
+    opsAdmitted: record.opsAdmitted === true,
+    exp: record.expires_at,
+    method: record.method,
+    shared: record.shared === true,
+    created_at: record.created_at,
+    fresh_at: record.fresh_at ?? null,
   };
-  const value = await signValue(secret, session);
-  return sessionCookieHeader(
-    SESSION_COOKIE,
-    value,
-    identity.shared_device ? null : ttl
-  );
+  return payload;
 }
 
-// Read the session a request carries. Every value presented
-// under the cookie's name is tried until one verifies (the
-// shop's #165 shape): a browser may present a stale value
-// ahead of the standing one, and the first may be one the
-// door no longer believes while the second stands.
+// The kit record a payload stands for. A payload minted before
+// the move carries no method, shared or created_at: it was a
+// page sign-in, not shared, and its start is not known.
+function recordOf(key, p) {
+  return {
+    id: str(p.id) || key,
+    account_id: str(p.account_id) || p.sub,
+    sub: str(p.sub),
+    sid: str(p.sid),
+    method: str(p.method) || "page",
+    shared: p.shared === true,
+    created_at: Number.isInteger(p.created_at) ? p.created_at : null,
+    last_seen_at: Number.isInteger(p.created_at) ? p.created_at : null,
+    expires_at: p.exp,
+    fresh_at: Number.isInteger(p.fresh_at) ? p.fresh_at : null,
+    acting_token: null,
+    ops: null,
+    opsAdmitted: p.opsAdmitted === true,
+    name: str(p.name),
+    email: str(p.email),
+    initials: str(p.initials),
+    initials_combo: str(p.initials_combo),
+  };
+}
+
+// The store handle() is handed. Its key is the signed cookie
+// value itself; there is nothing server-side to create, slide
+// or end.
+export function opsSessionStore(secret) {
+  return {
+    // Every value presented under the cookie's name is tried
+    // until one verifies (the shop's #165 shape): a browser may
+    // present a stale value ahead of the standing one.
+    async readCookie(request) {
+      for (const [name, raw] of readCookies(request)) {
+        if (name !== SESSION_COOKIE) continue;
+        if (await readSignedValue(secret, raw)) return raw;
+      }
+      return null;
+    },
+    async cookieLines(record, now) {
+      if (!record) return [clearSessionCookieHeader()];
+      const value = await signValue(secret, payloadOf(record));
+      const base = SESSION_COOKIE + "=" + value + "; Path=/; HttpOnly; Secure; SameSite=Lax";
+      return [record.shared ? base : base + "; Max-Age=" + Math.max(0, record.expires_at - now)];
+    },
+    async get(key) {
+      const payload = await readSignedValue(secret, key);
+      return payload ? recordOf(key, payload) : null;
+    },
+    async create() {},
+    async touch() {},
+    async end() { return 0; },
+    async endBySid() { return 0; },
+    async endBySub() { return 0; },
+    async endAllForAccount() { return 0; },
+  };
+}
+
+// The session a request carries, in the shape the Ops roads
+// read, or null.
 export async function sessionFromRequest(secret, request) {
   if (!secret) return null;
-  for (const [name, raw] of readCookies(request)) {
-    if (name !== SESSION_COOKIE) continue;
-    const session = await readSignedValue(secret, raw);
-    if (!session || !session.sub) continue;
-    return {
-      sub: session.sub,
-      email: typeof session.email === "string" ? session.email : null,
-      name: typeof session.name === "string" ? session.name : null,
-      initials: typeof session.initials === "string" ? session.initials : null,
-      initialsCombo:
-        typeof session.initials_combo === "string" ? session.initials_combo : null,
-      sid: typeof session.sid === "string" ? session.sid : null,
-      opsAdmitted: session.opsAdmitted === true,
-    };
-  }
-  return null;
+  const store = opsSessionStore(secret);
+  const key = await store.readCookie(request);
+  const record = key ? await store.get(key) : null;
+  if (!record || !record.sub) return null;
+  return {
+    sub: record.sub,
+    email: record.email,
+    name: record.name,
+    initials: record.initials,
+    initialsCombo: record.initials_combo,
+    sid: record.sid,
+    opsAdmitted: record.opsAdmitted,
+  };
 }

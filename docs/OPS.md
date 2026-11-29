@@ -82,9 +82,13 @@ this product's shape: an app with no sign-in of its own still
 carries an Ops surface, at /ops, and MemberSpark provides the
 sign-in for it. The surface stands in this repo (actually-free
 #32): /ops is served by a Pages Function, never as a published
-static page. Sign-in runs on the pinned MemberSpark kit
-(functions/lib/memberspark-kit/, pin recorded in
-docs/memberspark-kit/PINNED.json). Admission is the Ops role as
+static page. Sign-in runs on app-kit's `handle()` (issue #58):
+the kits are copied unedited into vendor/app-kit/ at the commit
+app-kit.pin.json records, and `node test_app_kit_pin.mjs` fails
+on any edit to the copy. The Ops session stays in this product's
+own signed cookie, handed to the kit as its session store, so no
+database stands behind it; the kit's back-channel logout and
+events roads stay off for that reason. Admission is the Ops role as
 the verified token carries it — the kit's hasOps judged for this
 product at sign-in, the decision stored in the session, never the
 claim — and the Login Review's test account is admitted

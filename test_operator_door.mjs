@@ -493,14 +493,51 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
     assertion: mintAssertion({ q: "adoption" }),
   });
   const a = adoption.json.answer;
+  // The contract allows the words on accounts_standing alone;
+  // the window fields are counts, and this product keeps none,
+  // so they are left out (issue #59).
   check(
-    "adoption: no accounts of its own — the markers stand, never zeros, never omitted",
+    "adoption: no accounts of its own — the marker on accounts_standing, no window counts",
     a.accounts_standing === "not applicable" &&
-      a.new_day === "not applicable" && a.new_week === "not applicable" &&
-      a.new_month === "not applicable" && a.active_day === "not applicable" &&
-      a.active_week === "not applicable" && a.active_month === "not applicable" &&
-      !("active_figure" in a) && typeof a.judged_at === "string",
+      Object.keys(a).sort().join(",") === "accounts_standing,judged_at" &&
+      typeof a.judged_at === "string",
     adoption.text
+  );
+}
+
+// ---------- the answers go out through app-kit's services checks (#58) ----------
+{
+  const { init } = await import(
+    pathToFileURL(join(ROOT, "vendor/app-kit/services/index.js"))
+  );
+  const svc = init({ product: PRODUCT, stats: { key: "door-suite-key" } });
+  const standing = await import(
+    pathToFileURL(join(ROOT, "functions/lib/operator-standing.js"))
+  );
+  const now = new Date();
+  let refused = null;
+  try {
+    svc.stats.report(standing.buildAdoptionAnswer(now));
+    svc.problems.report(
+      standing.buildErrorsAnswer([{ at: now.toISOString(), signature: "ops_page_failure" }], now)
+    );
+    svc.release.answer(
+      standing.buildTestStandingAnswer(
+        [{ group: "Build Tests", run_id: "r1", phase: "finish", result: "pass", finished_at: now.toISOString() }],
+        now
+      ).groups
+    );
+  } catch (err) {
+    refused = err.message;
+  }
+  check("adoption, errors and test_standing each pass app-kit's shape checks", refused === null, refused);
+  const door = readFileSync(join(ROOT, "functions/operator/door.js"), "utf8");
+  check(
+    "the door sends each standing answer through app-kit's services checks",
+    door.includes("vendor/app-kit/services/index.js") &&
+      /stats\.report\(/.test(door) &&
+      /problems\.report\(/.test(door) &&
+      /release\.answer\(/.test(door)
   );
 }
 
