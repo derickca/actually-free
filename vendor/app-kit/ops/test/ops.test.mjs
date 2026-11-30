@@ -4,9 +4,9 @@
 // served JWKS; nothing skips the signature. Invented people only.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createOps, ADMISSION, d1ActsStore } from "../ops.js";
+import { createOps, ADMISSION, d1ActsStore, refusal, cacheKeyStore } from "../ops.js";
 import { OPS_MIGRATIONS } from "./migrations.mjs";
-import { d1 } from "../../signin-shared/test/d1-stand-in.mjs";
+import { d1 } from "./d1-stand-in.mjs";
 
 const ISSUER = "https://centre.example.test";
 const PRODUCT = "grabaspot";
@@ -50,13 +50,13 @@ const sec = () => Math.floor(clock / 1000);
 // The three shapes the contract names, for one call.
 function claimsFor({ shape = "owner", q, jti, subject, ...extra }) {
   const base = { iss: ISSUER, aud: PRODUCT, jti, q, subject, iat: sec(), exp: sec() + 60 };
-  if (shape === "owner") return { ...base, sub: "admin-1", sid: "sess-1", ...extra };
+  if (shape === "owner") return { ...base, sub: "admin-1", sid: "sess-1", ops: "all", ...extra };
   if (shape === "system") return { ...base, sub: "system", sid: null, ...extra };
   if (shape === "machinery") return { ...base, sub: "machinery:machinery-acts", scope: [PRODUCT], ...extra };
   throw new Error(shape);
 }
 
-async function setup({ hooks: more = {}, store } = {}) {
+async function setup({ hooks: more = {}, store, env = ENV } = {}) {
   const c = await centre();
   const ops = createOps({ fetch: c.fetch, now });
   const audit = [];
@@ -76,21 +76,21 @@ async function setup({ hooks: more = {}, store } = {}) {
     suspend: async (call) => { calls.push(call); return { state: "outstanding", detail: "no suspension of our own" }; },
     ...more,
   };
-  const door = async ({ body, claims, sign = true, key = DOOR_KEY, raw }) => {
+  const door = async ({ body, claims, sign = true, key = DOOR_KEY, raw, via = ops }) => {
     const assertion = sign ? await c.key.sign(claims) : body.assertion;
     const payload = raw ?? JSON.stringify({ ...body, ...(sign ? { assertion } : {}) });
     const req = new Request("https://grabaspot.test/operator/door", {
       method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" }, body: payload,
     });
-    const res = await ops.handle(req, ENV, hooks);
+    const res = await via.handle(req, env, hooks);
     return { status: res.status, body: await res.json() };
   };
   const ask = (question, subject, extra = {}, shape, claimExtra = {}) => {
     const lookup_id = crypto.randomUUID();
     return door({ body: { lookup_id, question, subject, ...extra }, claims: claimsFor({ shape, q: question, jti: lookup_id, subject, ...claimExtra }) });
   };
-  const fire = (act, subject, extra = {}, shape, { act_id = crypto.randomUUID(), ...claimExtra } = {}) =>
-    door({ body: { act_id, act, subject, ...extra }, claims: claimsFor({ shape, q: "act:" + act, jti: act_id, subject, ...claimExtra }) });
+  const fire = (act, subject, extra = {}, shape, { act_id = crypto.randomUUID(), via, ...claimExtra } = {}) =>
+    door({ via, body: { act_id, act, subject, ...extra }, claims: claimsFor({ shape, q: "act:" + act, jti: act_id, subject, ...claimExtra }) });
   return { c, ops, audit, calls, hooks, acts, door, ask, fire };
 }
 
@@ -104,7 +104,11 @@ async function migrated() {
 
 const CONTRACT = {
   questions: {
-    owner: ["standing", "entries", "public", "orgs", "order", "order_queue", "listing", "orders_by_address", "listings_by_address", "listings_by_org", "listings_by_title", "explain_finding"],
+    // The owner's live Admin session is the default caller for every
+    // question; the per-product standing questions add the centre as
+    // itself, they do not take the owner off them (app-kit #107).
+    owner: ["standing", "entries", "public", "orgs", "order", "order_queue", "listing", "orders_by_address", "listings_by_address", "listings_by_org", "listings_by_title", "explain_finding",
+      "errors", "audit", "backups", "test_standing", "adoption", "test_account_signins"],
     system: ["group_roster", "group_picking", "group_standing", "errors", "audit", "backups", "test_standing", "adoption", "test_account_signins"],
   },
   acts: {
@@ -138,7 +142,7 @@ for (const kind of ["questions", "acts"]) {
       test(`${kind} ${name} under the ${shape} shape is ${admitted ? "admitted" : "refused"}`, async () => {
         const answer = kind === "acts" ? async () => ({ state: "confirmed" }) : async () => ({});
         const t = await setup({ hooks: { [name === "audit" ? "auditStanding" : name]: answer } });
-        const r = kind === "acts" ? await t.fire(name, TEST_PERSON, FIELDS[name], shape) : await t.ask(name, "subj-1", FIELDS[name], shape);
+        const r = kind === "acts" ? await t.fire(name, TEST_PERSON, FIELDS[name], shape) : await t.ask(name, ADMISSION.questions[name].standing ? PRODUCT : "subj-1", FIELDS[name], shape);
         if (admitted) {
           assert.equal(r.status, 200, JSON.stringify(r.body));
           assert.equal(t.audit.length, 1);
@@ -169,6 +173,238 @@ test("a door with no OPERATOR_DOOR_KEY set never opens", async () => {
   const ops = createOps({ fetch: c.fetch, now });
   const res = await ops.handle(new Request("https://x.test/door", { method: "POST", headers: { authorization: "Bearer " }, body: "{}" }), { ...ENV, OPERATOR_DOOR_KEY: "" }, {});
   assert.equal(res.status, 401);
+});
+
+// app-kit #115: hooks.refused hears every refusal the door answers,
+// before it is answered, with the call as far as it was read.
+test("hooks.refused hears each refusal the kit answers, with the call as far as it was read (app-kit #115)", async () => {
+  const heard = [];
+  const t = await setup({ hooks: { refused: async (r) => { heard.push(r); } } });
+  const lookup_id = crypto.randomUUID();
+  await t.door({ key: "not-the-key", body: { lookup_id, question: "standing", subject: "acct-1" }, claims: claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }) });
+  assert.deepEqual(heard.at(-1), { status: 401, error: "refused", reason: "credential" });
+  await t.ask("standing", "acct-1", {}, "owner", { ops: undefined });
+  assert.deepEqual(heard.at(-1), { status: 401, error: "refused", reason: "ops", kind: "question", name: "standing", q: "standing", id: heard.at(-1).id, subject: "acct-1" });
+  await t.ask("explain_finding", "audit:x", { explanation: "x" }, "system");
+  assert.equal(heard.at(-1).status, 403);
+  assert.equal(heard.at(-1).reason, "shape not admitted");
+  await t.fire("erase", "acct-1", { basis: "a whim" }, "owner");
+  assert.deepEqual([heard.at(-1).status, heard.at(-1).error, heard.at(-1).reason, heard.at(-1).q], [400, "bad_request", "basis", "act:erase"]);
+  assert.equal(heard.length, 4);
+  assert.equal((await t.ask("standing", "acct-1")).status, 200);
+  assert.equal(heard.length, 4, "an answer is not a refusal");
+  assert.equal(JSON.stringify(heard).includes("assertion"), false, "the assertion is never handed on");
+});
+
+test("hooks.refused hears a product's own refusal too, and a throw in it changes no answer (app-kit #115)", async () => {
+  const heard = [];
+  const t = await setup({ hooks: { listing: async () => refusal(404, { error: "not_found", reason: "subject" }), refused: async (r) => { heard.push(r); throw new Error("log down"); } } });
+  const r = await t.ask("listing", "listing-9");
+  assert.equal(r.status, 404);
+  assert.deepEqual(r.body, { error: "not_found", reason: "subject" });
+  assert.equal(heard[0].status, 404);
+  assert.equal(heard[0].name, "listing");
+});
+
+// app-kit #114: the centre asks order_queue with subject null in the
+// body and the question's name as the assertion's subject
+// (service/src/actions.js viewCall).
+const nullSubject = (t, question, claimSubject) => {
+  const lookup_id = crypto.randomUUID();
+  return t.door({ body: { lookup_id, question, subject: null }, claims: claimsFor({ q: question, jti: lookup_id, subject: claimSubject }) });
+};
+
+test("order_queue with subject null, its assertion naming order_queue, is answered as the centre sends it (app-kit #114)", async () => {
+  const seen = [];
+  const t = await setup({ hooks: { order_queue: async (call) => { seen.push(call); return { orders: [] }; } } });
+  const r = await nullSubject(t, "order_queue", "order_queue");
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(r.body.answer, { orders: [] });
+  assert.equal(seen[0].subject, "order_queue");
+  assert.equal(t.audit[0].subject, "order_queue");
+});
+
+test("a null subject is refused when the assertion names another subject, or on any other question (app-kit #114)", async () => {
+  const t = await setup({ hooks: { order_queue: async () => ({ orders: [] }), listing: async () => ({}) } });
+  assert.equal((await nullSubject(t, "order_queue", "acct-1")).status, 401);
+  const other = await nullSubject(t, "listing", "listing");
+  assert.equal(other.status, 400);
+  assert.deepEqual(other.body, { error: "bad_request" });
+  assert.equal(t.audit.length, 0);
+});
+
+// app-kit #113: the catalogue's closed words are checked before any
+// assertion work, and hooks.refuse(call) judges the product's own rules
+// after the assertion and before the audit line.
+test("a call outside the catalogue's closed words is refused 400 before any assertion work or audit line (app-kit #113)", async () => {
+  const cases = [
+    ["act", "erase", "acct-1", { basis: "a whim" }, "basis"],
+    ["act", "merge", "acct-1", { survivor: "acct-2", basis: "vibes" }, "basis"],
+    ["question", "explain_finding", "audit:x", { explanation: "   " }, "explanation"],
+    ["question", "errors", "msub-person", {}, "subject"],
+    ["question", "test_account_signins", "fundingspark", {}, "subject"],
+    ["question", "audit", PRODUCT, { window: "week" }, "window"],
+  ];
+  for (const [kind, name, subject, fields, reason] of cases) {
+    const t = await setup({ hooks: { merge: async () => ({ state: "confirmed" }) } });
+    const shape = ADMISSION.questions[name]?.standing ? "system" : "owner";
+    const r = kind === "act" ? await t.fire(name, subject, fields, shape) : await t.ask(name, subject, fields, shape);
+    assert.equal(r.status, 400, name);
+    assert.deepEqual(r.body, { error: "bad_request", reason }, name);
+    assert.equal(t.c.reads.jwks, 0, name + ": no assertion work");
+    assert.equal(t.audit.length, 0, name);
+  }
+});
+
+test("the catalogue's own words pass: both erase and both merge bases, an audit window of day or hour (app-kit #113)", async () => {
+  const t = await setup({ hooks: { merge: async () => ({ state: "confirmed" }) } });
+  for (const basis of ["own request", "owner decision"]) assert.equal((await t.fire("erase", "acct-1", { basis }, "owner")).status, 200, basis);
+  for (const basis of ["same address", "operator basis"]) assert.equal((await t.fire("merge", "acct-1", { survivor: "acct-2", basis }, "owner")).status, 200, basis);
+  for (const window of ["day", "hour"]) assert.equal((await t.ask("audit", PRODUCT, { window }, "system")).status, 200, window);
+});
+
+test("hooks.refuse judges the call after the assertion and before the audit line; a refusal writes nothing and runs nothing (app-kit #113)", async () => {
+  const seen = [];
+  const t = await setup({ hooks: { refuse: async (call) => { seen.push(call); return call.fields.text.length > 20 ? refusal(400, { error: "bad_request", reason: "text" }) : null; } } });
+  const long = await t.fire("note", "acct-1", { text: "x".repeat(21) }, "owner");
+  assert.equal(long.status, 400);
+  assert.deepEqual(long.body, { error: "bad_request", reason: "text" });
+  assert.equal(t.audit.length, 0);
+  assert.equal(t.calls.length, 0);
+  assert.equal(seen[0].actor, "admin-1");
+  assert.equal(seen[0].road, "admin");
+  assert.equal(seen[0].name, "note");
+  assert.equal((await t.fire("note", "acct-1", { text: "short" }, "owner")).status, 200);
+  assert.equal(t.audit.length, 1);
+});
+
+test("hooks.refuse may throw its refusal; anything but a refusal or nothing is a product fault, with no audit line (app-kit #113)", async () => {
+  const thrown = await setup({ hooks: { refuse: async () => { throw refusal(404, { reason: "subject" }); } } });
+  const r = await thrown.ask("standing", "acct-1");
+  assert.equal(r.status, 404);
+  assert.deepEqual(r.body, { error: "refused", reason: "subject" });
+  assert.equal(thrown.audit.length, 0);
+  const odd = await setup({ hooks: { refuse: async () => ({ status: 404 }) } });
+  const o = await odd.ask("standing", "acct-1");
+  assert.equal(o.status, 500);
+  assert.deepEqual(o.body, { error: "bad_answer" });
+  assert.equal(odd.audit.length, 0);
+});
+
+test("an assertion that fails is refused 401 before hooks.refuse is asked (app-kit #113)", async () => {
+  let asked = 0;
+  const t = await setup({ hooks: { refuse: async () => { asked++; return null; } } });
+  assert.equal((await t.ask("standing", "acct-1", {}, "owner", { ops: undefined })).status, 401);
+  assert.equal(asked, 0);
+});
+
+// app-kit #112: a hook that cannot answer refuses through refusal(),
+// returned or thrown, after the audit line, in the contract's shape.
+test("a question hook returning a refusal answers its status and body, after its audit line (app-kit #112)", async () => {
+  const t = await setup({ hooks: { auditStanding: async () => refusal(503, { reason: "unavailable" }) } });
+  const r = await t.ask("audit", PRODUCT, {}, "system");
+  assert.equal(r.status, 503);
+  assert.deepEqual(r.body, { error: "refused", reason: "unavailable" });
+  assert.equal(t.audit.length, 1, "the call is written before the hook refuses");
+});
+
+test("a question hook throwing a refusal answers it too (app-kit #112)", async () => {
+  const t = await setup({ hooks: { listing: async () => { throw refusal(404, { error: "not_found", reason: "subject" }); } } });
+  const r = await t.ask("listing", "listing-9");
+  assert.equal(r.status, 404);
+  assert.deepEqual(r.body, { error: "not_found", reason: "subject" });
+  assert.equal(t.audit.length, 1);
+});
+
+test("an act hook's refusal is answered, stores nothing, and a retry runs again (app-kit #112)", async () => {
+  let runs = 0;
+  for (const road of ["return", "throw"]) {
+    const t = await setup({ hooks: { erase: async () => { runs++; const r = refusal(404, { reason: "No account here stands under that id." }); if (road === "throw") throw r; return r; } } });
+    const act_id = "act-" + crypto.randomUUID();
+    const first = await t.fire("erase", "acct-9", { basis: "own request" }, "owner", { act_id });
+    assert.equal(first.status, 404, road);
+    assert.deepEqual(first.body, { error: "refused", reason: "No account here stands under that id." });
+    assert.equal(await t.acts.get(act_id), null);
+    assert.equal((await t.fire("erase", "acct-9", { basis: "own request" }, "owner", { act_id })).status, 404);
+  }
+  assert.equal(runs, 4);
+});
+
+test("refusal() takes only a 4xx or 5xx status the kit does not own, and a word for error (app-kit #112)", () => {
+  for (const status of [200, 302, 401, 600, 404.5, "404"]) assert.throws(() => refusal(status), TypeError, String(status));
+  assert.throws(() => refusal(404, { error: "" }), TypeError);
+  assert.throws(() => refusal(404, { reason: 7 }), TypeError);
+  refusal(400); refusal(409, { reason: "x" }); refusal(503);
+});
+
+test("a plain object shaped like a refusal is an answer, not a refusal (app-kit #112)", async () => {
+  const t = await setup({ hooks: { listing: async () => ({ refuse: { status: 404 } }) } });
+  const r = await t.ask("listing", "listing-9");
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.answer, { refuse: { status: 404 } });
+});
+
+// app-kit #104: an owner session is admitted only when its Ops claim
+// covers this product, as signin-memberspark's opsCovers judges it: the
+// word "all", or a list naming the product. The centre mints the claim
+// on the assertion from the person's ops grants (MemberSpark #1325).
+test("an owner session whose ops claim does not cover this product is refused 401 before the audit line (app-kit #104)", async () => {
+  for (const ops of [undefined, null, ["fundingspark"], PRODUCT, "ALL", [PRODUCT, 7], {}]) {
+    const t = await setup();
+    const r = await t.ask("standing", "acct-1", {}, "owner", { ops });
+    assert.equal(r.status, 401, JSON.stringify(ops));
+    assert.deepEqual(r.body, { error: "refused", reason: "ops" });
+    assert.equal(t.audit.length, 0);
+    assert.equal(t.calls.length, 0);
+    const act = await t.fire("note", "acct-1", { text: "x" }, "owner", { ops });
+    assert.equal(act.status, 401);
+    assert.equal(t.audit.length, 0);
+  }
+});
+
+test("an owner session whose ops claim is all, or lists this product, is admitted (app-kit #104)", async () => {
+  for (const ops of ["all", [PRODUCT], ["fundingspark", PRODUCT]]) {
+    const t = await setup();
+    assert.equal((await t.ask("standing", "acct-1", {}, "owner", { ops })).status, 200, JSON.stringify(ops));
+  }
+});
+
+test("the centre as itself and the machinery proof carry no ops claim, and are not judged on one (app-kit #104)", async () => {
+  const t = await setup();
+  assert.equal((await t.ask("group_roster", "acct-1", { org: "o", group: "g" }, "system")).status, 200);
+  assert.equal((await t.fire("note", TEST_PERSON, { text: "m" }, "machinery")).status, 200);
+});
+
+// app-kit #103: mail-service, Feedback and GrabASpot hold only the
+// SHA-256 hex of the door credential, OPERATOR_DOOR_CREDENTIAL_HASH.
+const sha256Hex = async (v) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+test("a door holding only the credential's SHA-256 hex opens to the credential, and to nothing else (app-kit #103)", async () => {
+  const hash = await sha256Hex(DOOR_KEY);
+  for (const held of [hash, hash.toUpperCase()]) {
+    const t = await setup({ env: { MEMBERSPARK_ISSUER: ISSUER, PRODUCT_ID: PRODUCT, OPERATOR_DOOR_CREDENTIAL_HASH: held } });
+    const ok = await t.ask("standing", "acct-1");
+    assert.equal(ok.status, 200, JSON.stringify(ok.body));
+    const lookup_id = crypto.randomUUID();
+    const wrong = await t.door({ key: "not-the-key", body: { lookup_id, question: "standing", subject: "acct-1" }, claims: claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }) });
+    assert.equal(wrong.status, 401);
+    const asHash = await t.door({ key: hash, body: { lookup_id, question: "standing", subject: "acct-1" }, claims: claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }) });
+    assert.equal(asHash.status, 401, "the hash itself is not the credential");
+  }
+});
+
+test("a door credential hash that is not 64 hex characters never opens the door (app-kit #103)", async () => {
+  for (const held of ["", "abc", (await sha256Hex(DOOR_KEY)).slice(1) + "z"]) {
+    const t = await setup({ env: { MEMBERSPARK_ISSUER: ISSUER, PRODUCT_ID: PRODUCT, OPERATOR_DOOR_CREDENTIAL_HASH: held } });
+    assert.equal((await t.ask("standing", "acct-1")).status, 401, held);
+  }
+});
+
+test("a door holding the plain credential and its hash needs the bearer to match both (app-kit #103)", async () => {
+  const t = await setup({ env: { ...ENV, OPERATOR_DOOR_CREDENTIAL_HASH: await sha256Hex("another-key") } });
+  assert.equal((await t.ask("standing", "acct-1")).status, 401);
+  const both = await setup({ env: { ...ENV, OPERATOR_DOOR_CREDENTIAL_HASH: await sha256Hex(DOOR_KEY) } });
+  assert.equal((await both.ask("standing", "acct-1")).status, 200);
 });
 
 test("an owner session question answers in the standing envelope after its audit line", async () => {
@@ -214,6 +450,71 @@ test("an unknown kid re-reads the key set at most once a minute (#1153)", async 
   clock += 61_000;
   assert.equal((await forged()).status, 200);
   assert.equal(t.c.reads.jwks, 3);
+});
+
+// A key store the isolates share (app-kit #117): a fresh isolate reads
+// the set from it, not from the origin; an unknown kid's look-again
+// goes past it to the origin and puts what it read.
+function sharedStore() {
+  const held = new Map();
+  const log = { gets: 0, puts: 0 };
+  return { log, held, get: async (issuer) => { log.gets++; return held.get(issuer) ?? null; }, put: async (issuer, set) => { log.puts++; held.set(issuer, structuredClone(set)); } };
+}
+
+test("isolates sharing a keyStore read the origin's key set once between them (#117)", async () => {
+  const t = await setup();
+  const keyStore = sharedStore();
+  const ask = (via) => { const lookup_id = crypto.randomUUID(); return t.door({ via, body: { lookup_id, question: "standing", subject: "acct-1" }, claims: claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }) }); };
+  for (let i = 0; i < 3; i++) assert.equal((await ask(createOps({ fetch: t.c.fetch, now, keyStore }))).status, 200);
+  assert.equal(t.c.reads.discovery, 1);
+  assert.equal(t.c.reads.jwks, 1);
+  assert.equal(keyStore.log.puts, 1);
+  assert.deepEqual(keyStore.held.get(ISSUER).keys, t.c.served.keys);
+});
+
+test("a shared set an hour old is read again from the origin (#117)", async () => {
+  const t = await setup();
+  const keyStore = sharedStore();
+  keyStore.held.set(ISSUER, { keys: t.c.served.keys, at: clock - 60 * 60_000 });
+  const lookup_id = crypto.randomUUID();
+  const r = await t.door({ via: createOps({ fetch: t.c.fetch, now, keyStore }), body: { lookup_id, question: "standing", subject: "acct-1" }, claims: claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }) });
+  assert.equal(r.status, 200);
+  assert.equal(t.c.reads.jwks, 1);
+  assert.equal(keyStore.held.get(ISSUER).at, clock);
+});
+
+test("an unknown kid's look-again goes past the shared store to the origin, and puts the new set (#117)", async () => {
+  const t = await setup();
+  const keyStore = sharedStore();
+  const rotated = await signer("k2");
+  keyStore.held.set(ISSUER, { keys: t.c.served.keys.slice(), at: clock - 2 * 60_000 });
+  t.c.served.keys.push(rotated.jwk);
+  const lookup_id = crypto.randomUUID();
+  const assertion = await rotated.sign(claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }));
+  const r = await t.door({ via: createOps({ fetch: t.c.fetch, now, keyStore }), sign: false, body: { lookup_id, question: "standing", subject: "acct-1", assertion } });
+  assert.equal(r.status, 200);
+  assert.equal(t.c.reads.jwks, 1, "the look-again read the origin");
+  assert.ok(keyStore.held.get(ISSUER).keys.some((k) => k.kid === "k2"));
+});
+
+test("a keyStore that throws is a miss, never a refusal (#117)", async () => {
+  const t = await setup();
+  const keyStore = { get: async () => { throw new Error("cache down"); }, put: async () => { throw new Error("cache down"); } };
+  const lookup_id = crypto.randomUUID();
+  const r = await t.door({ via: createOps({ fetch: t.c.fetch, now, keyStore }), body: { lookup_id, question: "standing", subject: "acct-1" }, claims: claimsFor({ q: "standing", jti: lookup_id, subject: "acct-1" }) });
+  assert.equal(r.status, 200);
+  assert.equal(t.c.reads.jwks, 1);
+});
+
+test("cacheKeyStore keeps the set in a Cache API cache for five minutes (#117)", async () => {
+  const kept = new Map();
+  const cache = { match: async (req) => kept.get(new Request(req).url)?.clone(), put: async (req, res) => { kept.set(new Request(req).url, res); } };
+  const store = cacheKeyStore(cache);
+  assert.equal(await store.get(ISSUER), null);
+  await store.put(ISSUER, { keys: [{ kid: "k1" }], at: clock });
+  assert.deepEqual(await store.get(ISSUER), { keys: [{ kid: "k1" }], at: clock });
+  const [res] = [...kept.values()];
+  assert.equal(res.headers.get("cache-control"), "max-age=300");
 });
 
 const BAD_ASSERTIONS = {
@@ -294,12 +595,55 @@ test("a named act the product has no hook for answers 400 unknown_shape, after t
 
 // ---- the audit line, first ----
 
-test("a failed audit write refuses the question and runs no hook", async () => {
+test("a failed audit write refuses the question and sends no answer", async () => {
   const t = await setup({ hooks: { writeAuditLine: async () => { throw new Error("disk"); } } });
   const r = await t.ask("standing", "acct-1");
   assert.equal(r.status, 503);
   assert.deepEqual(r.body, { error: "refused", reason: "audit not written" });
-  assert.equal(t.calls.length, 0);
+});
+
+// A question's gather runs beside its audit write; the answer waits on
+// both (app-kit #116). The contract wants the write before the answer
+// is sent, not before the gather.
+test("a question's hook runs beside its audit write, and the answer waits for the write (#116)", async () => {
+  let finish, started = false;
+  const write = new Promise((r) => { finish = r; });
+  const t = await setup({ hooks: {
+    writeAuditLine: () => write,
+    standing: async () => { started = true; return { standing: "member" }; },
+  } });
+  let settled = false;
+  const pending = t.ask("standing", "acct-1").then((r) => { settled = true; return r; });
+  for (let i = 0; i < 50 && !started; i++) await new Promise((r) => setTimeout(r, 5));
+  assert.equal(started, true, "the hook ran while the write was still pending");
+  assert.equal(settled, false, "no answer before the write lands");
+  finish();
+  const r = await pending;
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.answer, { standing: "member" });
+});
+
+test("a write that fails beside the gather refuses 503, even when the hook answered or refused (#116)", async () => {
+  for (const standing of [async () => ({ standing: "member" }), async () => refusal(404, { reason: "no such person" }), async () => { throw new Error("gather"); }]) {
+    const t = await setup({ hooks: { writeAuditLine: async () => false, standing } });
+    const r = await t.ask("standing", "acct-1");
+    assert.equal(r.status, 503);
+    assert.deepEqual(r.body, { error: "refused", reason: "audit not written" });
+  }
+});
+
+test("explain_finding writes, so its hook waits for the audit write and a failed write runs it not (#116)", async () => {
+  let finish;
+  const write = new Promise((r) => { finish = r; });
+  const t = await setup({ hooks: { writeAuditLine: () => write } });
+  const pending = t.ask("explain_finding", "audit:sign-ins:2026-11-12", { explanation: "a known sweep" });
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(t.calls.length, 0, "no write runs before the audit line");
+  finish();
+  assert.equal((await pending).status, 200);
+  const failed = await setup({ hooks: { writeAuditLine: async () => { throw new Error("disk"); } } });
+  assert.equal((await failed.ask("explain_finding", "audit:sign-ins:2026-11-12", { explanation: "a known sweep" })).status, 503);
+  assert.equal(failed.calls.length, 0);
 });
 
 test("a failed audit write refuses an act, runs nothing, and leaves it safe to fire again", async () => {
@@ -322,7 +666,8 @@ test("a failed audit write refuses an act, runs nothing, and leaves it safe to f
 test("a write hook that answers false is a failed write", async () => {
   const t = await setup({ hooks: { writeAuditLine: async () => false } });
   assert.equal((await t.ask("standing", "acct-1")).status, 503);
-  assert.equal(t.calls.length, 0);
+  assert.equal((await t.fire("note", "acct-1", { text: "x" })).status, 503);
+  assert.ok(!t.calls.some((c) => c.name === "note"), "no act runs on a failed write");
 });
 
 test("the audit question is answered by auditStanding, never by writeAuditLine", async () => {
@@ -342,6 +687,24 @@ test("a standing answer without judged_at gets the time it was composed", async 
   const r = await t.ask("errors", PRODUCT, {}, "system");
   assert.equal(r.body.answer.judged_at, new Date(clock).toISOString());
   assert.equal(r.body.answer.log_state, "none");
+});
+
+// The stamp is the contract's mark for an answer composed live: the time
+// the hook composed it, not the audit time before it ran (app-kit #118).
+test("a stamped judged_at is the time the hook answered, after the audit line (#118)", async () => {
+  const t = await setup({ hooks: { adoption: async () => { clock += 5_000; return { accounts_standing: 3 }; } } });
+  const asked = clock;
+  const r = await t.ask("adoption", PRODUCT, {}, "system");
+  assert.equal(r.status, 200);
+  assert.equal(r.body.audit.at, new Date(asked).toISOString());
+  assert.equal(r.body.answer.judged_at, new Date(asked + 5_000).toISOString());
+});
+
+test("a standing hook with no record behind it refuses, and no judgement is stamped (#118)", async () => {
+  const t = await setup({ hooks: { adoption: async () => refusal(404, { reason: "no adoption record" }) } });
+  const r = await t.ask("adoption", PRODUCT, {}, "system");
+  assert.equal(r.status, 404);
+  assert.deepEqual(r.body, { error: "refused", reason: "no adoption record" });
 });
 
 test("a non-standing answer carries no judged_at", async () => {
@@ -424,6 +787,64 @@ test("two fires of one confirmed merge at once run it once", async () => {
   assert.equal(runs, 1);
   assert.deepEqual(ra.body.answer, { state: "confirmed", detail: "merged" });
   assert.deepEqual(rb.body.answer, { state: "confirmed", detail: "merged" });
+});
+
+test("two fires of one act_id on two isolates at once run it once; the second answers outstanding (#96)", async () => {
+  let runs = 0;
+  let release, entered;
+  const gate = new Promise((r) => { release = r; });
+  const running = new Promise((r) => { entered = r; });
+  const t = await setup({ hooks: { erase: async () => { runs++; entered(); await gate; return { state: "confirmed", detail: "erased" }; } } });
+  const other = createOps({ fetch: t.c.fetch, now });
+  const act_id = "act-" + crypto.randomUUID();
+  const fields = { basis: "owner decision" };
+  const a = t.fire("erase", "acct-1", fields, "owner", { act_id });
+  await running; // the first fire holds the claim and is inside its hook
+  const b = await t.fire("erase", "acct-1", fields, "owner", { act_id, via: other });
+  release();
+  const ra = await a;
+  assert.equal(b.status, 200);
+  assert.deepEqual(b.body.answer, { state: "outstanding", detail: "the act is running on another call" });
+  assert.deepEqual(ra.body.answer, { state: "confirmed", detail: "erased" });
+  const retry = await t.fire("erase", "acct-1", fields, "owner", { act_id, via: other });
+  assert.deepEqual(retry.body.answer, { state: "confirmed", detail: "erased" });
+  assert.equal(runs, 1);
+});
+
+test("an act's claim is let go when it answers outstanding, answers badly or throws, so a retry runs again (#96)", async () => {
+  for (const answer of [async () => ({ state: "outstanding" }), async () => ({ state: "done" }), async () => { throw new Error("boom"); }]) {
+    let runs = 0;
+    const t = await setup({ hooks: { suspend: async () => { runs++; return answer(); } } });
+    const act_id = "act-" + crypto.randomUUID();
+    try { await t.fire("suspend", "acct-1", {}, "owner", { act_id }); } catch {}
+    const other = createOps({ fetch: t.c.fetch, now });
+    try { await t.fire("suspend", "acct-1", {}, "owner", { act_id, via: other }); } catch {}
+    assert.equal(runs, 2);
+  }
+});
+
+test("a claim left by an isolate that died is taken over once it is fifteen minutes old (#96)", async () => {
+  const t = await setup();
+  const act_id = "act-" + crypto.randomUUID();
+  assert.equal(await t.acts.claim(act_id, "erase", new Date(clock).toISOString(), new Date(clock - 15 * 60_000).toISOString()), true);
+  const early = await t.fire("erase", "acct-1", { basis: "own request" }, "owner", { act_id });
+  assert.equal(early.body.answer.state, "outstanding");
+  assert.equal(t.calls.length, 0);
+  clock += 15 * 60_000 + 1000;
+  const late = await t.fire("erase", "acct-1", { basis: "own request" }, "owner", { act_id });
+  assert.deepEqual(late.body.answer, { state: "confirmed", detail: "erased" });
+  assert.equal(t.calls.length, 1);
+});
+
+test("the D1 acts store's claim: one holder at a time, released, and a stale claim taken over (#96)", async () => {
+  const store = d1ActsStore(await migrated());
+  const at = "2026-11-29T12:00:00.000Z";
+  const before = "2026-11-29T11:45:00.000Z";
+  assert.equal(await store.claim("a1", "erase", at, before), true);
+  assert.equal(await store.claim("a1", "erase", at, before), false);
+  await store.release("a1");
+  assert.equal(await store.claim("a1", "erase", at, before), true);
+  assert.equal(await store.claim("a1", "erase", "2026-11-29T12:20:00.000Z", "2026-11-29T12:05:00.000Z"), true, "a claim older than before is taken over");
 });
 
 test("a store the app supplies is used through get and putConfirmed alone", async () => {

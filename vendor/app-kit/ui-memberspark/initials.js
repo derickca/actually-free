@@ -18,6 +18,8 @@
 // person's mark so the new pick renders at once (Part 5).
 export const INITIALS_COMBOS = ["Meadow Split", "Sunset Rays", "Mint Waves", "Berry Waves", "Dusk Drift", "Halftone Pop", "Peach Halftone", "Contour", "Lagoon Rings", "Mint Glow", "Ember Glow", "Aurora"];
 export const DEFAULT_INITIALS_COMBO = "Aurora";
+import { accountItems } from "../ui-shared/html.js";
+
 const INITIALS_META = [
   { name: "Meadow Split", font: "ink", shadow: "grey" },
   { name: "Sunset Rays", font: "paper", shadow: "dark" },
@@ -120,12 +122,60 @@ function escapeAttr(value) {
 // The signed-in Account control (MS-LOOK-9): the person's initials on
 // the combo they chose, both as the centre hands them (identity
 // `initials` and `initials_combo`; no pick stands on Aurora), drawn at
-// the icons' 20px in the 44px touch area. The link's name is the
-// control's; the drawing is decorative. `prefix` keeps the drawing's
+// the icons' 20px in the 44px touch area. The drawing is hidden from
+// readers, and the link's name starts with its letters, then the
+// control's label, so the visible text stands in the name (WCAG 2.5.3,
+// #135). `prefix` keeps the drawing's
 // ids apart where a page stands two controls (two header rows).
 // `className` is the app's own classes, put after the kit's.
 export function accountSignedInHtml({ letters, combo, href = "/account", label = "Account", prefix = "hdr", className = "" }) {
   const cls = className ? " " + escapeAttr(className) : "";
-  return `<a class="ms-account ms-account--in${cls}" href="${escapeAttr(href)}" aria-label="${escapeAttr(label)}" data-ak-ui data-ms-account-in>` +
+  return `<a class="ms-account ms-account--in${cls}" href="${escapeAttr(href)}" aria-label="${escapeAttr(letters ? `${letters}, ${label}` : label)}" data-ak-ui data-ms-account-in>` +
     initialsSvg(combo, letters, prefix) + "</a>";
+}
+
+// app-kit #141 (owner rulings 2026-11-29; EV-SIGN-9, EV-SIGN-10 shape A):
+// signed in, the initials open ui-shared's account menu (its data
+// attributes, so wireAccountControl runs it). The menu holds the person's
+// name, the app's own rows, and exactly one "Sign out": MemberSpark's
+// sign-out, a POST to handle()'s sign-out road, which ends the MemberSpark
+// session and every app's. An app row that is a sign-out of any kind is
+// refused; "Sign out everywhere" stands on MemberSpark's account page only.
+const LOG_OUT_GLYPH =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>';
+const SIGN_OUT_LABEL = /\b(sign|log)[\s-]*(out|off)\b/i;
+const SIGN_OUT_HREF = /(sign|log)[-_]?(out|off)/i;
+
+// #152: `adminPlaces` ({ name, href } list, the app's choice from the person's
+// roles) replaces `items`: empty is the plain link to `accountHref`; otherwise
+// the menu is Account, then each place. `items` stays for an app not yet moved.
+export function accountMenuHtml({ id, letters, combo, name, label = "Account", items = [], adminPlaces, accountHref = "/account", prefix = "hdr" }) {
+  if (adminPlaces !== undefined) items = accountItems({ adminPlaces, accountHref, accountLabel: label });
+  if (typeof id !== "string" || !/^[A-Za-z][\w-]*$/.test(id)) throw new Error("accountMenuHtml needs an id: a letter, then letters, digits, - or _");
+  for (const it of items) {
+    if (SIGN_OUT_LABEL.test(String(it.label)) || SIGN_OUT_HREF.test(String(it.href))) {
+      throw new Error(`accountMenuHtml: Sign out stands at the foot of the account page, never in the header (EV-SIGN-9); the row "${it.label}" (${it.href}) is a sign-out`);
+    }
+  }
+  // One destination is the plain link, not a one-line menu (owner 2026-11-29).
+  if (items.length <= 1) return accountSignedInHtml({ letters, combo, href: items.length ? items[0].href : accountHref, label, prefix });
+  const menuId = `${id}-menu`;
+  return `<div class="ms-account-menu" data-ak-ui data-ak-account data-ms-account-in>` +
+    `<button type="button" class="ms-account ms-account--in" data-ak-account-button aria-haspopup="true" aria-expanded="false" aria-controls="${menuId}" aria-label="${escapeAttr(letters ? `${letters}, ${label}` : label)}">` +
+    initialsSvg(combo, letters, prefix) + "</button>" +
+    `<ul id="${menuId}" data-ak-account-menu hidden>` +
+    (name ? `<li data-ms-account-name>${escapeAttr(name)}</li>` : "") +
+    items.map((it) => `<li><a href="${escapeAttr(it.href)}">${escapeAttr(it.label)}</a></li>`).join("") +
+    "</ul></div>";
+}
+
+// The app's one Sign out, at the foot of its account page (EV-SIGN-9, owner
+// 2026-11-29): MemberSpark's sign-out, a POST to handle()'s sign-out road,
+// which ends the MemberSpark session and every app's, with no confirmation.
+export function signOutHtml({ action = "/auth/memberspark/sign-out" } = {}) {
+  if (typeof action !== "string" || !action.startsWith("/") || action.startsWith("//")) {
+    throw new Error("signOutHtml: action must be a path of the app's own, such as \"/auth/memberspark/sign-out\"");
+  }
+  return `<form method="post" action="${escapeAttr(action)}" data-ak-ui data-ms-sign-out><button type="submit">${LOG_OUT_GLYPH}Sign out</button></form>`;
 }

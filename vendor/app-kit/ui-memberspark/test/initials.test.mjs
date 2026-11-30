@@ -32,14 +32,14 @@ test("the twelve combos, Aurora the default, and an unknown combo draws Aurora",
   assert.equal(initialsSvg("No Such", "AB", "p"), initialsSvg("Aurora", "AB", "p"));
 });
 
-test("accountSignedInHtml: the person's initials on their combo, in the Account control, named Account", () => {
+test("accountSignedInHtml: the person's initials on their combo, in the Account control, named by its letters and Account", () => {
   const html = accountSignedInHtml({ letters: "T<", combo: "Lagoon Rings" });
-  assert.match(html, /^<a class="ms-account ms-account--in" href="\/account" aria-label="Account" data-ak-ui data-ms-account-in><svg viewBox="0 0 100 100" aria-hidden="true">/);
+  assert.match(html, /^<a class="ms-account ms-account--in" href="\/account" aria-label="T&lt;, Account" data-ak-ui data-ms-account-in><svg viewBox="0 0 100 100" aria-hidden="true">/);
   assert.match(html, />T&lt;<\/text>/);
   assert.match(html, /fill="#b8146d"/, "Lagoon Rings' ground");
   assert.match(html, /id="hdr-clip"/);
   assert.match(accountSignedInHtml({ letters: "A", combo: null }), /fill="#372f8f"/, "no pick stands on Aurora");
-  assert.match(accountSignedInHtml({ letters: "A", href: "/me?a&b", label: "Your account", prefix: "h2" }), /href="\/me\?a&amp;b" aria-label="Your account"[^]*id="h2-clip"/);
+  assert.match(accountSignedInHtml({ letters: "A", href: "/me?a&b", label: "Your account", prefix: "h2" }), /href="\/me\?a&amp;b" aria-label="A, Your account"[^]*id="h2-clip"/);
 });
 
 test("the kit ships the Bricolage Grotesque file and its licence", () => {
@@ -96,4 +96,11 @@ test("in Chromium: the signed-in mark stands 20px in the 44px control, the font 
   assert.equal(m.current, "Contour");
   assert.equal(m.marked, true, "the current pick carries the accent edge");
   assert.equal(m.radioHidden, "0");
+});
+
+test("accountSignedInHtml: the link's name starts with the drawn letters, so the visible label is in the name (WCAG 2.5.3, #135)", () => {
+  assert.match(accountSignedInHtml({ letters: "TM", combo: "Mint Waves" }), / aria-label="TM, Account" /);
+  assert.match(accountSignedInHtml({ letters: "TM", combo: "Mint Waves", label: "Your details and sign-in" }), / aria-label="TM, Your details and sign-in" /);
+  assert.match(accountSignedInHtml({ letters: "T<", combo: null }), / aria-label="T&lt;, Account" /);
+  assert.match(accountSignedInHtml({ letters: "", combo: null }), / aria-label="Account" /, "no letters drawn, no prefix");
 });

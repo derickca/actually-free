@@ -1,7 +1,7 @@
 // app-kit services: mail.send to mail-service (spec 01, "services";
 // mail-service src/worker.js, POST /send). Over a service binding the key
 // rides as a bearer token; over HTTPS each call is signed with the key, a
-// timestamp and a one-use nonce. The kit appends the fleet's one footer,
+// timestamp and a one-use nonce. The kit appends the email's one block,
 // refuses an optional kind without consent, and passes mail-service's own
 // refusals (403 kind, 422 suppressed, 429 quota) straight through.
 import { escapeHtml } from "./html.js";
@@ -19,11 +19,21 @@ async function signature(key, canonical) {
   return hex(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(canonical)));
 }
 
+// The address line is left out, not left blank, when the app has none:
+// transactional mail needs no postal line (#77).
 export function footer({ senderName, mailingAddress, feedbackUrl }) {
+  const address = mailingAddress ? { text: `${mailingAddress}\n`, html: `${escapeHtml(mailingAddress)}<br>` } : { text: "", html: "" };
   return {
-    text: `\n\n--\n${senderName}\n${mailingAddress}\nFeedback: ${feedbackUrl}\n`,
-    html: `<hr><p>${escapeHtml(senderName)}<br>${escapeHtml(mailingAddress)}<br><a href="${escapeHtml(feedbackUrl)}">Feedback</a></p>`,
+    text: `\n\n--\n${senderName}\n${address.text}Feedback: ${feedbackUrl}\n`,
+    html: `<hr><p>${escapeHtml(senderName)}<br>${address.html}<a href="${escapeHtml(feedbackUrl)}">Feedback</a></p>`,
   };
+}
+
+// MS-MAIL-1, word for word, with the typed flag in both parts (MS-MAIL-2).
+// The year is the send's, as the site footer's is (#136).
+export function memberSparkFooter({ senderName, mailingAddress }, year) {
+  const lines = [`${senderName} © ${year}`, "By MemberSpark, a BC non-profit", `${mailingAddress} 🇨🇦`];
+  return { text: `\n\n${lines.join("\n")}\n`, html: `<p>${lines.map(escapeHtml).join("<br>")}</p>` };
 }
 
 function withFooter(letter, foot) {
@@ -39,29 +49,34 @@ export function mailClient(product, config, { fetch, now, nonce }) {
   const { key, senderName, binding, direct, alarm, optionalKinds = [], signInKinds = SIGN_IN_KINDS } = config;
   const app = config.app ?? product;
   const url = config.url ?? MAIL_URL;
-  const foot = footer(config);
+  // footer: false: the product applies its own ruled block (#56), so
+  // the body goes as given.
+  // footer: "memberspark": the family's ruled block, MS-MAIL-1 (#136).
+  const foot = () => config.footer === false ? { text: "", html: "" }
+    : config.footer === "memberspark" ? memberSparkFooter(config, new Date(now()).getUTCFullYear()) : footer(config);
 
-  async function post(body) {
-    const raw = JSON.stringify(body);
+  // One signed call to mail-service: /send, or the /send/check road
+  // (derickca/mail-service#178), which takes the key the same two ways.
+  async function post(path, raw) {
     const headers = { "content-type": "application/json", "x-mail-app": app };
     if (binding) {
       headers.authorization = `Bearer ${key}`;
-      return binding.fetch(`${url}/send`, { method: "POST", headers, body: raw });
+      return binding.fetch(`${url}${path}`, { method: "POST", headers, body: raw });
     }
     const ts = String(Math.floor(now() / 1000));
     const n = nonce();
     const bodyHash = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)));
     Object.assign(headers, {
       "x-mail-key": key, "x-mail-timestamp": ts, "x-mail-nonce": n,
-      "x-mail-signature": await signature(key, ["POST", "/send", ts, n, bodyHash].join("\n")),
+      "x-mail-signature": await signature(key, ["POST", path, ts, n, bodyHash].join("\n")),
     });
-    return fetch(`${url}/send`, { method: "POST", headers, body: raw });
+    return fetch(`${url}${path}`, { method: "POST", headers, body: raw });
   }
 
   function letterBody(letter) {
     const { to, from, kind, subject, idempotencyKey, replyTo } = letter;
     if (typeof idempotencyKey !== "string" || !idempotencyKey) throw new TypeError("mail.send needs an idempotencyKey, so a retry never double-sends.");
-    const body = { from: from ?? config.from, to, subject, kind, idempotency_key: idempotencyKey, from_name: senderName, ...withFooter(letter, foot) };
+    const body = { from: from ?? config.from, to, subject, kind, idempotency_key: idempotencyKey, from_name: senderName, ...withFooter(letter, foot()) };
     if (replyTo) body.reply_to = replyTo;
     return body;
   }
@@ -72,7 +87,7 @@ export function mailClient(product, config, { fetch, now, nonce }) {
     if (optionalKinds.includes(letter.kind) && letter.consent !== true) return { reached: true, result: { ok: false, status: 0, refused: "consent" } };
     let res;
     try {
-      res = await post(body);
+      res = await post("/send", JSON.stringify(body));
     } catch {
       return { reached: false, body, result: { ok: false, status: 0, error: "unreachable" } };
     }
@@ -100,5 +115,19 @@ export function mailClient(product, config, { fetch, now, nonce }) {
     return { ok: true, via: "direct" };
   }
 
-  return { send, sendSignInLink };
+  // The smoke's mail road (#131): proves mail-service accepts this app's
+  // key. Sends nothing, logs no letter, counts no quota.
+  async function check() {
+    let res;
+    try {
+      res = await post("/send/check", "");
+    } catch {
+      return { ok: false, status: 0, error: "unreachable" };
+    }
+    const answer = await res.json().catch(() => ({}));
+    if (!res.ok || answer.ok !== true) return { ok: false, status: res.status, error: answer.error ?? "refused" };
+    return { ok: true, status: res.status, app: answer.app };
+  }
+
+  return { send, sendSignInLink, check };
 }

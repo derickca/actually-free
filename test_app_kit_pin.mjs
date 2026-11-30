@@ -48,6 +48,26 @@ check(
       existsSync(join(ROOT, "vendor/app-kit", k))),
   Object.keys(rec.files).filter((f) => /signin-memberspark|membership|agents/.test(f)).join(",")
 );
+// Issue #73: app-kit v1.2.0 (AK-1a, the account icon's admin menu).
+// This site draws no account control and has no signed-in person, so
+// it has no admin places to pass; it takes the release so its copy is
+// the current one. No sign-in means no menu: nothing here may pass a
+// place or add a header menu icon.
+check(
+  "the pin is app-kit v1.2.0 and the copy carries the admin-places menu",
+  rec.commit === "205d56d6e7de29bc794d76400e58caae47343380" &&
+    /accountItems/.test(readFileSync(join(ROOT, "vendor/app-kit/ui-shared/html.js"), "utf8")) &&
+    "vendor/app-kit/ui-shared/test/admin-places-152.test.mjs" in rec.files,
+  rec.commit
+);
+{
+  const gen = readFileSync(join(ROOT, "generate.py"), "utf8");
+  check(
+    "the header draws no account control, admin menu or sign-out",
+    !/accountMenuHtml|accountControlHtml|adminPlaces|wireAccountControls|sign-?out/i.test(gen),
+    "generate.py names an account control"
+  );
+}
 // Spec 2 (issue #63): the operator door is app-kit's ops/ kit,
 // and the site's own copy of the door's assertion check is gone.
 check(

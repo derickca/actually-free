@@ -26,12 +26,25 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function flagSvg(prefix) {
+function flagSvg(prefix, name) {
   const clip = `${prefix}-flag-clip`;
-  return `<svg class="ms-footer__flag" width="24" height="16" viewBox="0 0 36 24" role="img" aria-label="Canadian flag">` +
+  return `<svg class="ms-footer__flag" width="24" height="16" viewBox="0 0 36 24" role="img" aria-label="${escapeHtml(name)}">` +
     `<clipPath id="${clip}"><rect width="36" height="24" rx="3"/></clipPath><g clip-path="url(#${clip})">` +
     '<rect width="36" height="24" fill="#ffffff"/><rect width="9" height="24" fill="#d80621"/><rect x="27" width="9" height="24" fill="#d80621"/>' +
     '<g transform="translate(18 11.94) scale(0.003763)"><path fill="#d80621" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></g></g></svg>';
+}
+
+// The app's own words for the links and the spoken names, so a page in
+// another language reads in it (#127). The kit writes none of its own,
+// and the closing block is not among them: it never changes (MS-LOOK-35).
+const WORDS = { about: "About", feedback: "Feedback", help: "Help", nav: "Footer", flag: "Canadian flag" };
+
+function footerWords(words) {
+  for (const [k, v] of Object.entries(words)) {
+    if (!(k in WORDS)) throw new Error(`siteFooterHtml words.${k} is not one of ${Object.keys(WORDS).join(", ")}`);
+    if (typeof v !== "string" || !v.trim()) throw new Error(`siteFooterHtml words.${k} needs the app's word`);
+  }
+  return { ...WORDS, ...words };
 }
 
 // `above` is HTML the app wrote, its own words for its own sake
@@ -39,9 +52,10 @@ function flagSvg(prefix) {
 // property with affiliate links carries, verbatim.
 export function siteFooterHtml({
   product, year = new Date().getUTCFullYear(), links = { about: "/about", feedback: "/feedback", help: "/help" },
-  align = "left", own = false, admin = false, above = "", affiliate = false, prefix = "ft",
+  align = "left", own = false, admin = false, above = "", affiliate = false, prefix = "ft", words = {},
 } = {}) {
   if (admin) return "";
+  const w = footerWords(words);
   const name = own ? "MemberSpark" : product;
   if (typeof name !== "string" || !name.trim()) throw new Error("siteFooterHtml needs the product's name");
   if (!/^\d{4}$/.test(String(year))) throw new Error("siteFooterHtml needs a four-digit year");
@@ -51,13 +65,13 @@ export function siteFooterHtml({
   }
   const p = String(prefix).replace(/[^A-Za-z0-9-]/g, "") || "ft";
   const by = own
-    ? `<p>A BC non-profit ${flagSvg(p)}</p>`
-    : `<p>By <a href="https://memberspark.ca">MemberSpark</a>${flagSvg(p)}, a BC non-profit</p>`;
+    ? `<p>A BC non-profit ${flagSvg(p, w.flag)}</p>`
+    : `<p>By <a href="https://memberspark.ca">MemberSpark</a>${flagSvg(p, w.flag)}, a BC non-profit</p>`;
   return `<footer class="ms-footer${align === "center" ? " ms-footer--center" : ""}" data-ak-ui>` +
-    '<nav aria-label="Footer"><ul class="ms-footer__links">' +
-    `<li><a href="${escapeHtml(links.about)}">About</a></li>` +
-    `<li><a href="${escapeHtml(links.feedback)}">Feedback</a></li>` +
-    `<li><a href="${escapeHtml(links.help)}">Help</a></li>` +
+    `<nav aria-label="${escapeHtml(w.nav)}"><ul class="ms-footer__links">` +
+    `<li><a href="${escapeHtml(links.about)}">${escapeHtml(w.about)}</a></li>` +
+    `<li><a href="${escapeHtml(links.feedback)}">${escapeHtml(w.feedback)}</a></li>` +
+    `<li><a href="${escapeHtml(links.help)}">${escapeHtml(w.help)}</a></li>` +
     "</ul></nav>" +
     (above || affiliate ? '<div class="ms-footer__above">' + above + (affiliate ? `<p>${AFFILIATE}</p>` : "") + "</div>" : "") +
     '<div class="ms-footer__bar" aria-hidden="true">' + "<span></span>".repeat(7) + "</div>" +

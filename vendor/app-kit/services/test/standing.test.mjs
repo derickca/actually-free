@@ -109,5 +109,26 @@ test("stats.key is the door credential: credentialMatches compares the bearer th
   assert.equal(await s.stats.credentialMatches(call(`Bearer ${"d".repeat(41)}`)), false);
   assert.equal(await s.stats.credentialMatches(call("d".repeat(40))), false);
   assert.equal(await s.stats.credentialMatches(call()), false);
-  assert.equal(init({ product: "example-app" }).stats, undefined);
+});
+
+test("stats.report needs no stats block, as problems and release do not (#47)", async () => {
+  const bare = init({ product: "example-app" }, { now: () => NOW });
+  assert.equal(bare.stats.report({ accounts_standing: 3 }).judged_at, ISO);
+  await assert.rejects(bare.stats.credentialMatches(new Request("https://example.test/door")), /stats\.key or stats\.keyHash/);
+});
+
+test("stats.keyHash: a door holding only the credential's SHA-256 hex matches the same bearer as one holding the value (#47)", async () => {
+  const value = "d".repeat(40);
+  const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const call = (auth) => new Request("https://example.test/door", { method: "POST", headers: auth ? { authorization: auth } : {} });
+  for (const keyHash of [hex, hex.toUpperCase()]) {
+    const h = init({ product: "mail-service", stats: { keyHash } });
+    assert.equal(await h.stats.credentialMatches(call(`Bearer ${value}`)), true);
+    assert.equal(await h.stats.credentialMatches(call(`Bearer ${"d".repeat(39)}e`)), false);
+    assert.equal(await h.stats.credentialMatches(call(`Bearer ${hex}`)), false, "the hash itself is not the credential");
+    assert.equal(await h.stats.credentialMatches(call()), false);
+  }
+  assert.throws(() => init({ product: "p", stats: { keyHash: "abc" } }), /stats\.keyHash/);
+  assert.throws(() => init({ product: "p", stats: { key: value, keyHash: hex } }), /stats\.key or stats\.keyHash/);
+  assert.throws(() => init({ product: "p", stats: {} }), /stats\.key or stats\.keyHash/);
 });

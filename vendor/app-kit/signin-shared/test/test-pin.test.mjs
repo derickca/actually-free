@@ -218,10 +218,10 @@ test("a pin of signin-local alone does not ask for membership/", () => {
 });
 
 test("buildPin records ui-shared with any ui-* kit (app-kit #81)", () => {
-  const root = app({ "kit/ui-local/control.js": "// local\n", "kit/ui-shared/account-control.js": "// shared\n" });
+  const root = app({ "kit/ui-local/control.js": "// local\n", "kit/ui-shared/account-control.js": "// shared\n", "kit/signin-shared/test-pin.mjs": "// pin\n" });
   try {
     const rec = buildPin(root, { commit: "b".repeat(40), pinned_on: "2026-11-29", kits: ["ui-local"] });
-    assert.deepEqual(Object.keys(rec.files).sort(), ["kit/ui-local/control.js", "kit/ui-shared/account-control.js"]);
+    assert.deepEqual(Object.keys(rec.files).sort(), ["kit/signin-shared/test-pin.mjs", "kit/ui-local/control.js", "kit/ui-shared/account-control.js"]);
     assert.deepEqual(rec.kits, ["ui-local"]);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
@@ -235,5 +235,142 @@ test("buildPin records ui-memberspark and ui-shared with signin-memberspark, whi
     const rec = buildPin(root, { commit: "c".repeat(40), pinned_on: "2026-11-29", kits: ["signin-memberspark"] });
     assert.ok("kit/ui-memberspark/initials.js" in rec.files);
     assert.ok("kit/ui-shared/account-control.js" in rec.files);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+// app-kit #102, #105: an app's own folder named like a kit (a Pages
+// route functions/api/ops, an operations book ops/, Claude Code's
+// .claude/agents, assets/images/services) is not a kit copy. The kit
+// folders are the ones that sit together under one kit root.
+test("buildPin passes over an app's own folders named like a kit and pins the kit root's (app-kit #102, #105)", () => {
+  const root = app({
+    ...Object.fromEntries(Object.entries(KITFILES).map(([k, v]) => [k.replace(/^kit\//, "vendor/app-kit/"), v])),
+    "vendor/app-kit/ops/ops.js": "// ops\n",
+    "functions/api/ops/[[path]].js": "// the app's /api/ops route\n",
+    "ops/runbook.md": "# the app's operations book\n",
+    ".claude/agents/helper.md": "# a Claude Code subagent\n",
+    "assets/images/services/hero.png": "png\n",
+  });
+  try {
+    const rec = buildPin(root, { commit: "e".repeat(40), pinned_on: "2026-11-29", kits: ["signin-memberspark", "services", "ops"] });
+    const files = Object.keys(rec.files);
+    assert.ok(files.includes("vendor/app-kit/ops/ops.js"));
+    assert.ok(files.includes("vendor/app-kit/agents/agents.js"));
+    assert.ok(files.every((f) => f.startsWith("vendor/app-kit/")), files.join(", "));
+    writeFileSync(path.join(root, PIN_FILE), JSON.stringify(rec));
+    assert.equal(checkPin(root).ok, true);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("a one-kit pin that cannot tell the kit's folder from the app's asks for the kit root, and takes it (app-kit #102)", () => {
+  const root = app({ "vendor/app-kit/services/mail.js": "// mail\n", "vendor/app-kit/signin-shared/test-pin.mjs": "// pin\n", "assets/images/services/hero.png": "png\n" });
+  try {
+    assert.throws(() => buildPin(root, { commit: "e".repeat(40), pinned_on: "2026-11-29", kits: ["services"] }), /more than one services\/ folder.*--kit-root/);
+    const rec = buildPin(root, { commit: "e".repeat(40), pinned_on: "2026-11-29", kits: ["services"], kitRoot: "vendor/app-kit" });
+    assert.deepEqual(Object.keys(rec.files), ["vendor/app-kit/services/mail.js", "vendor/app-kit/signin-shared/test-pin.mjs"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("--write run from the app's copy takes that copy as the kit root (app-kit #102, #105)", () => {
+  const root = app({
+    "vendor/app-kit/signin-shared/test-pin.mjs": readFileSync(SCRIPT, "utf8"),
+    "vendor/app-kit/services/mail.js": "// mail\n",
+    "vendor/app-kit/ops/ops.js": "// ops\n",
+    "ops/runbook.md": "# the app's operations book\n",
+    "assets/images/services/hero.png": "png\n",
+  });
+  try {
+    const copy = path.join(root, "vendor/app-kit/signin-shared/test-pin.mjs");
+    const w = execFileSync(process.execPath, [copy, "--write", "--commit", "f".repeat(40), "--kits", "ops", root], { encoding: "utf8" });
+    assert.match(w, /wrote/);
+    const rec = JSON.parse(readFileSync(path.join(root, PIN_FILE), "utf8"));
+    assert.deepEqual(Object.keys(rec.files), ["vendor/app-kit/ops/ops.js", "vendor/app-kit/signin-shared/test-pin.mjs"]);
+    const s = execFileSync(process.execPath, [copy, "--write", "--commit", "f".repeat(40), "--kits", "services", root], { encoding: "utf8" });
+    assert.match(s, /wrote/);
+    assert.deepEqual(Object.keys(JSON.parse(readFileSync(path.join(root, PIN_FILE), "utf8")).files), ["vendor/app-kit/services/mail.js", "vendor/app-kit/signin-shared/test-pin.mjs"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("a services-only pin records the checker itself, signin-shared/test-pin.mjs, so an edit to it fails (app-kit #55, #61)", () => {
+  const root = app({ "kit/services/mail.js": "// mail\n", "kit/signin-shared/test-pin.mjs": "// pin\n", "src/app.js": "// product\n" });
+  try {
+    const rec = buildPin(root, { commit: "a".repeat(40), pinned_on: "2026-11-29", kits: ["services"] });
+    assert.deepEqual(Object.keys(rec.files).sort(), ["kit/services/mail.js", "kit/signin-shared/test-pin.mjs"]);
+    assert.equal(checkPin(root, rec).ok, true);
+    writeFileSync(path.join(root, "kit/signin-shared/test-pin.mjs"), "// edited\n");
+    assert.deepEqual(checkPin(root, rec).changed, ["kit/signin-shared/test-pin.mjs"]);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("a services-only record without the checker fails as missing; a copy without it cannot be pinned (app-kit #55, #61)", () => {
+  const root = app({ "kit/services/mail.js": "// mail\n", "kit/signin-shared/test-pin.mjs": "// pin\n" });
+  try {
+    const rec = buildPin(root, { commit: "a".repeat(40), pinned_on: "2026-11-29", kits: ["services"] });
+    delete rec.files["kit/signin-shared/test-pin.mjs"];
+    const r = checkPin(root, rec);
+    assert.equal(r.ok, false);
+    assert.deepEqual(r.missing, ["signin-shared/test-pin.mjs"]);
+    rmSync(path.join(root, "kit/signin-shared"), { recursive: true });
+    assert.throws(() => buildPin(root, { commit: "a".repeat(40), pinned_on: "2026-11-29", kits: ["services"] }), /signin-shared\/test-pin\.mjs/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("--write run from a services-only app's copy of the checker records it (app-kit #55, #61)", () => {
+  const root = app({ "vendor/app-kit/services/mail.js": "// mail\n", "vendor/app-kit/signin-shared/test-pin.mjs": readFileSync(SCRIPT, "utf8") });
+  try {
+    const copy = path.join(root, "vendor/app-kit/signin-shared/test-pin.mjs");
+    execFileSync(process.execPath, [copy, "--write", "--commit", "b".repeat(40), "--kits", "services", root], { encoding: "utf8", stdio: "pipe" });
+    const rec = JSON.parse(readFileSync(path.join(root, PIN_FILE), "utf8"));
+    assert.deepEqual(Object.keys(rec.files).sort(), ["vendor/app-kit/services/mail.js", "vendor/app-kit/signin-shared/test-pin.mjs"]);
+    execFileSync(process.execPath, [copy, root], { encoding: "utf8", stdio: "pipe" });
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("the shop's shape writes its pin at the app root: an assets/images/services folder beside functions/vendor/app-kit (app-kit #59)", () => {
+  const root = app({
+    "functions/vendor/app-kit/signin-memberspark/memberspark.js": "x\n",
+    "functions/vendor/app-kit/signin-shared/test-pin.mjs": readFileSync(SCRIPT, "utf8"),
+    "functions/vendor/app-kit/membership/membership.js": "m\n",
+    "functions/vendor/app-kit/agents/agents.js": "a\n",
+    "functions/vendor/app-kit/ui-memberspark/initials.js": "i\n",
+    "functions/vendor/app-kit/ui-shared/account-control.js": "c\n",
+    "functions/vendor/app-kit/services/mail.js": "// mail\n",
+    "assets/images/services/link.svg": "<svg/>\n",
+  });
+  try {
+    const rec = buildPin(root, { commit: "c".repeat(40), pinned_on: "2026-11-29", kits: ["signin-memberspark", "services"] });
+    assert.ok(Object.keys(rec.files).every((f) => f.startsWith("functions/vendor/app-kit/")));
+    assert.ok("functions/vendor/app-kit/services/mail.js" in rec.files);
+    writeFileSync(path.join(root, PIN_FILE), JSON.stringify(rec));
+    assert.equal(checkPin(root).ok, true);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("FundingSpark's shape: --write from vendor/app-kit's copy passes over the app's own docs/agents (app-kit #59)", () => {
+  const root = app({
+    "vendor/app-kit/signin-memberspark/memberspark.js": "x\n",
+    "vendor/app-kit/signin-shared/test-pin.mjs": readFileSync(SCRIPT, "utf8"),
+    "vendor/app-kit/membership/membership.js": "m\n",
+    "vendor/app-kit/agents/agents.js": "a\n",
+    "vendor/app-kit/ui-memberspark/initials.js": "i\n",
+    "vendor/app-kit/ui-shared/account-control.js": "c\n",
+    "docs/agents/brief.md": "# the app's own\n",
+  });
+  try {
+    const copy = path.join(root, "vendor/app-kit/signin-shared/test-pin.mjs");
+    execFileSync(process.execPath, [copy, "--write", "--commit", "d".repeat(40), "--kits", "signin-memberspark", root], { encoding: "utf8", stdio: "pipe" });
+    const rec = JSON.parse(readFileSync(path.join(root, PIN_FILE), "utf8"));
+    assert.ok("vendor/app-kit/agents/agents.js" in rec.files);
+    assert.equal(Object.keys(rec.files).some((f) => f.startsWith("docs/")), false);
+    execFileSync(process.execPath, [copy, root], { encoding: "utf8", stdio: "pipe" });
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("agents/ pins alone, with the checker and no sign-in kit (app-kit #137)", () => {
+  const root = app({ "kit/agents/agents.js": "a\n", "kit/agents/test/centre.mjs": "c\n", "kit/signin-shared/test-pin.mjs": "// pin\n" });
+  try {
+    const rec = buildPin(root, { commit: "a".repeat(40), pinned_on: "2026-11-29", kits: ["agents"] });
+    assert.deepEqual(Object.keys(rec.files).sort(), ["kit/agents/agents.js", "kit/agents/test/centre.mjs", "kit/signin-shared/test-pin.mjs"]);
+    assert.equal(checkPin(root, rec).ok, true);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

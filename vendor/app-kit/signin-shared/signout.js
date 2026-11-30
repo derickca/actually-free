@@ -9,7 +9,7 @@
 // The switch-account warning stands wherever a person could switch
 // accounts while still signed in.
 
-import { escapeHtml, htmlPage, htmlResponse, readCookie } from "./html.js";
+import { escapeHtml, htmlResponse, readCookie, shellOf } from "./html.js";
 
 export const SWITCH_ACCOUNT_WARNING = "Until you sign out, anyone using this browser continues as you.";
 
@@ -17,7 +17,8 @@ export function switchAccountWarning() {
   return `<p class="app-kit-switch-account">${escapeHtml(SWITCH_ACCOUNT_WARNING)}</p>`;
 }
 
-export async function signOut(request, { store, cookieName, page }) {
+export async function signOut(request, { store, cookieName, page, shell }) {
+  const render = shellOf(shell);
   if (request.method !== "POST") {
     return new Response("Sign out with the sign-out button.", { status: 405, headers: { allow: "POST" } });
   }
@@ -27,7 +28,7 @@ export async function signOut(request, { store, cookieName, page }) {
   }
   const id = readCookie(request, cookieName);
   if (id) await store.end(id);
-  const html = htmlPage(page.title, `<main><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.body)}</p></main>`);
+  const html = render(page.title, `<main><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.body)}</p></main>`, { kind: "signed_out", status: 200 });
   return htmlResponse(html, 200, {
     "set-cookie": `${cookieName}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
   });

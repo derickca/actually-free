@@ -14,9 +14,15 @@ const MODULE = readFileSync(new URL("../account-control.js", import.meta.url), "
 test("accountControlHtml: a button with aria-expanded false and aria-controls, the menu hidden right after it", () => {
   const html = accountControlHtml({ id: "acct", label: "Account", button: "<span>AB</span>", items: [{ href: "/account", label: "Your account" }, { href: "/x?a=1&b=2", label: "<Sign out>" }] });
   assert.match(html, /^<div data-ak-ui data-ak-account>/);
-  assert.match(html, /<button type="button" data-ak-account-button aria-expanded="false" aria-controls="acct-menu" aria-label="Account"><span>AB<\/span><\/button><ul id="acct-menu" data-ak-account-menu hidden>/);
+  assert.match(html, /<button type="button" data-ak-account-button aria-haspopup="true" aria-expanded="false" aria-controls="acct-menu" aria-label="Account"><span>AB<\/span><\/button><ul id="acct-menu" data-ak-account-menu hidden>/);
   assert.match(html, /<li><a href="\/x\?a=1&amp;b=2">&lt;Sign out&gt;<\/a><\/li>/);
   assert.ok(html.indexOf("data-ak-account-button") < html.indexOf("data-ak-account-menu"), "the menu follows its button, so Tab order is kept");
+});
+
+test("accountControlHtml shows who is signed in above the menu's links, escaped and not a link (litfish #540)", () => {
+  const html = accountControlHtml({ id: "acct", label: "Account · a@b.ca", who: "a<b>@b.ca", items: [{ href: "/account", label: "Account" }] });
+  assert.match(html, /<ul id="acct-menu" data-ak-account-menu hidden><li data-ak-account-who>a&lt;b&gt;@b.ca<\/li><li><a href="\/account">Account<\/a><\/li><\/ul>/);
+  assert.doesNotMatch(accountControlHtml({ id: "acct", label: "Account", items: [] }), /data-ak-account-who/, "no who, no line");
 });
 
 test("accountControlHtml refuses an id that is not a plain name and a control with no label", () => {

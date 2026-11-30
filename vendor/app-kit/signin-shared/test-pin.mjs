@@ -11,13 +11,19 @@
 // changed only line endings still matches. signin-shared is pinned with
 // any signin-* kit, since both sign-in kits are built on it; ui-shared
 // with any other ui-* kit, for the same reason (app-kit #81); and agents
-// and membership/ with signin-memberspark, which loads them.
+// and membership/ with signin-memberspark, which loads them. With no
+// signin-* kit, the checker itself, signin-shared/test-pin.mjs, is still
+// copied and pinned, so an edit to it fails like any other (app-kit #55).
 //
 //   node signin-shared/test-pin.mjs [appRoot]
 //     exit 0: every copied file matches; 1: a file is changed, extra or
 //     missing; 2: the check could not run (no record, bad record).
-//   node signin-shared/test-pin.mjs --write --commit <sha> --kits a,b [appRoot]
-//     writes the record for the copy as it stands.
+//   node signin-shared/test-pin.mjs --write --commit <sha> --kits a,b [--kit-root dir] [appRoot]
+//     writes the record for the copy as it stands. The kit folders are
+//     the ones that sit together under one kit root, so an app's own
+//     folder named like a kit (functions/api/ops, .claude/agents) is not
+//     taken for one (app-kit #102, #105). The kit root is --kit-root, or
+//     the copy this script runs from when it sits inside the app.
 
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
@@ -86,15 +92,57 @@ function kitDirOf(file, name) {
   return i < 0 || i === parts.length - 1 ? null : parts.slice(0, i + 1).join("/");
 }
 
-export function buildPin(root, { commit, pinned_on, kits }) {
+const parentOf = (rel) => rel.split("/").slice(0, -1).join("/");
+const under = (dir, name) => (dir ? dir + "/" + name : name);
+
+// Each pinned kit's folder. Named a kit root, only there; otherwise the
+// one kit root every pinned kit's folder shares, or, with no shared one,
+// each kit's only folder.
+function kitDirs(root, names, kitRoot) {
+  if (kitRoot !== undefined) {
+    const base = posix(kitRoot).replace(/^\.\/?|\/$/g, "");
+    return names.map((name) => {
+      const d = under(base, name);
+      if (!existsSync(path.join(root, d))) throw new Error(`no ${name}/ folder under ${base || "."}`);
+      return d;
+    });
+  }
+  const found = names.map((name) => findKitDirs(root, name));
+  names.forEach((name, i) => { if (found[i].length === 0) throw new Error(`no ${name}/ folder under ${root}`); });
+  const shared = found.map((dirs) => new Set(dirs.map(parentOf))).reduce((a, b) => new Set([...a].filter((p) => b.has(p))));
+  if (shared.size === 1) {
+    const [base] = shared;
+    return names.map((name) => under(base, name));
+  }
+  return names.map((name, i) => {
+    if (found[i].length > 1) throw new Error(`more than one ${name}/ folder: ${found[i].join(", ")}; name the kit root with --kit-root`);
+    return found[i][0];
+  });
+}
+
+const TOOL = "signin-shared/test-pin.mjs";
+const endsInTool = (f) => f === TOOL || f.endsWith("/" + TOOL);
+
+export function buildPin(root, { commit, pinned_on, kits, kitRoot }) {
+  const names = pinnedKits(kits);
+  const dirs = kitDirs(root, names, kitRoot);
   const files = {};
-  for (const name of pinnedKits(kits)) {
-    const dirs = findKitDirs(root, name);
-    if (dirs.length === 0) throw new Error(`no ${name}/ folder under ${root}`);
-    if (dirs.length > 1) throw new Error(`more than one ${name}/ folder: ${dirs.join(", ")}`);
-    for (const f of filesUnder(root, dirs[0]).sort()) files[f] = hashFile(path.join(root, f));
+  for (const dir of dirs) {
+    for (const f of filesUnder(root, dir).sort()) files[f] = hashFile(path.join(root, f));
+  }
+  if (!names.includes("signin-shared")) {
+    const base = kitRoot !== undefined ? posix(kitRoot).replace(/^\.\/?|\/$/g, "") : parentOf(dirs[0]);
+    const tool = under(base, TOOL);
+    if (!existsSync(path.join(root, tool))) throw new Error(`no ${TOOL} under ${base || "."}: the checker is copied with every kit`);
+    files[tool] = hashFile(path.join(root, tool));
   }
   return { commit, pinned_on, kits: [...kits], files };
+}
+
+// The copy this script runs from, as a kit root inside the app, if it is one.
+function ownKitRoot(root) {
+  const rel = path.relative(root, path.dirname(path.dirname(fileURLToPath(import.meta.url))));
+  return rel && !rel.startsWith("..") && !path.isAbsolute(rel) ? posix(rel) : undefined;
 }
 
 export function readPin(root) {
@@ -110,7 +158,9 @@ export function checkPin(root, rec = readPin(root)) {
   const missing = [];
   const extra = [];
   const dirs = new Set();
-  for (const name of pinnedKits(rec.kits)) {
+  const names = pinnedKits(rec.kits);
+  if (!names.includes("signin-shared") && !recorded.some(endsInTool)) missing.push(TOOL);
+  for (const name of names) {
     const mine = new Set(recorded.map((f) => kitDirOf(f, name)).filter(Boolean));
     if (mine.size === 0) missing.push(name + "/");
     for (const d of mine) dirs.add(d);
@@ -142,6 +192,7 @@ function main(argv) {
   if (write) args.splice(args.indexOf("--write"), 1);
   const commit = take("--commit");
   const kits = take("--kits");
+  const kitRoot = take("--kit-root");
   const root = path.resolve(args[0] ?? process.cwd());
 
   if (write) {
@@ -149,7 +200,7 @@ function main(argv) {
       console.error("--write needs --commit <40-hex sha> and --kits a,b");
       return 2;
     }
-    const rec = buildPin(root, { commit, pinned_on: new Date().toISOString().slice(0, 10), kits: kits.split(",") });
+    const rec = buildPin(root, { commit, pinned_on: new Date().toISOString().slice(0, 10), kits: kits.split(","), kitRoot: kitRoot ?? ownKitRoot(root) });
     writeFileSync(path.join(root, PIN_FILE), JSON.stringify(rec, null, 2) + "\n");
     console.log(`wrote ${PIN_FILE}: ${Object.keys(rec.files).length} files at ${commit}`);
     return 0;

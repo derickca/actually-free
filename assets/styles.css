@@ -787,6 +787,56 @@ a.store-badge:hover { filter: brightness(0.96); }
   width: 20px;
   height: 20px;
 }
+/* app-kit #141: signed in, the initials are the menu's button, and the
+   menu holds the name, the app's rows and the one Sign out. */
+button.ms-account {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.ms-account-menu {
+  position: relative;
+  display: inline-block;
+}
+.ms-account-menu > [data-ak-account-menu] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  min-width: 14rem;
+  max-width: calc(100vw - 16px);
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--surface, Canvas);
+  color: var(--text, CanvasText);
+  border: 1px solid var(--border, currentColor);
+  border-radius: 8px;
+}
+.ms-account-menu li > a,
+.ms-account-menu li > form > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ms-account-menu li > form { margin: 0; }
+.ms-account-menu [data-ms-account-name] {
+  padding: 8px 16px;
+  font-weight: 600;
+}
 .ms-account__pop {
   position: absolute;
   right: calc(100% + 4px);

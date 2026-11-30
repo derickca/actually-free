@@ -187,3 +187,47 @@ test("a sent store stands in for db; a store missing has or add throws", () => {
     assert.throws(() => init({ product: "dinnertips", search: { ...base, sent } }), /search\.sent/);
   }
 });
+
+test("keyFileAttempts waits keyFileWaitMs between tries while a fresh deploy's key file propagates (#108)", async () => {
+  const calls = [];
+  const waits = [];
+  const problems = [];
+  let tries = 0;
+  const fetch = async (url, init = {}) => {
+    calls.push(String(url));
+    if (String(url).endsWith(".txt")) return ++tries < 3 ? new Response("not yet", { status: 404 }) : new Response(KEY, { status: 200 });
+    return new Response("", { status: 200 });
+  };
+  const svc = init({ product: "writers-atlas", search: { key: KEY, host: HOST, sent: memorySent(), problem: (p) => problems.push(p), keyFileAttempts: 5, keyFileWaitMs: 2000 } },
+    { fetch, now: () => DAY, sleep: async (ms) => { waits.push(ms); } });
+  const out = await svc.search.notify([page(1)]);
+  assert.deepEqual(out, { ok: true, status: 200, sent: 1, dropped: 0 });
+  assert.equal(tries, 3);
+  assert.deepEqual(waits, [2000, 2000]);
+  assert.deepEqual(problems, []);
+});
+
+test("a key file that never answers fails after keyFileAttempts tries, told once (#108)", async () => {
+  const waits = [];
+  const problems = [];
+  let tries = 0;
+  const fetch = async (url) => { if (String(url).endsWith(".txt")) { tries++; return new Response("", { status: 404 }); } throw new Error("must not post"); };
+  const svc = init({ product: "writers-atlas", search: { key: KEY, host: HOST, sent: memorySent(), problem: (p) => problems.push(p), keyFileAttempts: 3 } },
+    { fetch, now: () => DAY, sleep: async (ms) => { waits.push(ms); } });
+  const out = await svc.search.notify([page(1)]);
+  assert.equal(out.error, "key_file");
+  assert.equal(tries, 3);
+  assert.equal(waits.length, 2);
+  assert.ok(waits.every((ms) => ms > 0));
+  assert.equal(problems.length, 1);
+});
+
+test("keyFileAttempts defaults to one try, and must be a whole number from 1 to 30 (#108)", async () => {
+  let tries = 0;
+  const fetch = async () => { tries++; return new Response("", { status: 404 }); };
+  const base = { key: KEY, host: HOST, sent: memorySent(), problem() {} };
+  await init({ product: "p", search: base }, { fetch, now: () => DAY, sleep: async () => { throw new Error("no wait on one try"); } }).search.notify([page(1)]);
+  assert.equal(tries, 1);
+  for (const keyFileAttempts of [0, 1.5, 31, "3"]) assert.throws(() => init({ product: "p", search: { ...base, keyFileAttempts } }), /keyFileAttempts/);
+  assert.throws(() => init({ product: "p", search: { ...base, keyFileWaitMs: -1 } }), /keyFileWaitMs/);
+});

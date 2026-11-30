@@ -7,10 +7,13 @@
 // database (a static site's Node build step) passes its own day's list as
 // search.sent, two calls: has(url, day) and add(urls, day); memorySent()
 // is one that only drops repeats within one run. The app's
-// <key>.txt must answer at its host root before anything is sent. A
+// <key>.txt must answer at its host root before anything is sent; right
+// after a deploy it may still be propagating, so keyFileAttempts tries it
+// that many times, keyFileWaitMs apart (#108). A
 // failure is told once to the app's problem hook as search_notify_failed.
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const BATCH = 10_000;
+const KEY_FILE_WAIT_MS = 5_000;
 
 // The day's list in the app's D1. The has() calls of one notify share one
 // read of the day, so 10,000 URLs cost one query, not 10,000.
@@ -52,8 +55,8 @@ export function memorySent() {
   };
 }
 
-export function searchClient(product, config, { fetch, now }) {
-  const { key, host, problem } = config;
+export function searchClient(product, config, { fetch, now, sleep }) {
+  const { key, host, problem, keyFileAttempts = 1, keyFileWaitMs = KEY_FILE_WAIT_MS } = config;
   const sent = config.sent ?? d1Sent(config.db, now);
   const keyLocation = `https://${host}/${key}.txt`;
 
@@ -69,6 +72,15 @@ export function searchClient(product, config, { fetch, now }) {
   }
 
   async function keyFileAnswers() {
+    let answer = await keyFileOnce();
+    for (let tried = 1; !answer.ok && tried < keyFileAttempts; tried++) {
+      await sleep(keyFileWaitMs);
+      answer = await keyFileOnce();
+    }
+    return answer;
+  }
+
+  async function keyFileOnce() {
     try {
       const r = await fetch(keyLocation, { method: "GET" });
       const body = (await r.text()).trim();

@@ -18,6 +18,17 @@ export function safeReturnPath(value) {
   return value;
 }
 
+// A product's page shell: shell(title, mainHtml, { kind, status, code })
+// answers the whole document in the product's look. title is plain text
+// (the shell escapes it); mainHtml is the kit's escaped <main>. kind is
+// one of start, fresh, link_sent, signed_out, refusal; code is the
+// refusal code. With no shell, the kit's bare page.
+export function shellOf(shell) {
+  if (shell === undefined || shell === null) return (title, mainHtml) => htmlPage(title, mainHtml);
+  if (typeof shell !== "function") throw new Error("page shell: pass a function shell(title, mainHtml, { kind, status, code })");
+  return shell;
+}
+
 export function htmlPage(title, bodyHtml) {
   return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
     `<title>${escapeHtml(title)}</title></head><body>${bodyHtml}</body></html>`;

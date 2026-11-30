@@ -15,7 +15,7 @@ test("signed out: the app's classes follow the kit's own", () => {
 
 test("signed in: the app's classes follow the kit's own", () => {
   assert.match(accountSignedInHtml({ letters: "TP", combo: "Contour", className: "ms-icon-btn ms-header__shortcut--row2", prefix: "hdr1" }),
-    /^<a class="ms-account ms-account--in ms-icon-btn ms-header__shortcut--row2" href="\/account" aria-label="Account" data-ak-ui data-ms-account-in><svg /);
+    /^<a class="ms-account ms-account--in ms-icon-btn ms-header__shortcut--row2" href="\/account" aria-label="TP, Account" data-ak-ui data-ms-account-in><svg /);
   assert.match(accountSignedInHtml({ letters: "TP", combo: "Contour", className: "<b>" }), /^<a class="ms-account ms-account--in &lt;b&gt;" /);
   assert.match(accountSignedInHtml({ letters: "TP", combo: "Contour" }), /^<a class="ms-account ms-account--in" href=/);
 });

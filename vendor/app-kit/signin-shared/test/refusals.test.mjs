@@ -58,3 +58,16 @@ test("a refusal page carries no script at all", async () => {
   const html = await refusalPages(WORDS)("expired").text();
   assert.doesNotMatch(html, /<script|\son\w+=/i);
 });
+
+// #68: a product shows the kit's words in its own look.
+test("a page shell renders the refusal in the product's look; the code and status stay the kit's", async () => {
+  const seen = [];
+  const shell = (title, main, info) => { seen.push({ title, info }); return `<!doctype html><html><body class="product"><header>Product</header>${main}</body></html>`; };
+  const res = refusalPages(WORDS, { shell })("suspended");
+  assert.equal(res.status, 403);
+  assert.equal(res.headers.get("x-refusal-code"), "suspended");
+  const html = await res.text();
+  assert.match(html, /<body class="product"><header>Product<\/header><main data-reason="suspended"><h1>Title suspended<\/h1>/);
+  assert.deepEqual(seen, [{ title: "Title suspended", info: { kind: "refusal", status: 403, code: "suspended" } }]);
+  assert.throws(() => refusalPages(WORDS, { shell: "not a function" }), /shell/);
+});

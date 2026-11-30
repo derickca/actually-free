@@ -58,3 +58,14 @@ test("sign-out by GET, or from another site, is refused and ends nothing", async
   assert.equal(cross.status, 403);
   assert.notEqual(await store.get("so-this"), null);
 });
+
+test("a page shell renders the signed-out page in the product's look (#68)", async () => {
+  const store = await setup();
+  const seen = [];
+  const shell = (title, main, info) => { seen.push({ title, info }); return `<html><body class="product">${main}</body></html>`; };
+  const res = await signOut(post("app_session=so-this"), { store, cookieName: "app_session", page: PAGE, shell });
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /<body class="product"><main><h1>You have signed out<\/h1>/);
+  assert.deepEqual(seen, [{ title: PAGE.title, info: { kind: "signed_out", status: 200 } }]);
+  assert.equal(await store.get("so-this"), null);
+});

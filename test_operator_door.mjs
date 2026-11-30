@@ -103,6 +103,7 @@ function mintAssertion(overrides = {}, drop = [], headerOverrides = {}) {
     aud: PRODUCT,
     sub: ADMIN_ID,
     sid: "sess-1",
+    ops: [PRODUCT], // an owner session's Ops claim (app-kit ops v1.1.0, #104)
     jti: "lookup-1",
     q: "errors",
     subject: PRODUCT,
@@ -287,8 +288,8 @@ function plant(kv, family, entry) {
 
 // ---------- which shape may ask a standing question ----------
 // The contract's exception: the per-product questions are the
-// centre's, asked as itself; an owner's session is admitted for
-// the owner's questions (explain_finding here) and not for these.
+// centre's, asked as itself; since app-kit ops v1.1.0 an owner's
+// session (with an Ops claim covering this product) may ask them too.
 {
   const owner = await callDoor({
     lookup_id: "lookup-1",
@@ -296,14 +297,28 @@ function plant(kv, family, entry) {
     subject: PRODUCT,
     assertion: mintAssertion({}),
   });
+  // app-kit v1.1.0: Admin reads the standing answers too (#107).
   check(
-    "an owner's session is not admitted for a standing question",
-    owner.status === 403,
+    "an owner's session is admitted for a standing question, as Admin reads them",
+    owner.status === 200,
     "status " + owner.status
   );
+  const noOps = await callDoor({
+    lookup_id: "lookup-1",
+    question: "errors",
+    subject: PRODUCT,
+    assertion: mintAssertion({ ops: undefined }),
+  });
+  check(
+    "an owner's session whose Ops claim does not cover this product is refused",
+    noOps.status === 401,
+    "status " + noOps.status
+  );
+  // The owner's call above was admitted and audited; the refused
+  // calls (no Ops claim, machinery) wrote nothing of their own.
   check(
     "a call refused at the admission table writes no audit lookup",
-    (await familyEntries(KV, "operator-lookup")).length === 0
+    (await familyEntries(KV, "operator-lookup")).length === 1
   );
   const system = await callDoorOk({
     lookup_id: "lookup-1",
@@ -323,11 +338,11 @@ function plant(kv, family, entry) {
   const lookups = await familyEntries(KV, "operator-lookup");
   check(
     "the audit entry stands from the call, naming the asker, the subject, the question and the centre's road",
-    lookups.length === 1 &&
-      lookups[0].by === "system" &&
-      lookups[0].subject === PRODUCT &&
-      lookups[0].question === "errors" &&
-      lookups[0].road === "centre",
+    lookups.length === 2 &&
+      lookups[1].by === "system" &&
+      lookups[1].subject === PRODUCT &&
+      lookups[1].question === "errors" &&
+      lookups[1].road === "centre",
     JSON.stringify(lookups)
   );
 }

@@ -4,10 +4,10 @@
 // code to a page; the product supplies only the words, one { title, body }
 // per code, and refusalPages() refuses words that miss a code.
 //
-//   const refuse = refusalPages(words);
+//   const refuse = refusalPages(words, { shell }); // shell: html.js shellOf
 //   return refuse("expired");
 
-import { escapeHtml, htmlPage, htmlResponse } from "./html.js";
+import { escapeHtml, htmlResponse, shellOf } from "./html.js";
 
 export const REFUSAL_CODES = Object.freeze([
   "cancelled", "failed", "no_flow", "expired", "suspended", "not_allowed", "needs_fresh_sign_in", "shared_device_refused", "unavailable",
@@ -20,7 +20,8 @@ const STATUS = {
   unavailable: 503,
 };
 
-export function refusalPages(words) {
+export function refusalPages(words, { shell } = {}) {
+  const page = shellOf(shell);
   for (const key of Object.keys(words || {})) {
     if (!REFUSAL_CODES.includes(key)) throw new Error(`refusal words: unknown code "${key}"`);
   }
@@ -33,7 +34,7 @@ export function refusalPages(words) {
   return function refuse(code) {
     if (!REFUSAL_CODES.includes(code)) throw new Error(`not a refusal code: ${JSON.stringify(code)}`);
     const w = words[code];
-    const html = htmlPage(w.title, `<main data-reason="${code}"><h1>${escapeHtml(w.title)}</h1><p>${escapeHtml(w.body)}</p></main>`);
+    const html = page(w.title, `<main data-reason="${code}"><h1>${escapeHtml(w.title)}</h1><p>${escapeHtml(w.body)}</p></main>`, { kind: "refusal", status: STATUS[code], code });
     return htmlResponse(html, STATUS[code], { "x-refusal-code": code });
   };
 }

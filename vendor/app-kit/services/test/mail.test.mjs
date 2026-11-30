@@ -31,14 +31,14 @@ function config(extra = {}) {
 
 const LETTER = { to: "pat.sample@example.test", from: "hello@example.test", kind: "receipt", subject: "Your receipt", text: "Thanks.", idempotencyKey: "receipt-41" };
 
-test("init refuses a missing product or a mail block without its key, sender, address or feedback link", () => {
+test("init refuses a missing product or a mail block without its key, sender or feedback link", () => {
   assert.throws(() => init({ mail: config().mail }), /product/);
-  for (const field of ["key", "from", "senderName", "mailingAddress", "feedbackUrl"]) {
+  for (const field of ["key", "from", "senderName", "feedbackUrl"]) {
     const mail = { ...config().mail };
     delete mail[field];
     assert.throws(() => init({ product: "example-app", mail }), new RegExp(field));
   }
-  assert.throws(() => init({ product: "example-app", feedback: {} }), /feedback.*key/);
+  assert.throws(() => init({ product: "example-app", feedback: { key: 42 } }), /feedback.*key/);
   assert.throws(() => init({ product: "example-app", stats: {} }), /stats.*key/);
 });
 
@@ -85,6 +85,18 @@ test("the kit appends one footer: sender name, mailing address, feedback link", 
   assert.equal(text, "Thanks.\n\n--\nExample App\n1 Invented Road, Testville\nFeedback: https://example.test/feedback\n");
   assert.equal(text.split("Feedback:").length, 2);
   assert.match(html, /<p>Thanks\.<\/p><hr><p>Example App<br>1 Invented Road, Testville<br><a href="https:\/\/example\.test\/feedback">Feedback<\/a><\/p><\/body><\/html>$/);
+});
+
+test("with no mailing address the footer carries the sender name and feedback link only, no blank line (#77)", async () => {
+  for (const mailingAddress of [undefined, ""]) {
+    const r = recorder();
+    const s = init(config({ mailingAddress }), { fetch: r.fetch, now: () => NOW });
+    await s.mail.send({ ...LETTER, html: "<html><body><p>Thanks.</p></body></html>" });
+    const { text, html } = r.calls[0].body;
+    assert.equal(text, "Thanks.\n\n--\nExample App\nFeedback: https://example.test/feedback\n");
+    assert.match(html, /<p>Thanks\.<\/p><hr><p>Example App<br><a href="https:\/\/example\.test\/feedback">Feedback<\/a><\/p><\/body><\/html>$/);
+  }
+  assert.throws(() => init(config({ mailingAddress: 42 })), /mailingAddress/);
 });
 
 test("the footer escapes what goes into HTML", async () => {
@@ -205,4 +217,70 @@ test("sendSignInLink with no direct provider still alarms, and reports the send 
 test("sendSignInLink is for sign-in kinds only", async () => {
   const s = init(config(), { fetch: recorder().fetch, now: () => NOW });
   await assert.rejects(s.mail.sendSignInLink({ ...LETTER, kind: "receipt" }), /sign-in/);
+});
+
+test("footer: false sends the body as given, for a product that applies its own ruled block (#56)", async () => {
+  const r = recorder();
+  const { feedbackUrl, mailingAddress, ...mail } = config({ footer: false }).mail;
+  const s = init({ product: "example-app", mail }, { fetch: r.fetch, now: () => NOW });
+  await s.mail.send({ ...LETTER, text: "Thanks.\n\nExample App © 2026\n", html: "<html><body><p>Thanks.</p><p>Example App © 2026</p></body></html>" });
+  const b = r.calls[0].body;
+  assert.equal(b.text, "Thanks.\n\nExample App © 2026\n");
+  assert.equal(b.html, "<html><body><p>Thanks.</p><p>Example App © 2026</p></body></html>");
+  assert.equal(b.from_name, "Example App");
+  assert.throws(() => init(config({ footer: "no" })), /footer/);
+  assert.throws(() => init({ product: "example-app", mail: { ...mail, footer: undefined } }), /feedbackUrl/, "without footer: false the kit's block still needs its feedback link");
+});
+
+test("with footer: false, sendSignInLink's direct road carries the body as given too (#56)", async () => {
+  const sent = [];
+  const s = init(config({ footer: false, direct: async (m) => { sent.push(m); } }), { fetch: async () => { throw new TypeError("down"); }, now: () => NOW });
+  await s.mail.sendSignInLink({ to: "pat.sample@example.test", subject: "Sign in", text: "Your link", idempotencyKey: "link-1" });
+  assert.equal(sent[0].text, "Your link");
+});
+
+test('footer: "memberspark" appends MS-MAIL-1 word for word, the typed flag in both parts (#136)', async () => {
+  const r = recorder();
+  const { feedbackUrl, ...mail } = config({ footer: "memberspark", senderName: "FundingSpark" }).mail;
+  const s = init({ product: "fundingspark", mail }, { fetch: r.fetch, now: () => NOW });
+  await s.mail.send({ ...LETTER, html: "<html><body><p>Thanks.</p></body></html>" });
+  const { text, html } = r.calls[0].body;
+  assert.equal(text, "Thanks.\n\nFundingSpark © 2026\nBy MemberSpark, a BC non-profit\n1 Invented Road, Testville 🇨🇦\n");
+  assert.equal(html, "<html><body><p>Thanks.</p><p>FundingSpark © 2026<br>By MemberSpark, a BC non-profit<br>1 Invented Road, Testville 🇨🇦</p></body></html>");
+  assert.doesNotMatch(text, /Feedback:|--/);
+});
+
+test('footer: "memberspark" takes the year of the send and refuses a missing mailing address (#136)', async () => {
+  const r = recorder();
+  const s = init(config({ footer: "memberspark" }), { fetch: r.fetch, now: () => Date.UTC(2027, 0, 1) });
+  await s.mail.send(LETTER);
+  assert.match(r.calls[0].body.text, /\nExample App © 2027\n/);
+  for (const mailingAddress of [undefined, ""]) assert.throws(() => init(config({ footer: "memberspark", mailingAddress })), /mailingAddress/);
+  assert.throws(() => init(config({ footer: "Memberspark" })), /footer/);
+});
+
+test("mail.check signs a call to the non-writing check road (derickca/mail-service#178), as /send is signed", async () => {
+  const r = recorder(() => new Response(JSON.stringify({ ok: true, app: "example-app" }), { status: 200 }));
+  const kit = init(config(), { fetch: async (url, i) => { r.calls.push({ url: String(url), init: i }); return new Response(JSON.stringify({ ok: true, app: "example-app" }), { status: 200 }); }, now: () => NOW, nonce: () => "n-1" });
+  const out = await kit.mail.check();
+  assert.deepEqual(out, { ok: true, status: 200, app: "example-app" });
+  const { url, init: sent } = r.calls[0];
+  assert.equal(url, "https://mail.certifiable.media/send/check");
+  assert.equal(sent.method, "POST");
+  const h = sent.headers;
+  assert.equal(h["x-mail-app"], "example-app");
+  assert.equal(h["x-mail-key"], KEY);
+  const canonical = ["POST", "/send/check", String(NOW / 1000), "n-1", createHash("sha256").update(sent.body).digest("hex")].join("\n");
+  assert.equal(h["x-mail-signature"], createHmac("sha256", KEY).update(canonical).digest("hex"));
+});
+
+test("mail.check over a service binding sends the key as a bearer, and is red on 401 or no answer", async () => {
+  const seen = [];
+  const binding = { fetch: async (url, i) => { seen.push({ url: String(url), init: i }); return new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 }); } };
+  const kit = init(config({ binding }), { fetch: async () => { throw new Error("fetch is not used over a binding"); }, now: () => NOW, nonce: () => "n-1" });
+  assert.deepEqual(await kit.mail.check(), { ok: false, status: 401, error: "unauthorized" });
+  assert.equal(seen[0].url, "https://mail.certifiable.media/send/check");
+  assert.equal(seen[0].init.headers.authorization, `Bearer ${KEY}`);
+  const gone = init(config(), { fetch: async () => { throw new Error("no route"); }, now: () => NOW, nonce: () => "n-1" });
+  assert.deepEqual(await gone.mail.check(), { ok: false, status: 0, error: "unreachable" });
 });
