@@ -113,7 +113,7 @@ check(
   !/dasharray/i.test(read("vendor/app-kit/ui-memberspark/account.js")) &&
     !/dasharray/i.test(UI_MEMBERSPARK_ACCOUNT_CSS)
 );
-check("the pin is app-kit v1.4.0 (72f246d)", pin.commit.startsWith("72f246d"));
+check("the pin is app-kit v1.5.0 (60a17a0)", pin.commit.startsWith("60a17a0"));
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

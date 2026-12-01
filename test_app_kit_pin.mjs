@@ -59,15 +59,15 @@ check(
     "vendor/app-kit/ui-shared/test/admin-places-152.test.mjs" in rec.files,
   rec.commit
 );
-// Issue #74, kept at v1.4.0 (#75): app-kit v1.3.0 (AK-1a, the admin-place guard). The kit's
+// Issue #74, kept at v1.5.0 (#76): app-kit v1.3.0 (AK-1a, the admin-place guard). The kit's
 // guard answers the app's own 404 to anyone who is not a signed-in
 // admin. This site has no signed-in person and no admin place (#70),
 // so it has nothing to put behind the guard: every admin address is
 // the ordinary 404 already (test_ops_removed.py). It takes the
 // release so its copy is the current one.
 check(
-  "the pin is app-kit v1.4.0 and the copy carries the admin-place guard",
-  rec.commit === "72f246d33bce82fd85eae9402c4b31e93dbd8a9d" &&
+  "the pin is app-kit v1.5.0 and the copy carries the admin-place guard",
+  rec.commit === "60a17a0d88b30020df7d99f596f522c241c67e3b" &&
     "vendor/app-kit/ops/guard.js" in rec.files &&
     /adminPlaceGuard/.test(readFileSync(join(ROOT, "vendor/app-kit/ops/guard.js"), "utf8")),
   rec.commit
