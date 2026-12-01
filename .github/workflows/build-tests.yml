@@ -4,9 +4,7 @@ name: Build Tests
 # this repo's own self-hosted runner on Certifiable99 (issue #58),
 # so a change can be proven on the runner's machine rather than on
 # the machine that wrote it. Dispatched by hand against a commit;
-# it publishes nothing and changes nothing. The run also builds the
-# Pages Functions bundle, proving the functions and the vendored
-# app-kit copy they import compile as the deploy will compile them.
+# it publishes nothing and changes nothing.
 # It does not report to the centre (--no-report): a change-time run
 # reports from the machine that runs it, as docs/E2E.md says.
 
@@ -43,9 +41,6 @@ jobs:
         run: |
           echo "Testing $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Build the Pages Functions bundle
-        run: |
-          npx --yes wrangler@4 pages functions build --outdir "$RUNNER_TEMP/functions-build"
 
       - name: Run the full Build Tests set
         run: |

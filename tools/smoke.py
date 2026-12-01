@@ -8,11 +8,6 @@ run's first minutes. Three happy paths:
   2. data/apps.json answers 200, parses, and holds listings.
   3. The first listing's page answers 200 and carries its name.
 
-And one door: the operator door (/operator/door) answers an
-empty POST with its JSON credential refusal, 401 (issues #68 and
-#70). A door whose credential does not stand answers the ordinary
-404 page, and that dark door fails the run (issue #67).
-
 Read-only. Exit 1 on any failure: in the deploy workflow that red
 run is the loud alarm the E2E standard names, there being no
 promotion to hold. Run by hand any time:
@@ -42,19 +37,6 @@ def get(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.status, resp.read().decode("utf-8", "replace")
-
-
-def knock(url):
-    """One POST of an empty JSON object: the answer's status and
-    its Content-Type. Nothing the door could act on is sent."""
-    req = urllib.request.Request(
-        url, data=b"{}", method="POST",
-        headers={**UA, "Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.status, resp.headers.get("Content-Type")
-    except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Content-Type")
 
 
 def check(name, cond, detail=""):
@@ -104,15 +86,6 @@ def run_checks(base=BASE):
                   first["name"])
         except Exception as e:
             check("listing: answers 200", False, str(e))
-
-    try:
-        status, kind = knock(base + "/operator/door")
-        check("operator door: answers its credential refusal",
-              status == 401
-              and str(kind or "").split(";")[0].strip() == "application/json",
-              f"status {status}, type {kind}")
-    except Exception as e:
-        check("operator door: answers its credential refusal", False, str(e))
 
     return list(results)
 

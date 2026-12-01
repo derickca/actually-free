@@ -160,12 +160,6 @@ def fake_fetch(url):
     return 404, "nope"
 
 
-def fake_knock(url):
-    # The operator door (issues #68 and #70): an empty POST
-    # answers the door's JSON credential refusal.
-    if url.endswith("/operator/door"):
-        return 401, "application/json"
-    return 404, "text/html; charset=utf-8"
 
 
 def main():
@@ -236,7 +230,6 @@ def main():
             "AF_SITE_BASE": "https://actually-free.com",
         }
         smoke.get = fake_fetch
-        smoke.knock = fake_knock
 
         # Case 4: a full review, then a quiet second tick.
         records = [

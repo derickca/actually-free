@@ -9,8 +9,9 @@ Actually Free is a generated static directory. The public directory
 has no backend, no sign-in of any kind and no accounts. The Ops
 page at /ops and its staff sign-in through MemberSpark were removed
 by the owner's ruling (issue #70); /ops answers the site's ordinary
-404 page. Its one Functions surface is the machine operator door
-under /operator/ (docs/OPS.md). The pages a visitor sees are built by generate.py from
+404 page. It has no Functions at all: the machine operator door
+under /operator/ and the app-kit sign-in kit were removed by the
+owner's ruling of 2026-12-01 (issue #80). The pages a visitor sees are built by generate.py from
 the seed files and committed; publishing uploads the committed
 tree. Every group below is read against that shape.
 
@@ -35,38 +36,17 @@ Build Tests run on a change, before the push, and they gate the push.
   tools/check-publish-set.py and tools/check-removal-tripwire.py
   against fixture trees and a local stub sitemap. The live site
   is never touched.
-- The Ops removal: `python3 test_ops_removed.py` — it proves the
-  removal stands (issue #70): no Function serves /ops or any
-  /auth/memberspark/ road, _routes.json sends only /operator/*,
-  no Function reads the sign-in's settings, the sign-in kit is
-  out of vendor/ and the pin, the operator door's Functions
-  still load, and generate.py's own sw.js, stylesheet and 404
-  module header match the committed files.
-- The operator door: `node test_operator_door.mjs` — it
-  drives the /operator/door and /operator/run-record Pages
-  Functions against a stub centre (a real EC signing key
-  whose key set the door reads through its fetch seam) and
-  an in-memory log store: the dark door's ordinary-404
-  face, the credential's and assertion's refusals
-  (including the machinery shape refused at the proof gate
-  and the centre-as-itself shape's fence), the audit entry
-  standing before the answer and a failed write answering
-  nothing, each standing question's shape against planted
-  records, explain_finding's recorded answer and shape
-  refusals, every act refused, and the run-record door the
-  reporter seats finishes through, read back through
-  test_standing. Real MemberSpark and the live site are
-  never touched.
-- The app-kit pin: `node test_app_kit_pin.mjs` — it runs
-  app-kit's own pin checker (vendor/app-kit/signin-shared/
-  test-pin.mjs) against app-kit.pin.json, then on a scratch
-  copy it edits, extends and trims, proving an edit to the
-  vendored kit is caught (issue #58).
+- The content-only suite: `python3 test_ops_removed.py` — it
+  proves the removal stands (issues #70 and #80): no Functions,
+  _routes.json sends nothing to them, no sign-in, ops or
+  services kit and no app-kit pin are vendored, only the
+  footer look remains, and generate.py's own sw.js and
+  stylesheet match the committed files.
 - The look kit: `node test_look_kit.mjs` — it reads the built
   pages and stylesheet and proves the footer is app-kit
   ui-memberspark's family footer around the site's own
-  words, and that the kit's account and initials styles and
-  font are served (issue #65).
+  words, and that no account or sign-in code is served
+  (issues #65 and #80).
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the
@@ -79,10 +59,8 @@ Build Tests run on a change, before the push, and they gate the push.
   refused local send that never reaches the run. The real
   intake and the real credentials are never touched.
 - The deploy smoke: `python3 test_smoke.py` — it drives
-  tools/smoke.py against a fake site and a local door stub: a
-  working site passes, a dark operator door fails its check,
-  any answer but the door's JSON 401 fails, and the knock sends
-  an empty JSON POST and reads the answer as it is. The live
+  tools/smoke.py against a fake site: a working site passes,
+  no operator address is fetched, and a site answering 404 fails. The live
   site is never touched.
 - The Release Review runner: `python3 test_release_review.py`
   — it drives tools/release-review.py against a fake deploy
@@ -168,12 +146,8 @@ and run as `python3 tools/smoke.py`, a step in
 1. The home page answers 200 and carries the directory's grid.
 2. data/apps.json answers 200, parses, and holds listings.
 3. The first listing's page answers 200 and carries its name.
-4. The operator door, /operator/door, answers an empty JSON POST
-   with its JSON credential refusal, 401 (issues #68 and #70). A
-   door whose credential does not stand answers the ordinary 404
-   page, so a dark door fails the deploy instead of passing
-   silently (#67). The knock carries no credential and asks
-   nothing the door could act on.
+
+(The operator door check was removed with the door, issue #80.)
 
 There is no preview copy and no promotion to hold, so a red smoke
 fails the deploy run: that failure is the loud alarm. A held publish
@@ -316,8 +290,7 @@ road that signs in through Google; no repo group, suite or lane
 does.
 
 Heartbeat Check is the centre's, every 30 minutes on production:
-the live site answers. Its alarms are the centre's to raise. The
-operator door's health is read by Admin through the door itself.
+the live site answers. Its alarms are the centre's to raise. 
 
 Standards Review is the centre's, twice a day: it renders the live
 site, measures the shared chrome the site standards require and
@@ -360,7 +333,7 @@ the reporter now seats the same report in the product's own store
 through its run-record door (/operator/run-record), the record the
 door's test_standing answer reads. The door ships dark: until the
 centre mints its credential and it is placed here, every call to it
-answers the site's ordinary 404.
+answers the site's ordinary 404. (All of this was removed on 2026-12-01, issue #80: the door and the local run record are gone; the centre sends stand.)
 
 The reporter credential stands minted by the centre and placed as
 the MEMBERSPARK_RESULTS_TOKEN repository secret; senders read it

@@ -1,5 +1,5 @@
-// Actually Free service worker — build 202612010447
-const CACHE = "actually-free-202612010447";
+// Actually Free service worker — build 202612011716
+const CACHE = "actually-free-202612011716";
 const PRECACHE = [
   "/", "/suggest", "/what-is-free", "/about", "/help", "/manifest.webmanifest",
   "/assets/styles.css", "/assets/app.js", "/assets/config.js",
@@ -18,10 +18,6 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
-  // The operator door is fenced from this cache by
-  // construction (issues #55 and #70): the worker never
-  // answers for it and never stores its answers.
-  if (u.pathname.startsWith("/operator/")) return;
   e.respondWith(
     caches.match(e.request).then((hit) => {
       if (hit) return hit;

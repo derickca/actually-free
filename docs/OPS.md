@@ -1,3 +1,5 @@
+> **Superseded 2026-12-01 (issue #80):** the operator door, its Functions, the app-kit sign-in kit and the run-record door were removed. This site is content-only and has no Functions, sign-in or server-side store. Passages below that describe them are history.
+
 # Admin and Ops — Actually Free
 
 How this app stands under the fleet's Admin and Ops standard. The

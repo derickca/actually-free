@@ -815,12 +815,11 @@ def site_header():
 
 
 
-# app-kit ui-memberspark (issue #65): the family footer and the
-# header account control's styles are the kit's own, rendered by
-# the kit's JavaScript from the pinned copy in vendor/app-kit/, so
-# the site keeps no footer or account drawing of its own.
+# app-kit ui-memberspark (issue #65): the family footer's markup
+# and styles are the kit's own, rendered by the kit's JavaScript
+# from the vendored copy in vendor/app-kit/ (never edited), so the
+# site keeps no footer drawing of its own. No sign-in code (#80).
 KIT_UI_DIR = os.path.join(HERE, "vendor", "app-kit", "ui-memberspark")
-KIT_FONT_URL_DIR = "/assets/fonts/"
 FOOTER_LINKS = {"about": "/about", "feedback": "/suggest",
                 "help": "/help"}
 _KIT_UI_SCRIPT = r"""
@@ -830,25 +829,19 @@ const req = JSON.parse(readFileSync(0, "utf8"));
 const kit = (f) => import(pathToFileURL(req.dir + "/" + f).href);
 const { siteFooterHtml } = await kit("footer.js");
 const { UI_MEMBERSPARK_FOOTER_CSS } = await kit("footer-styles.js");
-const { UI_MEMBERSPARK_ACCOUNT_CSS } = await kit("styles.js");
-const { INITIALS_FONT_FILE, uiMembersparkInitialsCss } = await kit("initials-styles.js");
 process.stdout.write(JSON.stringify({
   footer: siteFooterHtml(req.footer),
-  css: [UI_MEMBERSPARK_ACCOUNT_CSS,
-        uiMembersparkInitialsCss({ fontUrl: req.fontDir + INITIALS_FONT_FILE }),
-        UI_MEMBERSPARK_FOOTER_CSS].join("\n"),
-  fontFile: INITIALS_FONT_FILE,
+  css: UI_MEMBERSPARK_FOOTER_CSS,
 }));
 """
 _KIT_UI = {}
 
 
 def kit_ui():
-    """The kit's footer markup, styles and font file name, rendered
+    """The kit's footer markup and styles, rendered
     once per build by node from the pinned copy."""
     if not _KIT_UI:
         req = {"dir": KIT_UI_DIR.replace(os.sep, "/"),
-               "fontDir": KIT_FONT_URL_DIR,
                "footer": {"product": "Actually Free",
                           "year": datetime.datetime.now(
                               datetime.timezone.utc).year,
@@ -1609,12 +1602,6 @@ def build_404(forms):
 </body>
 </html>
 """
-
-
-def js_string_module(export_name, value, header):
-    """A generated JS module carrying one string, byte for byte
-    (the certifiablemedia shop's page-module shape)."""
-    return header + "export const " + export_name + " = " + json.dumps(value) + ";\n"
 
 
 def source_date(path):
@@ -3362,10 +3349,6 @@ self.addEventListener("activate", (e) => {{
 self.addEventListener("fetch", (e) => {{
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
-  // The operator door is fenced from this cache by
-  // construction (issues #55 and #70): the worker never
-  // answers for it and never stores its answers.
-  if (u.pathname.startsWith("/operator/")) return;
   e.respondWith(
     caches.match(e.request).then((hit) => {{
       if (hit) return hit;
@@ -3559,10 +3542,6 @@ def main():
           CSS_CONTENT.strip()
           + "\n\n/* ---------- app-kit ui-memberspark (issue #65) ---------- */\n"
           + kit_ui()["css"].strip() + "\n")
-    os.makedirs(os.path.join(HERE, "assets", "fonts"), exist_ok=True)
-    shutil.copyfile(
-        os.path.join(KIT_UI_DIR, "fonts", kit_ui()["fontFile"]),
-        os.path.join(HERE, "assets", "fonts", kit_ui()["fontFile"]))
     write("assets/app.js", app_js)
     write("assets/config.js", build_config_js())
     build_pwa_icons()
@@ -3570,17 +3549,6 @@ def main():
     write("manifest.webmanifest", MANIFEST)
     write("sw.js", build_sw(build_id))
     print("pwa: manifest, sw.js (%s), icons" % build_id)
-    # The operator door's 404 module (issues #32, #55 and #70):
-    # it carries build_404's exact bytes, so the door's dark face
-    # is the site's ordinary 404 page.
-    write("functions/lib/not-found-page.js", js_string_module(
-        "NOT_FOUND_HTML", not_found_html,
-        "// The site's ordinary 404 page, generated from\n"
-        "// build_404 in generate.py \u2014 do not edit by hand\n"
-        "// (issue #32). Served by functions/operator/door.js,\n"
-        "// with status 404, while the door stands dark: the\n"
-        "// same bytes Pages serves for any missing page.\n"))
-    print("operator door: not-found module written")
     write("README.md", build_readme())
     print("done: index, %d detail pages, sitemap, robots, assets, README"
           % len(apps))
