@@ -21,10 +21,10 @@ test("accountMenuHtml: the initials button opens ui-shared's menu, named by its 
   assert.match(html, /<ul id="acct-menu" data-ak-account-menu hidden>/);
 });
 
-test("accountMenuHtml: the person's name, then the app's rows, and no sign-out in the header (EV-SIGN-9)", () => {
+test("accountMenuHtml: the app's rows only (no name line, #163), and no sign-out in the header (EV-SIGN-9)", () => {
   const html = accountMenuHtml(base);
-  assert.match(html, /<li data-ms-account-name>Test Person<\/li><li><a href="\/account">Your details<\/a><\/li><li><a href="\/orders\?a&amp;b">Orders &lt;new&gt;<\/a><\/li><\/ul><\/div>$/);
-  assert.doesNotMatch(html, /sign[\s-]*out|data-ms-sign-out|<form/i);
+  assert.match(html, /<ul id="acct-menu" data-ak-account-menu hidden><li><a href="\/account">Your details<\/a><\/li><li><a href="\/orders\?a&amp;b">Orders &lt;new&gt;<\/a><\/li><\/ul><\/div>$/);
+  assert.doesNotMatch(html, /sign[\s-]*out|data-ms-sign-out|<form|data-ms-account-name|Test Person/i);
 });
 
 test("accountMenuHtml: an app row that is any sign-out is refused", () => {

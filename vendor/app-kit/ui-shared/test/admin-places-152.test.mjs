@@ -9,7 +9,7 @@ const places = [{ name: "Ops", href: "/ops" }, { name: "Admin <more>", href: "/a
 
 test("accountItems: Account first, then each place by name in the order given; empty list is Account alone", () => {
   assert.deepEqual(accountItems({ adminPlaces: places }), [{ href: "/account", label: "Account" }, { href: "/ops", label: "Ops" }, { href: "/admin", label: "Admin <more>" }]);
-  assert.deepEqual(accountItems({ adminPlaces: [], accountHref: "/me", accountLabel: "Mon compte" }), [{ href: "/me", label: "Mon compte" }]);
+  assert.deepEqual(accountItems({ adminPlaces: [], accountHref: "/me", accountLabel: "Mon compte" }), [{ href: "/me", label: "Account" }], "#163: the row is always Account");
   assert.deepEqual(accountItems({}), [{ href: "/account", label: "Account" }]);
 });
 

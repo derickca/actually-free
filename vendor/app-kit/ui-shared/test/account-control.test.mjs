@@ -19,10 +19,10 @@ test("accountControlHtml: a button with aria-expanded false and aria-controls, t
   assert.ok(html.indexOf("data-ak-account-button") < html.indexOf("data-ak-account-menu"), "the menu follows its button, so Tab order is kept");
 });
 
-test("accountControlHtml shows who is signed in above the menu's links, escaped and not a link (litfish #540)", () => {
+test("accountControlHtml shows no who line, whatever an app passes: short words only (#163, supersedes litfish #540)", () => {
   const html = accountControlHtml({ id: "acct", label: "Account · a@b.ca", who: "a<b>@b.ca", items: [{ href: "/account", label: "Account" }] });
-  assert.match(html, /<ul id="acct-menu" data-ak-account-menu hidden><li data-ak-account-who>a&lt;b&gt;@b.ca<\/li><li><a href="\/account">Account<\/a><\/li><\/ul>/);
-  assert.doesNotMatch(accountControlHtml({ id: "acct", label: "Account", items: [] }), /data-ak-account-who/, "no who, no line");
+  assert.match(html, /<ul id="acct-menu" data-ak-account-menu hidden><li><a href="\/account">Account<\/a><\/li><\/ul>/);
+  assert.doesNotMatch(html, /data-ak-account-who|@b\.ca<\/li>/);
 });
 
 test("accountControlHtml refuses an id that is not a plain name and a control with no label", () => {

@@ -14,9 +14,8 @@ function escapeHtml(value) {
 // `button` is HTML the look itself made (a mark, the initials) and is
 // put in as it is; every other value is escaped. `label` is the
 // button's accessible name.
-// `who` is the signed-in person as the app names them (an email or a name),
-// shown as the menu's first line, not a link (litfish #540).
-export function accountControlHtml({ id, label, button = "", items = [], className = "", who = "" }) {
+// The menu holds short words only (#163): no line for who is signed in.
+export function accountControlHtml({ id, label, button = "", items = [], className = "" }) {
   if (typeof id !== "string" || !/^[A-Za-z][\w-]*$/.test(id)) throw new Error("accountControlHtml needs an id: a letter, then letters, digits, - or _");
   if (typeof label !== "string" || !label.trim()) throw new Error("accountControlHtml needs a label, the button's accessible name");
   const cls = className ? ` class="${escapeHtml(className)}"` : "";
@@ -24,7 +23,6 @@ export function accountControlHtml({ id, label, button = "", items = [], classNa
   return `<div${cls} data-ak-ui data-ak-account>` +
     `<button type="button" data-ak-account-button aria-haspopup="true" aria-expanded="false" aria-controls="${menuId}" aria-label="${escapeHtml(label)}">${button}</button>` +
     `<ul id="${menuId}" data-ak-account-menu hidden>` +
-    (who ? `<li data-ak-account-who>${escapeHtml(who)}</li>` : "") +
     items.map((it) => `<li><a href="${escapeHtml(it.href)}">${escapeHtml(it.label)}</a></li>`).join("") +
     "</ul></div>";
 }
@@ -34,13 +32,14 @@ export function accountControlHtml({ id, label, button = "", items = [], classNa
 // from the person's roles (the kit decides no roles). Account comes first,
 // then each place by name in the order given. An empty or missing list is
 // Account alone, which the looks draw as the plain link. Sign out is never a
-// row (EV-SIGN-9).
+// row (EV-SIGN-9). The Account row is always the word Account (#163): an app's
+// longer label (an email, a name) is never shown.
 const SIGN_OUT_LABEL = /\b(sign|log)[\s-]*(out|off)\b/i;
 const SIGN_OUT_HREF = /(sign|log)[-_]?(out|off)/i;
 
-export function accountItems({ adminPlaces = [], accountHref = "/account", accountLabel = "Account" } = {}) {
+export function accountItems({ adminPlaces = [], accountHref = "/account" } = {}) {
   if (!Array.isArray(adminPlaces)) throw new Error("adminPlaces must be a list of { name, href }");
-  const items = [{ href: accountHref, label: accountLabel }];
+  const items = [{ href: accountHref, label: "Account" }];
   for (const p of adminPlaces) {
     if (!p || typeof p.name !== "string" || !p.name.trim()) throw new Error("an admin place needs a name");
     if (typeof p.href !== "string" || !p.href.trim()) throw new Error(`the admin place "${p.name}" needs an href`);

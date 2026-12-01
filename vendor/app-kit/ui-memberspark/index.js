@@ -2,7 +2,7 @@
 // ui-shared's behaviour. nudge.js is the page's half; serve it to the
 // browser beside ui-shared/. Serve fonts/ too, for the initials.
 // accountMenuHtml (#141) is the signed-in control with its menu: the
-// person's name, the app's rows and exactly one Sign out.
+// app's rows (no name line, #163).
 export { accountSignedOutHtml } from "./account.js";
 export { startAccountNudge, NUDGE_DELAYS } from "./nudge.js";
 export { UI_MEMBERSPARK_ACCOUNT_CSS } from "./styles.js";

@@ -152,7 +152,7 @@ export function accountMenuHtml({ id, letters, combo, name, label = "Account", i
   // The same rows as ui-shared's accountItems, written out here: this file loads alone and imports nothing (#120).
   if (adminPlaces !== undefined) {
     if (!Array.isArray(adminPlaces)) throw new Error("adminPlaces must be a list of { name, href }");
-    items = [{ href: accountHref, label }];
+    items = [{ href: accountHref, label: "Account" }];
     for (const p of adminPlaces) {
       if (!p || typeof p.name !== "string" || !p.name.trim()) throw new Error("an admin place needs a name");
       if (typeof p.href !== "string" || !p.href.trim()) throw new Error(`the admin place "${p.name}" needs an href`);
@@ -172,7 +172,6 @@ export function accountMenuHtml({ id, letters, combo, name, label = "Account", i
     `<button type="button" class="ms-account ms-account--in" data-ak-account-button aria-haspopup="true" aria-expanded="false" aria-controls="${menuId}" aria-label="${escapeAttr(letters ? `${letters}, ${label}` : label)}">` +
     initialsSvg(combo, letters, prefix) + "</button>" +
     `<ul id="${menuId}" data-ak-account-menu hidden>` +
-    (name ? `<li data-ms-account-name>${escapeAttr(name)}</li>` : "") +
     items.map((it) => `<li><a href="${escapeAttr(it.href)}">${escapeAttr(it.label)}</a></li>`).join("") +
     "</ul></div>";
 }

@@ -16,7 +16,7 @@ export const UI_MEMBERSPARK_ACCOUNT_CSS = `.ms-account {
   height: 20px;
 }
 /* app-kit #141: signed in, the initials are the menu's button, and the
-   menu holds the name, the app's rows and the one Sign out. */
+   menu holds the app's rows and the one Sign out. */
 button.ms-account {
   border: 0;
   padding: 0;
@@ -38,6 +38,7 @@ button.ms-account {
   margin: 4px 0 0;
   padding: 4px 0;
   list-style: none;
+  color-scheme: light dark;
   background: var(--surface, Canvas);
   color: var(--text, CanvasText);
   border: 1px solid var(--border, currentColor);
@@ -71,10 +72,6 @@ button.ms-account {
   box-sizing: border-box;
   font: inherit;
   cursor: pointer;
-}
-.ms-account-menu [data-ms-account-name] {
-  padding: 8px 16px;
-  font-weight: 600;
 }
 @keyframes ms-account-nudge {
   0%, 100% { transform: translateX(0) rotate(0deg); }

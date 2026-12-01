@@ -113,7 +113,21 @@ check(
   !/dasharray/i.test(read("vendor/app-kit/ui-memberspark/account.js")) &&
     !/dasharray/i.test(UI_MEMBERSPARK_ACCOUNT_CSS)
 );
-check("the pin is app-kit v1.5.0 (60a17a0)", pin.commit.startsWith("60a17a0"));
+check("the pin is app-kit v1.6.1 (ec0c874)", pin.commit.startsWith("ec0c874"));
+// Issue #77: app-kit v1.6.1 styles the account menu itself, a small
+// panel under the icon, short rows, no bullets. This site shows no
+// menu (no signed-in person), so it must carry the kit's menu rules
+// and none of its own that could fight them.
+check(
+  "the stylesheet carries the kit's menu panel rules: no bullets, under the icon",
+  css.includes(UI_MEMBERSPARK_ACCOUNT_CSS) && /list-style:\s*none/.test(UI_MEMBERSPARK_ACCOUNT_CSS) &&
+    /\[data-ak-account-menu\]/.test(UI_MEMBERSPARK_ACCOUNT_CSS) && /position:\s*absolute/.test(UI_MEMBERSPARK_ACCOUNT_CSS)
+);
+check(
+  "no page draws a menu with a name or email, and the site adds no menu styles of its own",
+  pages.every((p) => !/data-ak-account-menu|data-ak-account-who/.test(read(p))) &&
+    !/\.(account|header)-menu\b/.test(css.replace(UI_MEMBERSPARK_ACCOUNT_CSS, ""))
+);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

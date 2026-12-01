@@ -1,5 +1,5 @@
 {
-  "commit": "60a17a0d88b30020df7d99f596f522c241c67e3b",
+  "commit": "ec0c874b6b5cc981bfc797c1f1f92e2c66511639",
   "pinned_on": "2026-12-01",
   "kits": [
     "services",
@@ -45,12 +45,12 @@
     "vendor/app-kit/ui-memberspark/fonts/bricolage-grotesque-latin.a79fdb52.woff2": "df0f51e18278ab39099d654b34725058b89f1713ce49074d2f8404127e4406d5",
     "vendor/app-kit/ui-memberspark/footer-styles.js": "09f14261965fe89904e059f4bcd16a56ec4ffaa021c05caec368388518a3e534",
     "vendor/app-kit/ui-memberspark/footer.js": "a704b8ba87290f5b1b93c1ab2ccbc5b66d58749040416eddd63d2929267d36f0",
-    "vendor/app-kit/ui-memberspark/index.js": "b0ad07072ebe5ec55e5199f4de14677f8537850268144275d3493bcad55f9a84",
+    "vendor/app-kit/ui-memberspark/index.js": "5c25802c3ee518a82e11b34f506d0a75981d26fbeb5b55340929ac215b77c0c0",
     "vendor/app-kit/ui-memberspark/initials-styles.js": "6c8e87964d85de67a202a60d45c4d3db2ec618f241afe67533f58f6bba43d572",
-    "vendor/app-kit/ui-memberspark/initials.js": "63512ac130d33653f714c47e51c46b49ccc57e821cfc0c78cfca63a0e97d7633",
+    "vendor/app-kit/ui-memberspark/initials.js": "1c3b6df402694c631d3c4662e7b0dd6366aec1fa893a32e00dc0ce5941d63dc9",
     "vendor/app-kit/ui-memberspark/nudge.js": "18f1640d1694c998473b6de9ca6ff4cebf0afe005cdfcafda711b45dd2a69e1c",
-    "vendor/app-kit/ui-memberspark/styles.js": "233a45227f3b97094b223bd89012fb72a4b6d1662a78aa70813427ed226afb68",
-    "vendor/app-kit/ui-memberspark/test/account-menu-141.test.mjs": "296ff7a9007be1ace260896f9376325dc83ffcfbd89624668a27a316112dbdb1",
+    "vendor/app-kit/ui-memberspark/styles.js": "fba4ac33f5dfa8f1f4ac43b5b16954dfc2a9174e1fc8b17b7fb820c2fb915ee6",
+    "vendor/app-kit/ui-memberspark/test/account-menu-141.test.mjs": "800865d363c789658ef8064d9522fbb8c1c3051f9983681688fe2474a2f2e3f0",
     "vendor/app-kit/ui-memberspark/test/account-out.test.mjs": "5b72a4ff478982ada98e872e03a223fab2f53058949b88c74784b027b40ba01e",
     "vendor/app-kit/ui-memberspark/test/admin-places-152.test.mjs": "901a19b7eda83e1cbeec0a50e504faddcd6efe22f2105ae6a92128c3448f1130",
     "vendor/app-kit/ui-memberspark/test/class-name.test.mjs": "25cf6a71639d03cf0225a05082d376216a495101e7bb3de01b40863eff5afc37",
@@ -86,12 +86,13 @@
     "vendor/app-kit/signin-shared/test/signout.test.mjs": "a3a31a78a2d6739f98f7b19d1ea8cc9c1d8960f4bc14fb40a1a1e665b1f4ed75",
     "vendor/app-kit/signin-shared/test/test-pin.test.mjs": "77d9997140dd5134a9463382d06df1e25118175da8ce02246b07f8ba7c754b79",
     "vendor/app-kit/ui-shared/account-control.js": "1f855d9cd0a56b08a29a566d97e503c6b6e8689f244f1868ba0bafcaa8e731bf",
-    "vendor/app-kit/ui-shared/html.js": "d1f5a5d89ce45196e9d039ac2545b5319335953a87cf66563b85a933264e72e7",
+    "vendor/app-kit/ui-shared/html.js": "8cb4f08a5f6b5b441fb603b4ad22e9b07667860b36b3ab539a6b6e940cf82daf",
     "vendor/app-kit/ui-shared/index.js": "70fa2b64a57f1a6caf2e41aa6c0cafb1812211ee9add3889dc292671595eab82",
-    "vendor/app-kit/ui-shared/styles.js": "6ebedba182ec220e5b358faea03cb2ce92094df367040ca33d873d95e7a3bb1c",
-    "vendor/app-kit/ui-shared/test/account-control.test.mjs": "c3355b659fec4169a1beda6a3e56e06eafac4bf4050744c5d62b60327672e2a3",
-    "vendor/app-kit/ui-shared/test/admin-places-152.test.mjs": "7d2781e0114a977f5a288f851a9a88d88373bf2226daa14bd23dc017c768b0bc",
+    "vendor/app-kit/ui-shared/styles.js": "ab2d9f653e39ac9942d82615ea32b08e425a27c8683dea5721edce13d92b0d38",
+    "vendor/app-kit/ui-shared/test/account-control.test.mjs": "cdc37d7dcf75f76e17aeeffa7719b1659a6abc99f2e7a690b494f2fdbb5baa3d",
+    "vendor/app-kit/ui-shared/test/admin-places-152.test.mjs": "81fc9eb72b3467afa589b907ef5b2a18dead9bb4d6b97b17294f0a7b84663c48",
     "vendor/app-kit/ui-shared/test/browser.mjs": "c3911d39af4686f2130320f2dd2c7cab75ca26c06568def7fdba53f4df27e167",
+    "vendor/app-kit/ui-shared/test/menu-styles-163.test.mjs": "6c2e1d3822062f3e1ae245c26267da77aa85dc0d42cba0c77496edcd2638df65",
     "vendor/app-kit/ui-shared/test/sign-in-control-100.test.mjs": "54c4c368893874b38ad9de22802a22bc0954051b9bca2a2efec15766175e0792"
   }
 }
