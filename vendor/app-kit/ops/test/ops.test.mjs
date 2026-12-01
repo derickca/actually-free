@@ -930,3 +930,44 @@ test("a non-POST call is refused 405", async () => {
   const res = await t.ops.handle(new Request("https://grabaspot.test/operator/door"), ENV, t.hooks);
   assert.equal(res.status, 405);
 });
+
+// app-kit #165: a read grant (the centre's `ops_scope` claim is "read") opens
+// Ops and reads, but every act and the one writing question (explain_finding)
+// is refused 403 on the server, before the audit line and before any hook.
+// No `ops_scope` is the act grant of old; any other word fails closed to read.
+test("a read grant reads every question and is refused every act and filing, with nothing written or run (app-kit #165)", async () => {
+  const t = await setup();
+  const read = { ops_scope: "read" };
+  assert.equal((await t.ask("standing", "acct-1", {}, "owner", read)).status, 200);
+  const written = t.audit.length, ran = t.calls.length;
+  for (const [name, extra] of [["note", { text: "x" }], ["erase", { basis: "own request" }], ["suspend", {}], ["merge", { survivor: "s", basis: "same address" }], ["org_restore_role", { org: "o", role: "r" }], ["listing_takedown", {}]]) {
+    const r = await t.fire(name, "acct-1", extra, "owner", read);
+    assert.equal(r.status, 403, name);
+    assert.deepEqual(r.body, { error: "refused", reason: "read-only grant" }, name);
+  }
+  const filing = await t.ask("explain_finding", "acct-1", { explanation: "why" }, "owner", read);
+  assert.equal(filing.status, 403);
+  assert.deepEqual(filing.body, { error: "refused", reason: "read-only grant" });
+  assert.equal(t.audit.length, written);
+  assert.equal(t.calls.length, ran);
+});
+
+test("an act grant, or none named, is unchanged; an unknown scope word fails closed to read (app-kit #165)", async () => {
+  for (const claim of [{}, { ops_scope: "act" }]) {
+    const t = await setup();
+    assert.equal((await t.fire("note", "acct-1", { text: "x" }, "owner", claim)).status, 200, JSON.stringify(claim));
+    assert.equal((await t.ask("explain_finding", "acct-1", { explanation: "why" }, "owner", claim)).status, 200);
+  }
+  for (const ops_scope of ["READ", "write", "", null, 1, ["act"]]) {
+    const t = await setup();
+    const r = await t.fire("note", "acct-1", { text: "x" }, "owner", { ops_scope });
+    assert.equal(r.status, 403, JSON.stringify(ops_scope));
+    assert.equal(t.audit.length, 0);
+  }
+});
+
+test("a read grant with no ops cover for this product still gets the 401, not the read-only word (app-kit #165)", async () => {
+  const t = await setup();
+  const r = await t.fire("note", "acct-1", { text: "x" }, "owner", { ops_scope: "read", ops: ["fundingspark"] });
+  assert.deepEqual(r.body, { error: "refused", reason: "ops" });
+});

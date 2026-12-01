@@ -820,6 +820,41 @@ const D = new Date(Date.parse(dayEnd) - 86400000).toISOString().slice(0, 10);
   );
 }
 
+// ---------- the read-only Ops grant (app-kit v1.7.0, #165) ----------
+// A session whose Ops claim is a read grant may look (questions) but
+// never act: explain_finding, the one question that writes, answers
+// 403 "read-only grant" before any audit line. An unknown scope word
+// fails closed. This site has no Ops page, so the door is its only
+// Ops action road.
+{
+  const before = (await familyEntries(KV, "finding-explained")).length;
+  for (const scope of ["read", "bogus"]) {
+    const res = await callDoor({
+      lookup_id: "ro-" + scope,
+      question: "explain_finding",
+      subject: "audit:sign-in refusals:2026-11-24",
+      explanation: "A read grant must not record this.",
+      assertion: mintAssertion({ q: "explain_finding", subject: "audit:sign-in refusals:2026-11-24", ops_scope: scope, jti: "ro-" + scope }),
+    });
+    check(
+      "ops_scope " + scope + ": explain_finding is refused 403",
+      res.status === 403,
+      "status " + res.status
+    );
+  }
+  check(
+    "a read grant's refused act wrote no finding entry",
+    (await familyEntries(KV, "finding-explained")).length === before
+  );
+  const look = await callDoor({
+    lookup_id: "lookup-ro2",
+    question: "errors",
+    subject: PRODUCT,
+    assertion: mintAssertion({ ops_scope: "read", jti: "lookup-ro2" }),
+  });
+  check("a read grant may still ask a standing question", look.status === 200, "status " + look.status);
+}
+
 console.log(
   "test_operator_door: " + passed + " passed, " + failed + " failed, " +
     (passed + failed) + " checks"

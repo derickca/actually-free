@@ -155,6 +155,11 @@ function opsCovers(ops, productId) {
   return Array.isArray(ops) && ops.every((id) => typeof id === "string") && ops.includes(productId);
 }
 
+// app-kit #165: an act grant covers acts; a read grant (ops_scope "read", or any word but "act") does not. Absent is the act grant of old.
+function opsMayAct(ops, scope, productId) {
+  return opsCovers(ops, productId) && (scope === undefined || scope === "act");
+}
+
 // The call's own shape, before any assertion work.
 function readCall(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
@@ -300,6 +305,8 @@ export function createOps({ fetch: fetchImpl = (...args) => fetch(...args), now 
     const shape = claims && shapeOf(claims);
     if (!shape) return refuse(401, { error: "refused", reason: "assertion" });
     if (shape === "owner" && !opsCovers(claims.ops, env.PRODUCT_ID)) return refuse(401, { error: "refused", reason: "ops" });
+    // app-kit #165: a read grant (the centre's ops_scope claim, anything but "act" or absent) reads; every act and the writing question are refused here, before the audit line.
+    if (shape === "owner" && (call.kind === "act" || row.writes) && !opsMayAct(claims.ops, claims.ops_scope, env.PRODUCT_ID)) return refuse(403, { error: "refused", reason: "read-only grant" });
     if (!row.shapes.includes(shape)) return refuse(403, { error: "refused", reason: "shape not admitted" });
     if (shape === "machinery") {
       if (!claims.scope.includes(env.PRODUCT_ID)) return refuse(403, { error: "refused", reason: "scope" });

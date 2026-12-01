@@ -66,3 +66,36 @@ test("bad setup throws at once", () => {
 test("a place must be named", async () => {
   await assert.rejects(() => guard(ask("/ops", "ops-wren")), TypeError);
 });
+
+// app-kit #165: the read-only Ops grant. The app's `acts(session, place)`
+// says whether the admin may act; a read admin is admitted to the page, and
+// every action road asks refuseAct, which answers 403 for a read admin.
+import { READ_ONLY_LINE, readOnlyAttrs } from "../guard.js";
+test("#165: a read admin passes the page guard but every action road is refused 403", async () => {
+  const roles = new Map([["read-ron", { roles: ["ops"], scope: "read" }], ["act-wren", { roles: ["ops"], scope: "act" }]]);
+  const g = adminPlaceGuard({
+    session: async (r) => roles.get(/sid=([^;]+)/.exec(r.headers.get("cookie") || "")?.[1]) || null,
+    admits: (s, place) => s.roles.includes(place),
+    acts: (s) => s.scope === "act",
+    notFound,
+  });
+  assert.equal(await g(ask("/ops", "read-ron"), "ops"), null);
+  assert.equal(await g.refuseAct(ask("/ops/act", "act-wren"), "ops"), null);
+  const refused = await g.refuseAct(ask("/ops/act", "read-ron"), "ops");
+  assert.equal(refused.status, 403);
+  assert.equal((await refused.json()).reason, "read-only grant");
+  assert.equal((await g.refuseAct(ask("/ops/act"), "ops")).status, 404);
+  assert.equal((await g.refuseAct(ask("/ops/act", "plain-olive"), "ops")).status, 404);
+  assert.equal(await g.readOnly(ask("/ops", "read-ron"), "ops"), true);
+  assert.equal(await g.readOnly(ask("/ops", "act-wren"), "ops"), false);
+});
+
+test("#165: without acts() every admin acts, as before; the disabled attributes carry the one plain line", async () => {
+  assert.equal(await guard.refuseAct(ask("/ops/act", "ops-wren"), "ops"), null);
+  assert.equal(await guard.readOnly(ask("/ops", "ops-wren"), "ops"), false);
+  assert.equal(readOnlyAttrs(false), "");
+  assert.match(readOnlyAttrs(true), /disabled/);
+  assert.match(readOnlyAttrs(true), /aria-disabled="true"/);
+  assert.ok(READ_ONLY_LINE.includes("read-only"));
+  assert.ok(readOnlyAttrs(true).includes(READ_ONLY_LINE));
+});
