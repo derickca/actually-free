@@ -98,3 +98,27 @@ test("in Chromium: seven equal stripes in the standard's colours, the flag at te
   assert.equal(centre.align, "center");
   assert.ok(centre.productLeft > left.productLeft + 50, "the centred block stands centred");
 });
+
+test("#155: newTab opens the MemberSpark link in a new tab and says so, in the app's own words", () => {
+  const plain = siteFooterHtml({ product: "GrabASpot", year: 2026 });
+  assert.match(plain, /<a href="https:\/\/memberspark\.ca">MemberSpark<\/a>/, "off by default: the family markup is unchanged");
+  assert.doesNotMatch(plain, /target=|new tab/);
+  const html = siteFooterHtml({ product: "GrabASpot", year: 2026, newTab: true });
+  const a = html.match(/<a [^>]*href="https:\/\/memberspark\.ca"[^>]*>[^]*?<\/a>/)[0];
+  assert.match(a, /target="_blank"/);
+  assert.match(a, /rel="noopener noreferrer"/);
+  assert.match(a, /MemberSpark<span class="ms-footer__note"> \(opens in a new tab\)<\/span><\/a>/);
+  const fr = siteFooterHtml({ product: "GrabASpot", year: 2026, newTab: true, words: { newTab: "(s'ouvre dans un nouvel onglet)" } });
+  assert.match(fr, /<span class="ms-footer__note"> \(s\x26#39;ouvre dans un nouvel onglet\)<\/span>/);
+  assert.equal([...html.matchAll(/target="_blank"/g)].length, 1, "only the off-site link; the three site links stay in the tab");
+  assert.throws(() => siteFooterHtml({ product: "X", year: 2026, newTab: true, words: { newTab: "" } }), /words\.newTab/);
+  assert.throws(() => siteFooterHtml({ product: "X", year: 2026, newTab: "yes" }), /newTab/);
+});
+
+test("#155: MemberSpark's own site has no link to itself, so newTab changes nothing there", () => {
+  assert.equal(siteFooterHtml({ product: "x", own: true, year: 2026, newTab: true }), siteFooterHtml({ product: "x", own: true, year: 2026 }));
+});
+
+test("#155: the spoken note is hidden from sight but not from a screen reader", () => {
+  assert.match(UI_MEMBERSPARK_FOOTER_CSS, /\.ms-footer__note\s*{[^}]*position:\s*absolute/);
+});

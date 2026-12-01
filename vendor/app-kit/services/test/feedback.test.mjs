@@ -251,7 +251,7 @@ test("intake with cleared: true sends state cleared and reads closed (#65)", asy
 
 test("intake refusals and an unreachable door read as not ok, with the door's error word (#65)", async () => {
   const r = recorder(() => new Response(JSON.stringify({ ok: false, error: "unknown service" }), { status: 400 }));
-  assert.deepEqual(await intakeSvc(r).feedback.intake(SALE), { ok: false, status: 400, error: "unknown service" });
+  assert.deepEqual(await intakeSvc(r).feedback.intake(SALE), { ok: false, status: 400, error: "unknown service", body: '{"ok":false,"error":"unknown service"}' });
   const down = init({ product: "certifiable-media", feedback: { intakeKey: INTAKE } }, { fetch: async () => { throw new TypeError("down"); }, now: () => OPENED });
   assert.deepEqual(await down.feedback.intake(SALE), { ok: false, status: 0, error: "unreachable" });
 });
@@ -285,4 +285,13 @@ test("feedback.check is red when the key is refused, the service is down, or unr
   assert.deepEqual(await svc(down).feedback.check(), { ok: false, status: 503, senderVerified: false });
   const gone = { fetch: async () => { throw new Error("no route"); } };
   assert.deepEqual(await svc(gone).feedback.check(), { ok: false, status: 0, senderVerified: false, error: "unreachable" });
+});
+
+test("#156: a refused intake carries the door's answer text, unscrubbed, as body", async () => {
+  const r = recorder(() => new Response(JSON.stringify({ error: "unknown service", detail: "x" }), { status: 400 }));
+  const out = await intakeSvc(r).feedback.intake(SALE);
+  assert.equal(out.ok, false);
+  assert.equal(out.status, 400);
+  assert.equal(out.error, "unknown service");
+  assert.equal(out.body, '{"error":"unknown service","detail":"x"}');
 });

@@ -69,7 +69,7 @@ export function init(config, seams = {}) {
   };
   if (mail) {
     if (![undefined, false, "memberspark"].includes(mail.footer)) throw new TypeError('services.init: mail.footer is "memberspark" (MS-MAIL-1), false for a product that applies its own block, or left out.');
-    need(mail, "mail", mail.footer === undefined ? ["key", "from", "senderName", "feedbackUrl"] : mail.footer === "memberspark" ? ["key", "from", "senderName", "mailingAddress"] : ["key", "from", "senderName"]);
+    need(mail, "mail", mail.footer === undefined ? ["key", "from", "senderName", "feedbackUrl"] : mail.footer === "memberspark" ? ["key", "from", "senderName", "mailingAddress"] : ["key", "from"]);
     if (mail.mailingAddress !== undefined && typeof mail.mailingAddress !== "string") throw new TypeError("services.init: mail.mailingAddress is a string, or left out.");
     out.mail = mailClient(product, mail, { fetch, now, nonce });
   }

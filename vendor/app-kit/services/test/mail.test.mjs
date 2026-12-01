@@ -122,7 +122,7 @@ test("mail-service's refusals pass through: 403 for a kind not on the credential
   for (const [status, error] of [[403, "kind not allowed"], [422, "suppressed"], [429, "quota"]]) {
     const r = recorder(() => new Response(JSON.stringify({ ok: false, error }), { status }));
     const s = init(config(), { fetch: r.fetch, now: () => NOW });
-    assert.deepEqual(await s.mail.send(LETTER), { ok: false, status, error });
+    assert.deepEqual(await s.mail.send(LETTER), { ok: false, status, error, body: JSON.stringify({ ok: false, error }) });
   }
 });
 
@@ -283,4 +283,30 @@ test("mail.check over a service binding sends the key as a bearer, and is red on
   assert.equal(seen[0].init.headers.authorization, `Bearer ${KEY}`);
   const gone = init(config(), { fetch: async () => { throw new Error("no route"); }, now: () => NOW, nonce: () => "n-1" });
   assert.deepEqual(await gone.mail.check(), { ok: false, status: 0, error: "unreachable" });
+});
+
+test("#156: footer: false needs no senderName, and sends no from_name when none is given", async () => {
+  const r = recorder();
+  const { feedbackUrl, mailingAddress, senderName, ...mail } = config({ footer: false }).mail;
+  const s = init({ product: "example-app", mail }, { fetch: r.fetch, now: () => NOW });
+  await s.mail.send({ ...LETTER, text: "Thanks." });
+  assert.equal("from_name" in r.calls[0].body, false);
+  assert.equal(r.calls[0].body.text, "Thanks.");
+  const given = recorder();
+  await init({ product: "example-app", mail: { ...mail, senderName: "Example App" } }, { fetch: given.fetch, now: () => NOW }).mail.send({ ...LETTER });
+  assert.equal(given.calls[0].body.from_name, "Example App", "when given, it still rides");
+  assert.throws(() => init({ product: "example-app", mail: { ...mail, footer: undefined } }), /senderName/, "the kit's own block still needs it");
+  assert.throws(() => init({ product: "example-app", mail: { ...mail, footer: "memberspark", mailingAddress: "1 Road" } }), /senderName/);
+});
+
+test("#156: a refusal carries the service's answer text, unscrubbed, as body", async () => {
+  const r = recorder(() => new Response(JSON.stringify({ error: "kind_not_allowed", detail: "pat.sample@example.test" }), { status: 403 }));
+  const out = await init(config(), { fetch: r.fetch, now: () => NOW }).mail.send(LETTER);
+  assert.equal(out.ok, false);
+  assert.equal(out.status, 403);
+  assert.equal(out.error, "kind_not_allowed");
+  assert.equal(out.body, '{"error":"kind_not_allowed","detail":"pat.sample@example.test"}');
+  const plain = recorder(() => new Response("upstream says no", { status: 400 }));
+  const out2 = await init(config(), { fetch: plain.fetch, now: () => NOW }).mail.send({ ...LETTER, idempotencyKey: "k2" });
+  assert.deepEqual([out2.error, out2.body], ["refused", "upstream says no"]);
 });

@@ -77,6 +77,18 @@ def main():
           all(f.startswith("functions/operator/") or f.startswith("functions/lib/")
               for f in files), ", ".join(files))
 
+    # 1b. Issue #74: no admin place of any name stands, so none needs the
+    # kit's admin guard; every such address is the ordinary 404.
+    tree = [q.relative_to(ROOT).as_posix() for q in ROOT.rglob("*")
+            if q.is_file() and ".git" not in q.relative_to(ROOT).parts
+            and q.relative_to(ROOT).parts[0] not in ("vendor", "node_modules", "tests", "tools")]
+    admin_like = [q for q in tree
+                  if re.match(r"(ops|admin|outreach|operator-console|account)(/|.html$|.js$)", q)]
+    check("no ops, admin, outreach or account page or road stands in the tree",
+          not admin_like, ", ".join(admin_like))
+    check("no Function names the kit's admin guard (there is no admin place to guard)",
+          not [f for f in files if "adminPlaceGuard" in (ROOT / f).read_text(encoding="utf-8")])
+
     # 2. _routes.json.
     routes = json.loads((ROOT / "_routes.json").read_text(encoding="utf-8"))
     check("_routes.json sends only /operator/* to Functions",

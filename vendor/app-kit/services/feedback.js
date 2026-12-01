@@ -101,8 +101,12 @@ export function feedbackClient(product, config, { fetch, now }) {
     } catch {
       return { ok: false, status: 0, error: "unreachable" };
     }
-    const a = await res.json().catch(() => ({}));
-    if (!res.ok || a.ok !== true) return { ok: false, status: res.status, error: a.error ?? "refused" };
+    const raw = await res.text().catch(() => "");
+    let a = {};
+    try { a = JSON.parse(raw) ?? {}; } catch { /* not JSON: the text still rides as body */ }
+    if (typeof a !== "object") a = {};
+    // body is the door's whole answer, unscrubbed, for the caller to scrub (#156).
+    if (!res.ok || a.ok !== true) return { ok: false, status: res.status, error: a.error ?? "refused", body: raw };
     const str = (v) => (typeof v === "string" ? v : null);
     return {
       ok: true, status: res.status, stored: typeof a.id === "string" && a.closed !== true, id: str(a.id),

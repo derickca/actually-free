@@ -10,6 +10,16 @@ export const MAIL_URL = "https://mail.certifiable.media";
 export const SIGN_IN_KINDS = Object.freeze(["sign-in-link"]);
 const UNREACHABLE = new Set([502, 503, 504]);
 
+// The service's answer as an object, or {} when it is not JSON.
+function parse(raw) {
+  try {
+    const v = JSON.parse(raw);
+    return v && typeof v === "object" ? v : {};
+  } catch {
+    return {};
+  }
+}
+
 function hex(buffer) {
   return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -50,7 +60,8 @@ export function mailClient(product, config, { fetch, now, nonce }) {
   const app = config.app ?? product;
   const url = config.url ?? MAIL_URL;
   // footer: false: the product applies its own ruled block (#56), so
-  // the body goes as given.
+  // the body goes as given, and senderName is optional: from_name goes
+  // only when given (#156).
   // footer: "memberspark": the family's ruled block, MS-MAIL-1 (#136).
   const foot = () => config.footer === false ? { text: "", html: "" }
     : config.footer === "memberspark" ? memberSparkFooter(config, new Date(now()).getUTCFullYear()) : footer(config);
@@ -76,7 +87,7 @@ export function mailClient(product, config, { fetch, now, nonce }) {
   function letterBody(letter) {
     const { to, from, kind, subject, idempotencyKey, replyTo } = letter;
     if (typeof idempotencyKey !== "string" || !idempotencyKey) throw new TypeError("mail.send needs an idempotencyKey, so a retry never double-sends.");
-    const body = { from: from ?? config.from, to, subject, kind, idempotency_key: idempotencyKey, from_name: senderName, ...withFooter(letter, foot()) };
+    const body = { from: from ?? config.from, to, subject, kind, idempotency_key: idempotencyKey, ...(senderName ? { from_name: senderName } : {}), ...withFooter(letter, foot()) };
     if (replyTo) body.reply_to = replyTo;
     return body;
   }
@@ -92,8 +103,9 @@ export function mailClient(product, config, { fetch, now, nonce }) {
       return { reached: false, body, result: { ok: false, status: 0, error: "unreachable" } };
     }
     if (UNREACHABLE.has(res.status)) return { reached: false, body, result: { ok: false, status: res.status, error: "unreachable" } };
-    const answer = await res.json().catch(() => ({}));
-    if (!res.ok) return { reached: true, result: { ok: false, status: res.status, error: answer.error ?? "refused" } };
+    const raw = await res.text().catch(() => "");
+    const answer = parse(raw);
+    if (!res.ok) return { reached: true, result: { ok: false, status: res.status, error: answer.error ?? "refused", body: raw } };
     return { reached: true, result: { ok: true, status: res.status, id: answer.id, state: answer.status, duplicate: answer.duplicate === true } };
   }
 

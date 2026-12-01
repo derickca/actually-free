@@ -61,6 +61,17 @@ button.ms-account {
   cursor: pointer;
 }
 .ms-account-menu li > form { margin: 0; }
+[data-ms-sign-out] button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font: inherit;
+  cursor: pointer;
+}
 .ms-account-menu [data-ms-account-name] {
   padding: 8px 16px;
   font-weight: 600;

@@ -37,7 +37,7 @@ function flagSvg(prefix, name) {
 // The app's own words for the links and the spoken names, so a page in
 // another language reads in it (#127). The kit writes none of its own,
 // and the closing block is not among them: it never changes (MS-LOOK-35).
-const WORDS = { about: "About", feedback: "Feedback", help: "Help", nav: "Footer", flag: "Canadian flag" };
+const WORDS = { about: "About", feedback: "Feedback", help: "Help", nav: "Footer", flag: "Canadian flag", newTab: "(opens in a new tab)" };
 
 function footerWords(words) {
   for (const [k, v] of Object.entries(words)) {
@@ -47,26 +47,34 @@ function footerWords(words) {
   return { ...WORDS, ...words };
 }
 
+// `newTab` opens the MemberSpark link in a new tab and says so in the
+// app's words.newTab, spoken and not shown (#155).
 // `above` is HTML the app wrote, its own words for its own sake
 // (MS-LOOK-37), put in as it is. `affiliate` adds the one sentence a
 // property with affiliate links carries, verbatim.
 export function siteFooterHtml({
   product, year = new Date().getUTCFullYear(), links = { about: "/about", feedback: "/feedback", help: "/help" },
-  align = "left", own = false, admin = false, above = "", affiliate = false, prefix = "ft", words = {},
+  align = "left", own = false, admin = false, above = "", affiliate = false, prefix = "ft", words = {}, newTab = false,
 } = {}) {
   if (admin) return "";
   const w = footerWords(words);
   const name = own ? "MemberSpark" : product;
   if (typeof name !== "string" || !name.trim()) throw new Error("siteFooterHtml needs the product's name");
   if (!/^\d{4}$/.test(String(year))) throw new Error("siteFooterHtml needs a four-digit year");
+  if (typeof newTab !== "boolean") throw new Error("siteFooterHtml newTab is true or false");
   if (align !== "left" && align !== "center") throw new Error('siteFooterHtml align is "left" or "center"');
   for (const k of ["about", "feedback", "help"]) {
     if (typeof links?.[k] !== "string" || !links[k]) throw new Error(`siteFooterHtml needs links.${k}`);
   }
   const p = String(prefix).replace(/[^A-Za-z0-9-]/g, "") || "ft";
+  // An app that opens every off-site link in a new tab and says so (#155)
+  // asks for it; the family markup is otherwise unchanged.
+  const msLink = newTab
+    ? `<a href="https://memberspark.ca" target="_blank" rel="noopener noreferrer">MemberSpark<span class="ms-footer__note"> ${escapeHtml(w.newTab)}</span></a>`
+    : `<a href="https://memberspark.ca">MemberSpark</a>`;
   const by = own
     ? `<p>A BC non-profit ${flagSvg(p, w.flag)}</p>`
-    : `<p>By <a href="https://memberspark.ca">MemberSpark</a>${flagSvg(p, w.flag)}, a BC non-profit</p>`;
+    : `<p>By ${msLink}${flagSvg(p, w.flag)}, a BC non-profit</p>`;
   return `<footer class="ms-footer${align === "center" ? " ms-footer--center" : ""}" data-ak-ui>` +
     `<nav aria-label="${escapeHtml(w.nav)}"><ul class="ms-footer__links">` +
     `<li><a href="${escapeHtml(links.about)}">${escapeHtml(w.about)}</a></li>` +

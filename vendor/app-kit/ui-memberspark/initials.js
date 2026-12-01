@@ -18,8 +18,6 @@
 // person's mark so the new pick renders at once (Part 5).
 export const INITIALS_COMBOS = ["Meadow Split", "Sunset Rays", "Mint Waves", "Berry Waves", "Dusk Drift", "Halftone Pop", "Peach Halftone", "Contour", "Lagoon Rings", "Mint Glow", "Ember Glow", "Aurora"];
 export const DEFAULT_INITIALS_COMBO = "Aurora";
-import { accountItems } from "../ui-shared/html.js";
-
 const INITIALS_META = [
   { name: "Meadow Split", font: "ink", shadow: "grey" },
   { name: "Sunset Rays", font: "paper", shadow: "dark" },
@@ -151,7 +149,16 @@ const SIGN_OUT_HREF = /(sign|log)[-_]?(out|off)/i;
 // roles) replaces `items`: empty is the plain link to `accountHref`; otherwise
 // the menu is Account, then each place. `items` stays for an app not yet moved.
 export function accountMenuHtml({ id, letters, combo, name, label = "Account", items = [], adminPlaces, accountHref = "/account", prefix = "hdr" }) {
-  if (adminPlaces !== undefined) items = accountItems({ adminPlaces, accountHref, accountLabel: label });
+  // The same rows as ui-shared's accountItems, written out here: this file loads alone and imports nothing (#120).
+  if (adminPlaces !== undefined) {
+    if (!Array.isArray(adminPlaces)) throw new Error("adminPlaces must be a list of { name, href }");
+    items = [{ href: accountHref, label }];
+    for (const p of adminPlaces) {
+      if (!p || typeof p.name !== "string" || !p.name.trim()) throw new Error("an admin place needs a name");
+      if (typeof p.href !== "string" || !p.href.trim()) throw new Error(`the admin place "${p.name}" needs an href`);
+      items.push({ href: p.href, label: p.name });
+    }
+  }
   if (typeof id !== "string" || !/^[A-Za-z][\w-]*$/.test(id)) throw new Error("accountMenuHtml needs an id: a letter, then letters, digits, - or _");
   for (const it of items) {
     if (SIGN_OUT_LABEL.test(String(it.label)) || SIGN_OUT_HREF.test(String(it.href))) {

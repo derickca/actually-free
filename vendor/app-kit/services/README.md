@@ -23,7 +23,7 @@ const svc = init({
 | (top) | `product` | yes | The product's own id. |
 | `mail` | `key` | yes | The app's mail-service key, scoped to its from-addresses, kinds and quotas. |
 | `mail` | `from` | yes | The default from-address. A call may name another the key allows. |
-| `mail` | `senderName` | yes | The sender's name, sent as `from_name` and printed in the footer. |
+| `mail` | `senderName` | yes, unless `footer: false` | The sender's name, sent as `from_name` and printed in the footer. With `footer: false` it is optional, and `from_name` goes on the wire only when it is given (#156). |
 | `mail` | `mailingAddress` | yes, with `footer: "memberspark"`; otherwise no | The sender's mailing address, printed in the footer. Left out of the unbranded footer, there is no address line: transactional mail needs none. MS-MAIL-1 puts it on every MemberSpark-family email, so `footer: "memberspark"` refuses to start without it. |
 | `mail` | `feedbackUrl` | yes, when `footer` is left out | The feedback link printed in the unbranded footer. |
 | `mail` | `footer` | no | `"memberspark"` for the MemberSpark family's ruled block, MS-MAIL-1 (#136). `false` for a product that applies its own ruled block (GallerySpark's CASL footer, EX-29): the kit then sends `text` and `html` as given (#56). Left out, the kit appends its unbranded footer, for a product whose family rules no email block. |
@@ -61,7 +61,7 @@ It answers one of these:
 | `{ ok: true, status: 202, id, state: "queued", duplicate: false }` | Accepted. |
 | `{ ok: true, status: 200, id, state, duplicate: true }` | The key was used before; nothing new is sent. |
 | `{ ok: false, status: 0, refused: "consent" }` | An optional kind without `consent: true`. Nothing was sent. |
-| `{ ok: false, status, error }` | mail-service refused, passed straight through: 400 shape, 401 key, 403 a kind or from-address not on the key, 413 size, 422 suppressed, 429 quota. |
+| `{ ok: false, status, error, body }` | mail-service refused, passed straight through (`body` is its whole answer as text, unscrubbed, for the caller to scrub, #156): 400 shape, 401 key, 403 a kind or from-address not on the key, 413 size, 422 suppressed, 429 quota. |
 | `{ ok: false, status, error: "unreachable" }` | No answer, or 502/503/504. `send` never falls back. |
 
 ### `mail.sendSignInLink({ to, subject, text, html?, idempotencyKey, kind? })`
@@ -98,7 +98,7 @@ The app's road for that form. It sends the form on to the feedback service's `PO
 
 A machine post to feedback-service's intake door, `POST /api/intake` with `Authorization: Bearer <intakeKey>` (#65). It goes over `binding.fetch` where there is a binding. The body is `{ service, kind, type, dedupe, fields }`, with `state: "cleared"` for `cleared: true`. The shop's sale notice is the standing case: `{ kind: "sale", type: "sale", dedupe: <order number>, fields: { name, message } }`.
 
-- It answers `{ ok, status, stored, id, updated, closed, demoted, kind, origin }`, or `{ ok: false, status, error }` on a refusal (`status: 0, error: "unreachable"` when the door cannot be reached).
+- It answers `{ ok, status, stored, id, updated, closed, demoted, kind, origin }`, or `{ ok: false, status, error, body }` on a refusal (`body` is the door's whole answer as text, unscrubbed, for the caller to scrub, #156; `status: 0, error: "unreachable"` with no body when the door cannot be reached).
 - `stored` is true only when the door kept an item. Under the owner's ruling (feedback #130, #132), the door keeps only owner-news kinds, today only `sale`. Any other kind, or a post without a live credential (`demoted: true`), gets `ok: true` back but is stored nowhere. A machine alert has no home here: report a breakage with `problems.report`.
 - A repeat under the same `dedupe` updates the one open item (`updated: true`). `cleared: true` closes it (`closed: true`).
 

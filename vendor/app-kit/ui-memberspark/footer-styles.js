@@ -27,6 +27,14 @@ export const UI_MEMBERSPARK_FOOTER_CSS = `.ms-footer {
   min-height: var(--ms-size-tap, 44px);
   color: inherit;
 }
+.ms-footer__note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .ms-footer__above p {
   margin: 0 0 var(--ms-space-4, 16px);
 }

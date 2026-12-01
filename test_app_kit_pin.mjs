@@ -54,10 +54,22 @@ check(
 // the current one. No sign-in means no menu: nothing here may pass a
 // place or add a header menu icon.
 check(
-  "the pin is app-kit v1.2.0 and the copy carries the admin-places menu",
-  rec.commit === "205d56d6e7de29bc794d76400e58caae47343380" &&
+  "the copy carries the admin-places menu",
     /accountItems/.test(readFileSync(join(ROOT, "vendor/app-kit/ui-shared/html.js"), "utf8")) &&
     "vendor/app-kit/ui-shared/test/admin-places-152.test.mjs" in rec.files,
+  rec.commit
+);
+// Issue #74: app-kit v1.3.0 (AK-1a, the admin-place guard). The kit's
+// guard answers the app's own 404 to anyone who is not a signed-in
+// admin. This site has no signed-in person and no admin place (#70),
+// so it has nothing to put behind the guard: every admin address is
+// the ordinary 404 already (test_ops_removed.py). It takes the
+// release so its copy is the current one.
+check(
+  "the pin is app-kit v1.3.0 and the copy carries the admin-place guard",
+  rec.commit === "9090fc617261e8e0a555d259d1eef934c28d9347" &&
+    "vendor/app-kit/ops/guard.js" in rec.files &&
+    /adminPlaceGuard/.test(readFileSync(join(ROOT, "vendor/app-kit/ops/guard.js"), "utf8")),
   rec.commit
 );
 {
