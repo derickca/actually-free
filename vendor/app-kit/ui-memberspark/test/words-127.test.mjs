@@ -1,5 +1,5 @@
 // app-kit #127: the app's own words for the footer's links and spoken
-// names, and for the account pop, so a French page reads French. The
+// names, and for the sign-in arrow's name, so a French page reads French. The
 // kit writes no French itself, and the closing block never changes
 // (MS-LOOK-35). The French here is the test's own, not the kit's.
 import test from "node:test";
@@ -33,9 +33,9 @@ test("words are each optional, English by default, escaped, and never empty", ()
   assert.throws(() => siteFooterHtml({ product: "X", year: 2026, words: { motto: "Fait par" } }), /words\.motto/);
 });
 
-test("accountSignedOutHtml takes the app's pop word, escaped; Sign in by default", () => {
-  assert.match(accountSignedOutHtml({ pop: "Se connecter" }), /<span class="ms-account__pop" aria-hidden="true">Se connecter<\/span><\/a>$/);
-  assert.match(accountSignedOutHtml({ pop: "A <b>" }), />A &lt;b&gt;<\/span>/);
-  assert.match(accountSignedOutHtml(), />Sign in<\/span><\/a>$/);
-  assert.throws(() => accountSignedOutHtml({ pop: "" }), /pop/);
+test("accountSignedOutHtml takes the app's own accessible name for Sign in, escaped, never visible (#159)", () => {
+  assert.match(accountSignedOutHtml({ label: "Se connecter" }), /aria-label="Se connecter"/);
+  assert.match(accountSignedOutHtml({ label: "A <b>" }), /aria-label="A &lt;b&gt;"/);
+  assert.match(accountSignedOutHtml(), /aria-label="Sign in"/);
+  assert.doesNotMatch(accountSignedOutHtml({ label: "Se connecter" }), />Se connecter</);
 });

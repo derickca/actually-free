@@ -8,7 +8,7 @@ import { accountSignedOutHtml, accountSignedInHtml } from "../index.js";
 
 test("signed out: the app's classes follow the kit's own", () => {
   assert.match(accountSignedOutHtml({ className: "ms-icon-btn ms-header__shortcut ms-account--unknown" }),
-    /^<a class="ms-account ms-icon-btn ms-header__shortcut ms-account--unknown" href="\/account" aria-label="Account" data-ak-ui data-ak-account-signin data-ms-account-out>/);
+    /^<a class="ms-account ms-icon-btn ms-header__shortcut ms-account--unknown" href="\/account" aria-label="Sign in" data-ak-ui data-ak-account-signin data-ms-account-out>/);
   assert.match(accountSignedOutHtml({ className: 'x" onclick="y' }), /^<a class="ms-account x&quot; onclick=&quot;y" /);
   assert.match(accountSignedOutHtml(), /^<a class="ms-account" href=/, "no class added when none is given");
 });

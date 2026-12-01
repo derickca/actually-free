@@ -2,8 +2,8 @@
 // (MS-LOOK-12), the page's half. Serve it beside ui-shared/, which it
 // imports.
 //
-// A few seconds after the page loads the dashed ring nudges, with its
-// "Sign in" label out, then twice more, the waits between growing, and
+// A few seconds after the page loads the sign-in arrow nudges (no label
+// comes out; it shows no word), then twice more, the waits between growing, and
 // never again: the three stand in the browser session's own count. A
 // nudge is movement, never colour alone (the stylesheet). The schedule
 // pauses while the tab is hidden and starts its wait again when it

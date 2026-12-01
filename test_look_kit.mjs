@@ -97,5 +97,23 @@ check(
   pages.every((p) => !/logged in with/i.test(read(p)))
 );
 
+// Issue #75: the signed-out account control is the kit's sign-in
+// arrow, never a word and never a dashed ring (MS-LOOK-9). This site
+// has no signed-in person, so no header may carry a sign-in word, and
+// the kit's account drawing holds no dashed ring.
+check(
+  "no page header carries a visible sign-in word",
+  pages.every((p) => {
+    const header = (read(p).match(/<header[\s\S]*?<\/header>/) || [""])[0];
+    return !/sign[ -]?in|log[ -]?in/i.test(header.replace(/<[^>]*>/g, " "));
+  })
+);
+check(
+  "the kit's account drawing holds no dashed ring",
+  !/dasharray/i.test(read("vendor/app-kit/ui-memberspark/account.js")) &&
+    !/dasharray/i.test(UI_MEMBERSPARK_ACCOUNT_CSS)
+);
+check("the pin is app-kit v1.4.0 (72f246d)", pin.commit.startsWith("72f246d"));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
