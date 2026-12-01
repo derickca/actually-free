@@ -821,8 +821,8 @@ def site_header():
 # the site keeps no footer or account drawing of its own.
 KIT_UI_DIR = os.path.join(HERE, "vendor", "app-kit", "ui-memberspark")
 KIT_FONT_URL_DIR = "/assets/fonts/"
-FOOTER_LINKS = {"about": "/what-is-free", "feedback": "/suggest",
-                "help": "/what-is-free#help"}
+FOOTER_LINKS = {"about": "/about", "feedback": "/suggest",
+                "help": "/help"}
 _KIT_UI_SCRIPT = r"""
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -1462,8 +1462,119 @@ def build_free_bar(forms):
     <p>Anything marked <span class="needs-review">needs &#128064;</span> is still waiting on a human review.</p>
     <p><strong>Why the list is short:</strong> most &ldquo;free&rdquo; apps aren't actually free. They show you ads or sell you things. We'd rather list a few hundred apps we trust than thousands we don't.</p>
     <p>Know an app that belongs here? <a href="/suggest">Suggest it</a>. Spot one that broke the rules? Tell us and we'll pull it.</p>
-    <h2 id="help">Help</h2>
-    <p>Every app's page has a button to report a problem with that listing. To add an app, use <a href="/suggest">Suggest an app</a>.</p>
+  </article>
+</main>
+{site_footer(forms)}
+</body>
+</html>
+"""
+
+
+# The family About standard (agents-policy MS-LOOK-1, -2): the exact
+# "Who made this" words and the same properties list on every About page.
+CANADA_FLAG_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" '
+    'width="1.05em" height="0.7em" role="img" aria-label="Canada" '
+    'style="vertical-align:-0.05em">'
+    '<rect width="36" height="24" fill="#fff"/>'
+    '<rect width="9" height="24" fill="#d80621"/>'
+    '<rect x="27" width="9" height="24" fill="#d80621"/>'
+    '<path d="M18 4l1.7 3.4 2.2-.9-.8 5 2.3-1.7.5 1.6 2.4-.7-1 3.4 '
+    '1.1.9-4.8 3.8.4 1.4-4-.5v3.7h-1.4v-3.7l-4 .5.4-1.4-4.8-3.8 '
+    '1.1-.9-1-3.4 2.4.7.5-1.6 2.3 1.7-.8-5 2.2.9z" fill="#d80621"/>'
+    '</svg>')
+MORE_FROM_MEMBERSPARK = [
+    ("For Everyone", [
+        ("GrabASpot", "https://grabaspot.com",
+         "Free, ad-free sign-up sheets and bookings for volunteer groups, "
+         "clubs and small businesses in Canada and the US."),
+        ("TaskSparkle", "https://tasksparkle.com",
+         "A free kanban board for your own work, with your AI agents on "
+         "the same boards."),
+        ("Actually Free", "/",
+         "A directory of genuinely free apps: no ads, no in-app purchases, "
+         "no subscriptions, ever.")]),
+    ("For Non-Profits", [
+        ("SocietySpark", "https://societyspark.ca",
+         "Free accounting for Canadian non-profits — made for "
+         "volunteers, not accountants.")]),
+    ("For Artists", [
+        ("GallerySpark", "https://galleryspark.ca",
+         "A hosting service for artists’ galleries, and for "
+         "organizations to run open calls for art — now in pilot."),
+        ("One Inch Scale", "https://oneinchscale.com",
+         "Come for the one tiny thing you need. Stay for just one more "
+         "miniature."),
+        ("FundingSpark", "https://fundingspark.ca",
+         "A Canadian service listing grants, prizes, residencies, "
+         "scholarships and calls for art — for individual artists and "
+         "makers.")]),
+    ("For Convenience", [
+        ("MemberSpark", "https://memberspark.ca",
+         "One account for everything we make.")]),
+]
+
+
+def build_about(forms):
+    groups = "\n".join(
+        f"    <h3>{esc(h)}</h3>\n    <ul>\n" + "\n".join(
+            f'      <li><a href="{esc(u)}">{esc(n)}</a> &mdash; {esc(d)}</li>'
+            for n, u, d in items) + "\n    </ul>"
+        for h, items in MORE_FROM_MEMBERSPARK)
+    return f"""<!DOCTYPE html>
+<html lang="en" data-mode="playful" data-theme="default">
+{head("About — Actually Free",
+      "About Actually Free: a hand-curated directory of genuinely free apps, made by MemberSpark on Vancouver Island, Canada.",
+      og_path="about")}
+<body>
+{site_header()}
+<main class="detail">
+  <p><a class="back" href="/">&larr; Back to the directory</a></p>
+  <article class="detail-card">
+    <div class="detail-head">
+      <div>
+        <h1>About Actually Free</h1>
+        <p class="cat">A hand-curated directory of apps that are actually free. What we mean by that is on <a href="/what-is-free">What Is Free?</a>.</p>
+      </div>
+    </div>
+    <h2>Who made this</h2>
+    <p>Actually Free is made by MemberSpark on Vancouver Island, Canada. {CANADA_FLAG_SVG}</p>
+    <p>Crafted by makers, for makers.</p>
+    <h2>More from MemberSpark</h2>
+{groups}
+  </article>
+</main>
+{site_footer(forms)}
+</body>
+</html>
+"""
+
+
+def build_help(forms):
+    return f"""<!DOCTYPE html>
+<html lang="en" data-mode="playful" data-theme="default">
+{head("Help — Actually Free",
+      "Help with Actually Free: how to find an app, report a problem with a listing and suggest an app.",
+      og_path="help")}
+<body>
+{site_header()}
+<main class="detail">
+  <p><a class="back" href="/">&larr; Back to the directory</a></p>
+  <article class="detail-card">
+    <div class="detail-head">
+      <div>
+        <h1>Help</h1>
+        <p class="cat">Finding apps, fixing a listing and adding one.</p>
+      </div>
+    </div>
+    <h2>Finding an app</h2>
+    <p>Search and filter on the <a href="/">home page</a>, or browse by category. Each app's page says which platforms it is on and why it counts as free.</p>
+    <h2>Something wrong with a listing</h2>
+    <p>Every app's page has a button to report a problem with that listing. If an app starts charging or showing ads, tell us there and we'll re-check it.</p>
+    <h2>Adding an app</h2>
+    <p>Use <a href="/suggest">Suggest an app</a>. What counts as free is on <a href="/what-is-free">What Is Free?</a>.</p>
+    <h2>Anything else</h2>
+    <p>Send it through <a href="/suggest">the feedback form</a>; it reaches the people who run the site.</p>
   </article>
 </main>
 {site_footer(forms)}
@@ -1538,7 +1649,9 @@ def build_sitemap(apps):
                     [date_of(os.path.join(HERE, "generate.py"))])
     urls = [f"  <url><loc>{SITE_URL}/</loc><lastmod>{site_date}</lastmod></url>",
             f"  <url><loc>{SITE_URL}/suggest</loc><lastmod>{site_date}</lastmod></url>",
-            f"  <url><loc>{SITE_URL}/what-is-free</loc><lastmod>{site_date}</lastmod></url>"]
+            f"  <url><loc>{SITE_URL}/what-is-free</loc><lastmod>{site_date}</lastmod></url>",
+            f"  <url><loc>{SITE_URL}/about</loc><lastmod>{site_date}</lastmod></url>",
+            f"  <url><loc>{SITE_URL}/help</loc><lastmod>{site_date}</lastmod></url>"]
     # The hub pages (issue #52): they render the whole catalogue's
     # data, so they carry the site date like the home page.
     groups = subcategory_groups(apps)
@@ -3232,7 +3345,7 @@ def build_sw(build_id):
     return f"""// Actually Free service worker — build {build_id}
 const CACHE = "actually-free-{build_id}";
 const PRECACHE = [
-  "/", "/suggest", "/what-is-free", "/manifest.webmanifest",
+  "/", "/suggest", "/what-is-free", "/about", "/help", "/manifest.webmanifest",
   "/assets/styles.css", "/assets/app.js", "/assets/config.js",
   "/assets/icon-192.png", "/assets/icon-512.png"
 ];
@@ -3400,6 +3513,8 @@ def main():
     write("index.html", index_html)
     write("suggest.html", build_suggest(forms))
     write("what-is-free.html", build_free_bar(forms))
+    write("about.html", build_about(forms))
+    write("help.html", build_help(forms))
     not_found_html = build_404(forms)
     write("404.html", not_found_html)
     for app in apps:

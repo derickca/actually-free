@@ -86,7 +86,9 @@ def standards_checks():
     SITE = "https://actually-free.com"
     pages = {"index.html": SITE + "/",
              "suggest.html": SITE + "/suggest",
-             "what-is-free.html": SITE + "/what-is-free"}
+             "what-is-free.html": SITE + "/what-is-free",
+             "about.html": SITE + "/about",
+             "help.html": SITE + "/help"}
     for f in sorted((HERE / "app").glob("*.html")):
         pages[f"app/{f.name}"] = SITE + "/app/" + f.name[:-5]
     if (HERE / "category").is_dir():
@@ -450,7 +452,7 @@ def main():
 
         # Click-depth: BFS over static links from home; every app
         # page within two clicks.
-        _pages = {"index.html", "suggest.html", "what-is-free.html"}
+        _pages = {"index.html", "suggest.html", "what-is-free.html", "about.html", "help.html"}
         _pages |= {f"app/{f.name}" for f in (HERE / "app").glob("*.html")}
         if (HERE / "category").is_dir():
             _pages |= {f.relative_to(HERE).as_posix()

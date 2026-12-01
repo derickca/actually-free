@@ -36,7 +36,7 @@ check(
   JSON.stringify(pin.kits)
 );
 
-const pages = ["index.html", "suggest.html", "what-is-free.html", "404.html"];
+const pages = ["index.html", "suggest.html", "what-is-free.html", "about.html", "help.html", "404.html"];
 const year = new Date().getUTCFullYear();
 for (const page of pages) {
   const html = read(page);
@@ -74,7 +74,7 @@ for (const page of pages) {
       siteFooterHtml({
         product: "Actually Free",
         year,
-        links: { about: "/what-is-free", feedback: "/suggest", help: "/what-is-free#help" },
+        links: { about: "/about", feedback: "/suggest", help: "/help" },
         above,
       })
   );
