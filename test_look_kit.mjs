@@ -113,7 +113,7 @@ check(
   !/dasharray/i.test(read("vendor/app-kit/ui-memberspark/account.js")) &&
     !/dasharray/i.test(UI_MEMBERSPARK_ACCOUNT_CSS)
 );
-check("the pin is app-kit v1.7.0 (11ac895)", pin.commit.startsWith("11ac895"));
+check("the pin is app-kit v1.9.0 (031b9b3)", pin.commit.startsWith("031b9b3"));
 // Issue #77: app-kit v1.6.1 styles the account menu itself, a small
 // panel under the icon, short rows, no bullets. This site shows no
 // menu (no signed-in person), so it must carry the kit's menu rules
