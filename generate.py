@@ -817,8 +817,9 @@ def site_header():
 
 # app-kit ui-memberspark (issue #65): the family footer's markup
 # and styles are the kit's own, rendered by the kit's JavaScript
-# from the vendored copy in vendor/app-kit/ (never edited), so the
-# site keeps no footer drawing of its own. No sign-in code (#80).
+# from the vendored copy in vendor/app-kit/ (never edited). No
+# sign-in code (#80). One exception since #84: the closing block
+# is the site's own (see _own_closing below).
 KIT_UI_DIR = os.path.join(HERE, "vendor", "app-kit", "ui-memberspark")
 FOOTER_LINKS = {"about": "/about", "feedback": "/suggest",
                 "help": "/help"}
@@ -835,6 +836,30 @@ process.stdout.write(JSON.stringify({
 }));
 """
 _KIT_UI = {}
+
+
+# The closing block is the site's own (#84). The kit's closing names
+# MemberSpark, but the owner's placement ruling (2026-12-14) puts
+# Actually Free under Certifiable Media, and app footers align with
+# the owner. The kit still renders the links row, the site's words
+# above and the stripe bar; the closing three lines are drawn here,
+# in the kit's shape and classes, with Certifiable Media's name,
+# its link and its tagline.
+def _own_closing(footer, product, year):
+    marker = '<div class="ms-footer__closing">'
+    head, sep, tail = footer.partition(marker)
+    if not sep:
+        raise SystemExit("app-kit footer has no closing block (#84)")
+    end = tail.find("</div>")
+    if end < 0:
+        raise SystemExit("app-kit footer closing block never ends (#84)")
+    own = ('<div class="ms-footer__closing">'
+           '<p class="ms-footer__product">' + product + " © "
+           + str(year) + "</p>"
+           '<p>By <a href="https://certifiable.media">Certifiable '
+           "Media</a></p>"
+           "<p>Built by makers, for makers.</p></div>")
+    return head + own + tail[end + len("</div>"):]
 
 
 def kit_ui():
@@ -854,7 +879,11 @@ def kit_ui():
         if out.returncode != 0:
             raise SystemExit("app-kit ui-memberspark could not render: "
                              + out.stderr.strip())
-        _KIT_UI.update(json.loads(out.stdout))
+        rendered = json.loads(out.stdout)
+        rendered["footer"] = _own_closing(rendered["footer"],
+                                          req["footer"]["product"],
+                                          req["footer"]["year"])
+        _KIT_UI.update(rendered)
     return _KIT_UI
 
 
