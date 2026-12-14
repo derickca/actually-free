@@ -3126,5 +3126,31 @@
    "no_ads_declared": true,
    "privacy": "Data collected, not tracked"
   }
+ },
+ {
+  "attrs": {
+   "no_account": true
+  },
+  "category": "Lifestyle",
+  "description": "Keeps the birthdays of the people you love: solar and lunar dates with reminders, gift ideas and a history of gifts given and received, and a card to send on the day.",
+  "name": "EveryBirthday",
+  "needs_review": false,
+  "notes": "No account. Birthdays stay on the device; optional sync uses the user's own private iCloud database. The App Store page lists no in-app purchases.",
+  "package": "everybirthday.ios",
+  "platform": "ios",
+  "review_notes": "",
+  "status": "include",
+  "stores": {
+   "appstore": "https://apps.apple.com/ca/app/id6758888421"
+  },
+  "subcategory": "Productivity",
+  "verification": {
+   "checked_at": "2026-12-14",
+   "evidence_url": "https://apps.apple.com/ca/app/id6758888421",
+   "iap_free": true,
+   "method": "appstore",
+   "no_ads_declared": true,
+   "privacy": "Data Not Collected"
+  }
  }
 ]
