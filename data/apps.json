@@ -15366,7 +15366,7 @@
    "no_subs": true
   },
   "icon_svg": null,
-  "icon": null,
+  "icon": "assets/icons/everybirthday.ios.png",
   "subcategory": "Office",
   "description": "Keeps the birthdays of the people you love: solar and lunar dates with reminders, gift ideas and a history of gifts given and received, and a card to send on the day.",
   "stores": {
