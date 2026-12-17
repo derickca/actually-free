@@ -858,7 +858,7 @@ def _own_closing(footer, product, year):
            + str(year) + "</p>"
            '<p>By <a href="https://certifiable.media">Certifiable '
            "Media</a></p>"
-           "<p>Built by makers, for makers.</p></div>")
+           "<p>Certifiably creative.</p></div>")
     return head + own + tail[end + len("</div>"):]
 
 
