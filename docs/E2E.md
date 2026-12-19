@@ -39,9 +39,24 @@ Build Tests run on a change, before the push, and they gate the push.
 - The content-only suite: `python3 test_ops_removed.py` — it
   proves the removal stands (issues #70 and #80): no Functions,
   _routes.json sends nothing to them, no sign-in, ops or
-  services kit and no app-kit pin are vendored, only the
-  footer look remains, and generate.py's own sw.js and
-  stylesheet match the committed files.
+  services kit is vendored, only the footer look remains, and
+  generate.py's own sw.js and stylesheet match the committed
+  files. The one exception the owner approved (issue #95) is
+  proved there too, exactly as wide as it was given: the agent
+  reporter's middleware is the only Function, its kit the only
+  kit vendored beside the look, and the app-kit pin names that
+  kit alone.
+- The agent reporter kit: `node
+  vendor/app-kit/agent-report/test/agent-report.test.mjs` —
+  the vendored kit's own suite, run against the vendored copy
+  (issue #95).
+- The agent reporter wiring: `node test_agent_reporter.mjs` —
+  it proves the pin record matches the vendored files and that
+  functions/_middleware.js reports an agent request through a
+  fake MEMBERSPARK binding with this site's route groups,
+  reports nothing for a browser or with no key set, and
+  returns the response without waiting for the report
+  (issue #95).
 - The look kit: `node test_look_kit.mjs` — it reads the built
   pages and stylesheet and proves the footer is app-kit
   ui-memberspark's family footer around the site's own
