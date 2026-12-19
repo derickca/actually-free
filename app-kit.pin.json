@@ -1,0 +1,12 @@
+{
+  "commit": "12c981a7569075975b36b90445933fb34f14b3d8",
+  "pinned_on": "2026-12-18",
+  "kits": [
+    "agent-report"
+  ],
+  "files": {
+    "vendor/app-kit/agent-report/agent-report.js": "e30be1c783165e32a4cc894eeac39a3df53eeb5bba07850b0d36f57481a3b972",
+    "vendor/app-kit/agent-report/README.md": "3b505b6976a08516783b24961c42aa9bb5d90c68df29722a4c60bec51c95eeed",
+    "vendor/app-kit/agent-report/test/agent-report.test.mjs": "74a28a0fe651fc7bbfafaccad8e1314946bfb396b25d6b57ef1b5825731dc5b5"
+  }
+}

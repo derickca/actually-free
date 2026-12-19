@@ -5,7 +5,8 @@ Runs the whole standing set named in docs/E2E.md — the site
 suite, the catalogue checks and unittests, the Bing suite,
 the deploy guards, the content-only suite,
 the look kit suite,
-the reporter suite, the Release Review suite and the
+the agent reporter suites, the reporter suite, the
+Release Review suite and the
 Scenario Review suite — each as one check in the run's
 report,
 and reports the run to the centre's run-record home as the
@@ -50,6 +51,9 @@ SUITES = [
     ("Deploy guards suite", ["python3", "test_deploy_guards.py"], 600),
     ("Ops removal suite", ["python3", "test_ops_removed.py"], 600),
     ("Look kit suite", ["node", "test_look_kit.mjs"], 600),
+    ("Agent reporter kit suite",
+     ["node", "vendor/app-kit/agent-report/test/agent-report.test.mjs"], 600),
+    ("Agent reporter wiring suite", ["node", "test_agent_reporter.mjs"], 600),
     ("Reporter suite", ["python3", "test_reporter.py"], 600),
     ("Deploy smoke suite", ["python3", "test_smoke.py"], 600),
     ("Release Review suite", ["python3", "test_release_review.py"], 600),
