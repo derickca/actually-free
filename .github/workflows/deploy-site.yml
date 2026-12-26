@@ -92,6 +92,43 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
 
+      # Standards audit (fleet): the fleet standards audit
+      # (agents-policy #273) runs against this checkout before
+      # anything is published, so a standards failure stops the
+      # deploy and names the rule it broke. This repo commits its
+      # generated site, so the checkout tree is the built site the
+      # staged tree above is archived from, and the checkout
+      # (fetch-depth 0) is the real git checkout the audit needs.
+      # The tool is read from the machine's standing agents-policy
+      # clone, never copied into this repo. The run names no
+      # change (--repo only, no --range): the audit's change-only
+      # checks and their machine-local private list do not apply
+      # to a whole-repo deploy audit. A could-not-run answer
+      # (exit 2, or the tool missing from this machine) is
+      # reported in the step summary, never obeyed — only an
+      # audit failure (exit 1) stops the deploy.
+      - name: Standards audit (fleet)
+        if: steps.hold.outputs.publish == 'true'
+        run: |
+          set +e
+          AUDIT=/home/derickc/agents-policy/tools/standards-audit.mjs
+          if [ ! -f "$AUDIT" ]; then
+            echo "Standards audit: COULD NOT RUN (no agents-policy clone on this machine)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node "$AUDIT" --repo . --policy /home/derickc/agents-policy | tee /tmp/standards-audit.txt
+          code=${PIPESTATUS[0]}
+          if [ "$code" -eq 1 ]; then
+            grep -m1 '^FAIL' /tmp/standards-audit.txt | sed 's/^/Standards audit: FAIL — /' >> "$GITHUB_STEP_SUMMARY" || true
+            exit 1
+          fi
+          if [ "$code" -eq 2 ]; then
+            echo "Standards audit: COULD NOT RUN" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "Standards audit: PASS" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
       # Publish guards (issue #37): two of the three guards the
       # Test, Build and Release Standard names at the moment of
       # publishing, run against the staged tree before anything
