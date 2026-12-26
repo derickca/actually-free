@@ -19,6 +19,13 @@ tree. Every group below is read against that shape.
 
 Build Tests run on a change, before the push, and they gate the push.
 
+Picking a change's tests: every suite below stands on its
+own, named with its own command, one per surface, so a change
+runs only the tests for what changed — the suites for the
+surfaces it touches. `python3 tools/build-tests.py` runs the
+whole set in one run, for a change that spans surfaces or
+when the full gate is wanted before the push.
+
 - The site surface: `python3 test_site.py` — it regenerates the tree,
   serves it locally and drives headless Chrome through the directory's
   behaviour at desktop and phone widths. Its smallest named subset:
