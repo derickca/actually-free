@@ -8,6 +8,7 @@ fully static site deployable as-is to Cloudflare Pages.
 Regenerate everything with:  python3 generate.py
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -706,6 +707,15 @@ class FeedbackForms:
 # Shared HTML fragments
 # ---------------------------------------------------------------------------
 
+def asset_url(name):
+    """/assets/NAME?v=HASH: the address changes with the content, so a
+    browser that saved the old file never pairs it with a new page
+    (issue #116)."""
+    text = {"styles.css": build_styles_css, "app.js": build_app_js,
+            "config.js": build_config_js}[name]()
+    return f"/assets/{name}?v={hashlib.sha256(text.encode()).hexdigest()[:10]}"
+
+
 def head(title, description, og_path="", og_image="og-share.png"):
     """<head> with SEO/OG basics. og_path like 'app/foo-bar.html' or ''.
 
@@ -743,7 +753,7 @@ def head(title, description, og_path="", og_image="og-share.png"):
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#fdf4e7">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="{asset_url("styles.css")}">
 <script async src="/c/c.js"></script>
 </head>"""
 
@@ -806,7 +816,7 @@ def site_footer(forms):
     year = datetime.datetime.now(datetime.timezone.utc).year
     return f"""<footer class="site-footer">
   <div class="footer-inner">
-    <p class="foot-links"><a href="/about">About</a><a href="/terms">Terms</a><a href="/suggest">Feedback</a><a href="/what-is-free">What Is Free?</a></p>
+    <p class="foot-links"><a href="/about">About</a> <a href="/terms">Terms</a> <a href="/suggest">Feedback</a> <a href="/what-is-free">What Is Free?</a></p>
     <div class="foot-geek">
       <p class="geek-webring"><span>&larr; prev</span> &middot; <button id="random-app" type="button">random</button> &middot; <span>next &rarr;</span></p>
       <p class="construction" aria-hidden="true"><span>UNDER CONSTRUCTION</span></p>
@@ -819,8 +829,8 @@ def site_footer(forms):
     </div>
   </div>
 </footer>
-<script src="/assets/config.js"></script>
-<script src="/assets/app.js"></script>
+<script src="{asset_url("config.js")}"></script>
+<script src="{asset_url("app.js")}"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("/sw.js").catch(function(){{}});}}</script>"""
 
 
@@ -3240,6 +3250,20 @@ window.AF_CONFIG = {};
 """
 
 
+def build_app_js():
+    """app.js for the deployed site."""
+    app_js = (JS_CONTENT.replace("__PLATFORM_SVGS__", PLATFORM_SVGS_JS)
+              .replace("__PLATFORM_NAMES__", PLATFORM_NAMES_JS))
+    if "__PLATFORM_SVGS__" in app_js or "__PLATFORM_NAMES__" in app_js:
+        print("warning: platform SVGs placeholder survived replacement")
+    return app_js.strip() + "\n"
+
+
+def build_styles_css():
+    """styles.css for the deployed site."""
+    return CSS_CONTENT.strip() + "\n"
+
+
 def build_config_js():
     """config.js for the deployed site."""
     return CONFIG_JS_TEMPLATE
@@ -3370,11 +3394,11 @@ def build_sw(build_id):
 const CACHE = "actually-free-{build_id}";
 const PRECACHE = [
   "/", "/suggest", "/what-is-free", "/about", "/help", "/terms", "/manifest.webmanifest",
-  "/assets/styles.css", "/assets/app.js", "/assets/config.js",
+  "{asset_url("styles.css")}", "{asset_url("app.js")}", "{asset_url("config.js")}",
   "/assets/icon-192.png", "/assets/icon-512.png", "/assets/flag-ca.svg"
 ];
 self.addEventListener("install", (e) => {{
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, {{ cache: "reload" }})))).then(() => self.skipWaiting()));
 }});
 self.addEventListener("activate", (e) => {{
   e.waitUntil(
@@ -3389,7 +3413,7 @@ self.addEventListener("fetch", (e) => {{
   e.respondWith(
     caches.match(e.request).then((hit) => {{
       if (hit) return hit;
-      return fetch(e.request).then((res) => {{
+      return fetch(e.request, e.request.mode === "navigate" ? {{}} : {{ cache: "no-cache" }}).then((res) => {{
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));
         return res;
@@ -3521,11 +3545,7 @@ def main():
     mark_clashes(apps)
     apply_openapk(apps)
     index_html = build_index(apps, forms)
-    app_js = (JS_CONTENT.replace("__PLATFORM_SVGS__", PLATFORM_SVGS_JS)
-              .replace("__PLATFORM_NAMES__", PLATFORM_NAMES_JS))
-    if "__PLATFORM_SVGS__" in app_js or "__PLATFORM_NAMES__" in app_js:
-        print("warning: platform SVGs placeholder survived replacement")
-    app_js = app_js.strip() + "\n"
+    app_js = build_app_js()
     check_filter_consistency(apps, index_html, app_js)
     # The cluster picks are build-time only — they stand baked into
     # the detail pages' HTML — so they are stripped from the written
@@ -3580,7 +3600,7 @@ def main():
     sitemap_text = build_sitemap(apps)
     write("sitemap.xml", sitemap_text)
     write("robots.txt", ROBOTS)
-    write("assets/styles.css", CSS_CONTENT.strip() + "\n")
+    write("assets/styles.css", build_styles_css())
     write("assets/app.js", app_js)
     write("assets/config.js", build_config_js())
     build_pwa_icons()

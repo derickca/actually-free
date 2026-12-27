@@ -52,6 +52,7 @@ SUITES = [
     ("Deploy guards suite", ["python3", "test_deploy_guards.py"], 600),
     ("Ops removal suite", ["python3", "test_ops_removed.py"], 600),
     ("Header and footer suite", ["python3", "test_header_footer.py"], 1200),
+    ("Asset address suite", ["python3", "test_asset_versions.py"], 600),
     ("Agent reporter kit suite",
      ["node", "vendor/app-kit/agent-report/test/agent-report.test.mjs"], 600),
     ("Agent reporter wiring suite", ["node", "test_agent_reporter.mjs"], 600),

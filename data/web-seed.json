@@ -296,6 +296,37 @@
   }
  },
  {
+  "name": "Bike Lisbon",
+  "package": "bike.lisbon.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Cycle the squares, hills and tram lines of Lisbon.",
+  "official_url": "https://drcollect.github.io/bike-lisbon/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://drcollect.github.io/bike-lisbon/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Bitcoin Runner",
   "package": "bitcoin.runner.web",
   "platform": "web",
@@ -322,6 +353,36 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://bitcoin.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Blueline",
+  "package": "blueline.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Fast arcade ice hockey, alone or with a friend on the same couch. Best on a computer.",
+  "official_url": "https://playblueline.pages.dev/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://playblueline.pages.dev/",
    "method": "official-site"
   }
  },
@@ -377,6 +438,34 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://app.cboard.io/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Ceci n'est pas du travail",
+  "package": "ceci.nest.pas.du.travail.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Survive an office job where the meetings never end. Best on a computer.",
+  "official_url": "https://a.drien.com/games/ceci-nest-pas-du-travail/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://a.drien.com/games/ceci-nest-pas-du-travail/",
    "method": "official-site"
   }
  },
@@ -492,6 +581,35 @@
   }
  },
  {
+  "name": "Cinderglass",
+  "package": "cinderglass.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Fly a cloaked villain over a neon city and cause trouble. Needs a computer or a controller.",
+  "official_url": "https://cinderglass-omega.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://cinderglass-omega.vercel.app/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "CircuitJS",
   "package": "circuitjs.web",
   "platform": "web",
@@ -514,6 +632,34 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://www.falstad.com/circuit/circuitjs.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "City 2026",
+  "package": "city.2026.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "Build and run a city in the classic style, with disasters and a newspaper.",
+  "official_url": "https://dator.dev/city2026/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://dator.dev/city2026/",
    "method": "official-site"
   }
  },
@@ -916,6 +1062,36 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://earth.nullschool.net",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Endless Winter",
+  "package": "endless.winter.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Ski or snowboard down an endless mountain.",
+  "official_url": "https://endless-winter-kappa.vercel.app",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://endless-winter-kappa.vercel.app",
    "method": "official-site"
   }
  },
@@ -1340,6 +1516,34 @@
   }
  },
  {
+  "name": "HADAL",
+  "package": "hadal.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Dive from a bright reef into the deepest ocean trench, scanning what you find.",
+  "official_url": "https://mariana.pplx.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://mariana.pplx.app/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Halflight",
   "package": "halflight.web",
   "platform": "web",
@@ -1366,6 +1570,36 @@
   }
  },
  {
+  "name": "Hamster Haymaker",
+  "package": "hamster.haymaker.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Train a hamster and box a rival.",
+  "official_url": "https://nzagros.github.io/hamster-haymaker/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Sonnet 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://nzagros.github.io/hamster-haymaker/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Harness Corp",
   "package": "harness.corp.web",
   "platform": "web",
@@ -1388,35 +1622,6 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://simedw.com/projects/harness-corp/",
-   "method": "official-site"
-  }
- },
- {
-  "name": "HexGL",
-  "package": "hexgl.web",
-  "platform": "web",
-  "category": "Games",
-  "subcategory": "Arcade",
-  "description": "Futuristic 3D racing in the browser. A fast hover racer that runs from a link.",
-  "official_url": "https://hexgl.bkcore.com/play/",
-  "alt_downloads": [],
-  "attrs": {
-   "no_account": true
-  },
-  "made_by_us": false,
-  "vibe": false,
-  "models": [],
-  "needs": [
-   "graphics card",
-   "keyboard"
-  ],
-  "status": "include",
-  "personal_use": false,
-  "needs_review": false,
-  "review_notes": "",
-  "verification": {
-   "checked_at": "2026-12-26",
-   "evidence_url": "https://hexgl.bkcore.com/play/",
    "method": "official-site"
   }
  },
@@ -1532,6 +1737,34 @@
   }
  },
  {
+  "name": "I Would Have Gotten Away With It",
+  "package": "i.would.have.gotten.away.with.it.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "A mystery played from the culprit's side: put on the mask and scare people off.",
+  "official_url": "https://i-would-have-gotten-away-with-it.netlify.app",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://i-would-have-gotten-away-with-it.netlify.app",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Incremendle",
   "package": "incremendle.web",
   "platform": "web",
@@ -1586,6 +1819,34 @@
   }
  },
  {
+  "name": "Ink Tide",
+  "package": "ink.tide.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Race boats over rolling comic-book waves.",
+  "official_url": "https://wave-racer.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://wave-racer.vercel.app/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Inkwash",
   "package": "inkwash.web",
   "platform": "web",
@@ -1636,6 +1897,34 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://middle-earth-interactive-map.web.app/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Ironvale",
+  "package": "ironvale.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "Build a kingdom and command armies in real time, with a campaign.",
+  "official_url": "https://sharpwizard.github.io/ironvale/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://sharpwizard.github.io/ironvale/",
    "method": "official-site"
   }
  },
@@ -1718,6 +2007,37 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://p.migdal.pl/kanly/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Kea game",
+  "package": "kea.game.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Chase cheeky parrots away from the campervans with a leaf blower. Computer only.",
+  "official_url": "https://kea.chrisbarlow.nz/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://kea.chrisbarlow.nz/",
    "method": "official-site"
   }
  },
@@ -1828,6 +2148,34 @@
   }
  },
  {
+  "name": "Last Complication",
+  "package": "last.complication.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Solve watchmaking puzzles on a jeweller's bench, one gear at a time.",
+  "official_url": "https://lastcomplication.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://lastcomplication.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "LibreSpeed",
   "package": "librespeed.web",
   "platform": "web",
@@ -1881,6 +2229,36 @@
   "sibling": "org.lichess.mobileV2"
  },
  {
+  "name": "Linea GT",
+  "package": "linea.gt.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Race sports cars on a mountain circuit. It looks close to a console game.",
+  "official_url": "https://linea-gt.skirano.chatgpt.site/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://linea-gt.skirano.chatgpt.site/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Linux Command Library",
   "package": "linux.command.library.web",
   "platform": "web",
@@ -1908,6 +2286,36 @@
   "sibling": "com.inspiredandroid.linuxcommandbibliotheca"
  },
  {
+  "name": "Lummock",
+  "package": "lummock.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Tilt the land to roll a jelly home.",
+  "official_url": "https://ololo-dev.github.io/jelly-tilt-opus-5-6-blender/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://ololo-dev.github.io/jelly-tilt-opus-5-6-blender/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "lunarsolve",
   "package": "lunarsolve.web",
   "platform": "web",
@@ -1932,6 +2340,37 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://antoinemopa.github.io/lunarsolve/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Maad Maxxing",
+  "package": "maad.maxxing.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Ram raiders in a desert buggy chase that plays like a film trailer. Computer only.",
+  "official_url": "https://maad-maxxing.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://maad-maxxing.vercel.app/",
    "method": "official-site"
   }
  },
@@ -1994,6 +2433,95 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://memes.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Messenger",
+  "package": "messenger.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Deliver mail around a tiny hand-drawn planet. You can walk the whole way round it.",
+  "official_url": "https://messenger.abeto.co/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://messenger.abeto.co/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Metro Paris Simulator",
+  "package": "metro.paris.simulator.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Drive a Paris metro train from the cab, or just ride along.",
+  "official_url": "https://metro-paris-simulator.openai.chatgpt.site/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://metro-paris-simulator.openai.chatgpt.site/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Mountain King",
+  "package": "mountain.king.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "RPG",
+  "description": "Walk a lone knight through an alpine valley to fight a giant. Computer only.",
+  "official_url": "https://starknightt.github.io/mountain-king/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://starknightt.github.io/mountain-king/",
    "method": "official-site"
   }
  },
@@ -2318,6 +2846,65 @@
   "sibling": "com.paperknife.app"
  },
  {
+  "name": "Papertrails",
+  "package": "papertrails.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Stroll a papercraft town at your own pace.",
+  "official_url": "https://xikhar.github.io/papertrails/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://xikhar.github.io/papertrails/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Parkbound",
+  "package": "parkbound.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Drive a bear's buggy round national parks and do small jobs along the way.",
+  "official_url": "https://play-parkbound.rameadows.chatgpt.site/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://play-parkbound.rameadows.chatgpt.site/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Pixelorama",
   "package": "pixelorama.web",
   "platform": "web",
@@ -2367,6 +2954,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://playstrategy.org/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Pocket Atlas",
+  "package": "pocket.atlas.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Play pool on tables shaped like countries.",
+  "official_url": "https://pocketatlas.vercel.app/play",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://pocketatlas.vercel.app/play",
    "method": "official-site"
   }
  },
@@ -2448,6 +3061,35 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://radio.garden",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Rain Riot",
+  "package": "rain.riot.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Race motorbikes through rainy neon streets.",
+  "official_url": "https://rainriot.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://rainriot.app/",
    "method": "official-site"
   }
  },
@@ -2666,6 +3308,34 @@
   }
  },
  {
+  "name": "SKIP",
+  "package": "skip.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Skim a stone across a sunset lake as far as you can.",
+  "official_url": "https://bigal1486.github.io/skip/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://bigal1486.github.io/skip/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Skyline Co-op",
   "package": "skyline.co.op.web",
   "platform": "web",
@@ -2716,6 +3386,34 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://pkaeding.github.io/somnium/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Spaceguesser",
+  "package": "spaceguesser.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Educational",
+  "description": "Look around a real picture from space and guess where it was taken.",
+  "official_url": "https://spaceguesser.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://spaceguesser.com/",
    "method": "official-site"
   }
  },
@@ -2794,6 +3492,36 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://standardebooks.org",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Starry Nightrider",
+  "package": "starry.nightrider.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Ride through a village under a famous painted night sky.",
+  "official_url": "https://starrynightrider.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://starrynightrider.com",
    "method": "official-site"
   }
  },
@@ -2929,6 +3657,36 @@
   }
  },
  {
+  "name": "Suneater",
+  "package": "suneater.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Outrun a giant sandworm on a hoverbike.",
+  "official_url": "https://suneater.egoist.dev/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://suneater.egoist.dev/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Super Productivity",
   "package": "super.productivity.web",
   "platform": "web",
@@ -2954,6 +3712,36 @@
    "method": "official-site"
   },
   "sibling": "com.superproductivity.superproductivity"
+ },
+ {
+  "name": "Surf",
+  "package": "surf.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Stay ahead of a breaking wave.",
+  "official_url": "https://surf-ruby.vercel.app",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://surf-ruby.vercel.app",
+   "method": "official-site"
+  }
  },
  {
   "name": "SWI-Prolog",
@@ -3309,6 +4097,63 @@
   }
  },
  {
+  "name": "Three.js Punk",
+  "package": "three.js.punk.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Drive a rain-soaked neon city and run missions.",
+  "official_url": "https://threejspunk.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://threejspunk.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Tides of Fortune",
+  "package": "tides.of.fortune.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Captain a pirate ship on an open sea, with ports to enter and rivals to fight. Computer only.",
+  "official_url": "https://tides-of-fortune.fr/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://tides-of-fortune.fr/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Timevault",
   "package": "timevault.web",
   "platform": "web",
@@ -3444,6 +4289,37 @@
   }
  },
  {
+  "name": "Tordam",
+  "package": "tordam.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Team shooter with grappling hooks, set around a flooded dam city. Computer only.",
+  "official_url": "https://tordam.pages.dev/bu7cxgtbff4g/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://tordam.pages.dev/bu7cxgtbff4g/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "TTSLab",
   "package": "ttslab.web",
   "platform": "web",
@@ -3498,6 +4374,37 @@
   }
  },
  {
+  "name": "Valley Ride",
+  "package": "valley.ride.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Ride a horse to a summit at golden hour. Quiet, with gorgeous light.",
+  "official_url": "https://starknightt.github.io/valley-ride/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Fable 5.2"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://starknightt.github.io/valley-ride/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "VDO.Ninja",
   "package": "vdo.ninja.web",
   "platform": "web",
@@ -3527,6 +4434,36 @@
   }
  },
  {
+  "name": "Vesper",
+  "package": "vesper.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Explore drowned ruins where your light is your life.",
+  "official_url": "https://vesper.mansgullberg.chatgpt.site/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://vesper.mansgullberg.chatgpt.site/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Voice Composer",
   "package": "voice.composer.web",
   "platform": "web",
@@ -3551,6 +4488,36 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://dioptre.github.io/tidal/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Voyage",
+  "package": "voyage.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Fly a jet over the sea and through sunset clouds.",
+  "official_url": "https://voyage-gamma-seven.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://voyage-gamma-seven.vercel.app/",
    "method": "official-site"
   }
  },
@@ -3718,6 +4685,34 @@
   }
  },
  {
+  "name": "What the water keeps",
+  "package": "what.the.water.keeps.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Drift through a short story by boat, following the lanterns.",
+  "official_url": "https://what-the-water-keeps.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://what-the-water-keeps.vercel.app/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Whisper Web",
   "package": "whisper.web.web",
   "platform": "web",
@@ -3822,6 +4817,34 @@
   }
  },
  {
+  "name": "Windup Bay",
+  "package": "windup.bay.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Drift toy cars around a sunny seaside track.",
+  "official_url": "https://windupbay.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://windupbay.vercel.app/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Writers' Atlas",
   "package": "writers.atlas.web",
   "platform": "web",
@@ -3876,6 +4899,36 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://www.yamanote.fun/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Yarn Planet",
+  "package": "yarn.planet.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Walk a tiny sketched planet, joining things up with a coloured thread.",
+  "official_url": "https://yarn.ynot.games/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://yarn.ynot.games/",
    "method": "official-site"
   }
  },

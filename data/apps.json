@@ -5692,6 +5692,65 @@
   "rating_source": null
  },
  {
+  "name": "Bike Lisbon",
+  "package": "bike.lisbon.web",
+  "slug": "bike-lisbon-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/bike.lisbon.web.png",
+  "subcategory": "Arcade",
+  "description": "Cycle the squares, hills and tram lines of Lisbon.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://drcollect.github.io/bike-lisbon/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "needs keyboard",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
+ },
+ {
   "name": "Binary Eye",
   "package": "de.markusfisch.android.binaryeye",
   "slug": "de-markusfisch-android-binaryeye",
@@ -6651,6 +6710,63 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Blueline",
+  "package": "blueline.web",
+  "slug": "blueline-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/blueline.web.png",
+  "subcategory": "Arcade",
+  "description": "Fast arcade ice hockey, alone or with a friend on the same couch. Best on a computer.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://playblueline.pages.dev/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs keyboard",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [
+   "keyboard"
+  ]
  },
  {
   "name": "BlueSound Controller",
@@ -8283,6 +8399,59 @@
   "rating_source": null
  },
  {
+  "name": "Ceci n'est pas du travail",
+  "package": "ceci.nest.pas.du.travail.web",
+  "slug": "ceci-nest-pas-du-travail-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/ceci.nest.pas.du.travail.web.png",
+  "subcategory": "Puzzle",
+  "description": "Survive an office job where the meetings never end. Best on a computer.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://a.drien.com/games/ceci-nest-pas-du-travail/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "keyboard"
+  ]
+ },
+ {
   "name": "Celestia",
   "package": "celestia.windows",
   "slug": "celestia-windows",
@@ -9291,6 +9460,61 @@
   "rating_source": null
  },
  {
+  "name": "Cinderglass",
+  "package": "cinderglass.web",
+  "slug": "cinderglass-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/cinderglass.web.png",
+  "subcategory": "Arcade",
+  "description": "Fly a cloaked villain over a neon city and cause trouble. Needs a computer or a controller.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://cinderglass-omega.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card",
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
+ },
+ {
   "name": "CircuitJS",
   "package": "circuitjs.web",
   "slug": "circuitjs-web",
@@ -9337,6 +9561,60 @@
   "rating_source": null,
   "vibe": false,
   "models": [],
+  "needs": []
+ },
+ {
+  "name": "City 2026",
+  "package": "city.2026.web",
+  "slug": "city-2026-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/city.2026.web.png",
+  "subcategory": "Strategy",
+  "description": "Build and run a city in the classic style, with disasters and a newspaper.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://dator.dev/city2026/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
   "needs": []
  },
  {
@@ -16588,6 +16866,63 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Endless Winter",
+  "package": "endless.winter.web",
+  "slug": "endless-winter-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/endless.winter.web.png",
+  "subcategory": "Arcade",
+  "description": "Ski or snowboard down an endless mountain.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://endless-winter-kappa.vercel.app",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Energize",
@@ -26049,6 +26384,59 @@
   "rating_source": "play"
  },
  {
+  "name": "HADAL",
+  "package": "hadal.web",
+  "slug": "hadal-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/hadal.web.png",
+  "subcategory": "Arcade",
+  "description": "Dive from a bright reef into the deepest ocean trench, scanning what you find.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://mariana.pplx.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "Hail",
   "package": "com.aistra.hail",
   "slug": "com-aistra-hail",
@@ -26144,6 +26532,63 @@
   "vibe": true,
   "models": [],
   "needs": []
+ },
+ {
+  "name": "Hamster Haymaker",
+  "package": "hamster.haymaker.web",
+  "slug": "hamster-haymaker-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/hamster.haymaker.web.png",
+  "subcategory": "Arcade",
+  "description": "Train a hamster and box a rival.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://nzagros.github.io/hamster-haymaker/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Sonnet 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Sonnet 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "HandBrake",
@@ -26857,61 +27302,6 @@
   "rating_source": null
  },
  {
-  "name": "HexGL",
-  "package": "hexgl.web",
-  "slug": "hexgl-web",
-  "category": "Games",
-  "platform": "web",
-  "promises": {
-   "no_ads": true,
-   "no_iap": true,
-   "no_subs": true
-  },
-  "icon_svg": null,
-  "icon": "assets/icons/hexgl.web.png",
-  "subcategory": "Arcade",
-  "description": "Futuristic 3D racing in the browser. A fast hover racer that runs from a link.",
-  "stores": {
-   "play": null,
-   "fdroid": false,
-   "izzy": null,
-   "github": null,
-   "openapk": null,
-   "appstore": null
-  },
-  "downloads": {
-   "official": "https://hexgl.bkcore.com/play/",
-   "alternatives": []
-  },
-  "rating": null,
-  "attrs": {
-   "no_account": true
-  },
-  "made_by_us": false,
-  "per_badge": false,
-  "free_enough": false,
-  "free_enough_reason": "",
-  "needs_account": false,
-  "personal_use": false,
-  "tags": [
-   "needs graphics card",
-   "needs keyboard"
-  ],
-  "needs_review": false,
-  "review_notes": "",
-  "sibling_package": null,
-  "winget_id": null,
-  "windows11": null,
-  "brew_id": null,
-  "rating_source": null,
-  "vibe": false,
-  "models": [],
-  "needs": [
-   "graphics card",
-   "keyboard"
-  ]
- },
- {
   "name": "HijackThis",
   "package": "hijackthis.windows",
   "slug": "hijackthis-windows",
@@ -27525,6 +27915,59 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "I Would Have Gotten Away With It",
+  "package": "i.would.have.gotten.away.with.it.web",
+  "slug": "i-would-have-gotten-away-with-it-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/i.would.have.gotten.away.with.it.web.png",
+  "subcategory": "Puzzle",
+  "description": "A mystery played from the culprit's side: put on the mask and scare people off.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://i-would-have-gotten-away-with-it.netlify.app",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "keyboard"
+  ]
  },
  {
   "name": "Ice",
@@ -28184,6 +28627,60 @@
   "rating_source": null
  },
  {
+  "name": "Ink Tide",
+  "package": "ink.tide.web",
+  "slug": "ink-tide-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/ink.tide.web.png",
+  "subcategory": "Arcade",
+  "description": "Race boats over rolling comic-book waves.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://wave-racer.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "Inkscape",
   "package": "inkscape.windows",
   "slug": "inkscape-windows",
@@ -28819,6 +29316,60 @@
   ],
   "sibling_slug": "iron-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Ironvale",
+  "package": "ironvale.web",
+  "slug": "ironvale-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/ironvale.web.png",
+  "subcategory": "Strategy",
+  "description": "Build a kingdom and command armies in real time, with a campaign.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://sharpwizard.github.io/ironvale/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": []
  },
  {
   "name": "iSH Shell",
@@ -30635,6 +31186,65 @@
   ],
   "sibling_slug": "kdenlive-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Kea game",
+  "package": "kea.game.web",
+  "slug": "kea-game-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/kea.game.web.png",
+  "subcategory": "Arcade",
+  "description": "Chase cheeky parrots away from the campervans with a leaf blower. Computer only.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://kea.chrisbarlow.nz/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "needs keyboard",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "KeePass Classic",
@@ -32693,6 +33303,60 @@
   "needs": []
  },
  {
+  "name": "Last Complication",
+  "package": "last.complication.web",
+  "slug": "last-complication-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/last.complication.web.png",
+  "subcategory": "Puzzle",
+  "description": "Solve watchmaking puzzles on a jeweller's bench, one gear at a time.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://lastcomplication.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": []
+ },
+ {
   "name": "Latest",
   "package": "codes.max.latest",
   "slug": "codes-max-latest",
@@ -34233,6 +34897,63 @@
   "rating_source": null
  },
  {
+  "name": "Linea GT",
+  "package": "linea.gt.web",
+  "slug": "linea-gt-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/linea.gt.web.png",
+  "subcategory": "Arcade",
+  "description": "Race sports cars on a mountain circuit. It looks close to a console game.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://linea-gt.skirano.chatgpt.site/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "LinearMouse",
   "package": "app.linearmouse.linearmouse",
   "slug": "app-linearmouse-linearmouse",
@@ -35669,6 +36390,63 @@
   "rating_source": null
  },
  {
+  "name": "Lummock",
+  "package": "lummock.web",
+  "slug": "lummock-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/lummock.web.png",
+  "subcategory": "Arcade",
+  "description": "Tilt the land to roll a jelly home.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://ololo-dev.github.io/jelly-tilt-opus-5-6-blender/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "lunarsolve",
   "package": "lunarsolve.web",
   "slug": "lunarsolve-web",
@@ -36062,6 +36840,65 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "Maad Maxxing",
+  "package": "maad.maxxing.web",
+  "slug": "maad-maxxing-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/maad.maxxing.web.png",
+  "subcategory": "Arcade",
+  "description": "Ram raiders in a desert buggy chase that plays like a film trailer. Computer only.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://maad-maxxing.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "needs keyboard",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "Maccy",
@@ -37914,6 +38751,116 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "Messenger",
+  "package": "messenger.web",
+  "slug": "messenger-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/messenger.web.png",
+  "subcategory": "Arcade",
+  "description": "Deliver mail around a tiny hand-drawn planet. You can walk the whole way round it.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://messenger.abeto.co/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
+  "name": "Metro Paris Simulator",
+  "package": "metro.paris.simulator.web",
+  "slug": "metro-paris-simulator-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/metro.paris.simulator.web.png",
+  "subcategory": "Arcade",
+  "description": "Drive a Paris metro train from the cab, or just ride along.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://metro-paris-simulator.openai.chatgpt.site/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Metrolist",
@@ -40067,6 +41014,65 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "Mountain King",
+  "package": "mountain.king.web",
+  "slug": "mountain-king-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/mountain.king.web.png",
+  "subcategory": "RPG",
+  "description": "Walk a lone knight through an alpine valley to fight a giant. Computer only.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://starknightt.github.io/mountain-king/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "needs keyboard",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "Mozilla Firefox",
@@ -46970,6 +47976,118 @@
   "sibling_platform": "android"
  },
  {
+  "name": "Papertrails",
+  "package": "papertrails.web",
+  "slug": "papertrails-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/papertrails.web.png",
+  "subcategory": "Arcade",
+  "description": "Stroll a papercraft town at your own pace.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://xikhar.github.io/papertrails/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card",
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
+ },
+ {
+  "name": "Parkbound",
+  "package": "parkbound.web",
+  "slug": "parkbound-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/parkbound.web.png",
+  "subcategory": "Arcade",
+  "description": "Drive a bear's buggy round national parks and do small jobs along the way.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://play-parkbound.rameadows.chatgpt.site/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "Passepartout",
   "package": "com.algoritmico.ios.Passepartout",
   "slug": "com-algoritmico-ios-passepartout",
@@ -49874,6 +50992,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Pocket Atlas",
+  "package": "pocket.atlas.web",
+  "slug": "pocket-atlas-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/pocket.atlas.web.png",
+  "subcategory": "Arcade",
+  "description": "Play pool on tables shaped like countries.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://pocketatlas.vercel.app/play",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Pocket Casts",
@@ -53206,6 +54373,61 @@
   "vibe": false,
   "models": [],
   "needs": []
+ },
+ {
+  "name": "Rain Riot",
+  "package": "rain.riot.web",
+  "slug": "rain-riot-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/rain.riot.web.png",
+  "subcategory": "Arcade",
+  "description": "Race motorbikes through rainy neon streets.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://rainriot.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card",
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "Raivo OTP",
@@ -58499,6 +59721,60 @@
   "needs": []
  },
  {
+  "name": "SKIP",
+  "package": "skip.web",
+  "slug": "skip-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/skip.web.png",
+  "subcategory": "Arcade",
+  "description": "Skim a stone across a sunset lake as far as you can.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://bigal1486.github.io/skip/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
   "name": "Skyline Co-op",
   "package": "skyline.co.op.web",
   "slug": "skyline-co-op-web",
@@ -59193,6 +60469,60 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "Spaceguesser",
+  "package": "spaceguesser.web",
+  "slug": "spaceguesser-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/spaceguesser.web.png",
+  "subcategory": "Educational",
+  "description": "Look around a real picture from space and guess where it was taken.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://spaceguesser.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": []
+ },
+ {
   "name": "SpeedCrunch",
   "package": "speedcrunch.windows",
   "slug": "speedcrunch-windows",
@@ -59809,6 +61139,63 @@
   ],
   "sibling_slug": "com-standardnotes",
   "sibling_platform": "android"
+ },
+ {
+  "name": "Starry Nightrider",
+  "package": "starry.nightrider.web",
+  "slug": "starry-nightrider-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/starry.nightrider.web.png",
+  "subcategory": "Arcade",
+  "description": "Ride through a village under a famous painted night sky.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://starrynightrider.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Startup Sentinel",
@@ -61202,6 +62589,63 @@
   "rating_source": null
  },
  {
+  "name": "Suneater",
+  "package": "suneater.web",
+  "slug": "suneater-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/suneater.web.png",
+  "subcategory": "Arcade",
+  "description": "Outrun a giant sandworm on a hoverbike.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://suneater.egoist.dev/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "Super Productivity",
   "package": "com.superproductivity.superproductivity",
   "slug": "com-superproductivity-superproductivity",
@@ -61888,6 +63332,63 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Surf",
+  "package": "surf.web",
+  "slug": "surf-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/surf.web.png",
+  "subcategory": "Arcade",
+  "description": "Stay ahead of a breaking wave.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://surf-ruby.vercel.app",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Survival Manual",
@@ -64440,6 +65941,59 @@
   ]
  },
  {
+  "name": "Three.js Punk",
+  "package": "three.js.punk.web",
+  "slug": "three-js-punk-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/three.js.punk.web.png",
+  "subcategory": "Arcade",
+  "description": "Drive a rain-soaked neon city and run missions.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://threejspunk.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "Thumb-Key",
   "package": "com.dessalines.thumbkey",
   "slug": "com-dessalines-thumbkey",
@@ -64644,6 +66198,62 @@
   ],
   "sibling_slug": "com-ticktick-task",
   "sibling_platform": "android"
+ },
+ {
+  "name": "Tides of Fortune",
+  "package": "tides.of.fortune.web",
+  "slug": "tides-of-fortune-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/tides.of.fortune.web.png",
+  "subcategory": "Arcade",
+  "description": "Captain a pirate ship on an open sea, with ports to enter and rivals to fight. Computer only.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://tides-of-fortune.fr/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "TidyTabs",
@@ -65300,6 +66910,65 @@
   ],
   "sibling_slug": "tor-browser-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Tordam",
+  "package": "tordam.web",
+  "slug": "tordam-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/tordam.web.png",
+  "subcategory": "Arcade",
+  "description": "Team shooter with grappling hooks, set around a flooded dam city. Computer only.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://tordam.pages.dev/bu7cxgtbff4g/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "needs keyboard",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "TorServices (alpha)",
@@ -66992,6 +68661,65 @@
   "rating_source": null
  },
  {
+  "name": "Valley Ride",
+  "package": "valley.ride.web",
+  "slug": "valley-ride-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/valley.ride.web.png",
+  "subcategory": "Arcade",
+  "description": "Ride a horse to a summit at golden hour. Quiet, with gorgeous light.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://starknightt.github.io/valley-ride/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.5",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Fable 5.2"
+  ],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "Vanilla Music",
   "package": "ch.blinkenlights.android.vanilla",
   "slug": "ch-blinkenlights-android-vanilla",
@@ -67511,6 +69239,63 @@
   ],
   "sibling_slug": "veracrypt-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Vesper",
+  "package": "vesper.web",
+  "slug": "vesper-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/vesper.web.png",
+  "subcategory": "Arcade",
+  "description": "Explore drowned ruins where your light is your life.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://vesper.mansgullberg.chatgpt.site/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Astra 6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Victoria Launcher",
@@ -68351,6 +70136,63 @@
   "models": [],
   "needs": [
    "microphone"
+  ]
+ },
+ {
+  "name": "Voyage",
+  "package": "voyage.web",
+  "slug": "voyage-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/voyage.web.png",
+  "subcategory": "Arcade",
+  "description": "Fly a jet over the sea and through sunset clouds.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://voyage-gamma-seven.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
   ]
  },
  {
@@ -69569,6 +71411,59 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "What the water keeps",
+  "package": "what.the.water.keeps.web",
+  "slug": "what-the-water-keeps-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/what.the.water.keeps.web.png",
+  "subcategory": "Arcade",
+  "description": "Drift through a short story by boat, following the lanterns.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://what-the-water-keeps.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "WhatChanged",
   "package": "whatchanged.windows",
   "slug": "whatchanged-windows",
@@ -70399,6 +72294,59 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Windup Bay",
+  "package": "windup.bay.web",
+  "slug": "windup-bay-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/windup.bay.web.png",
+  "subcategory": "Arcade",
+  "description": "Drift toy cars around a sunny seaside track.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://windupbay.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Windy",
@@ -72971,6 +74919,63 @@
   "vibe": true,
   "models": [],
   "needs": []
+ },
+ {
+  "name": "Yarn Planet",
+  "package": "yarn.planet.web",
+  "slug": "yarn-planet-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/yarn.planet.web.png",
+  "subcategory": "Puzzle",
+  "description": "Walk a tiny sketched planet, joining things up with a coloured thread.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://yarn.ynot.games/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Yingzao Fashi Pavilion Studio",

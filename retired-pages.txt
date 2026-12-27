@@ -13,3 +13,4 @@
 # /app/old-listing 2026-11-17 — retired by the owner, delisted
 
 /app/derickca-qr-cards 2026-12-26 — removed by the owner (issue #112); redirects to https://lit.fish/
+/app/hexgl-web 2026-12-26 — replaced by Linea GT, one game of each kind (issue #115)

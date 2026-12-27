@@ -74,6 +74,10 @@ when the full gate is wanted before the push.
   reads every built page, then measures each kind of page in a
   headless browser at 320, 390 and 1280px, against CM-LOOK-18
   to 28 and EV-HELP-2 (issues #111 and #112).
+- The asset addresses: `python3 test_asset_versions.py` — it
+  checks every page and the service worker ask for the styles
+  and scripts by an address that changes with their content
+  (issue #116).
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the
