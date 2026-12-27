@@ -43,7 +43,7 @@ class BuiltFilesMatchSeed(unittest.TestCase):
             page = self.page(r)
             self.assertIn(
                 f'<a class="dl-official" href="{html.escape(r["official_url"])}" '
-                'rel="noopener">Open the app</a>', page, r['package'])
+                'target="_blank" rel="noopener">Open the app</a>', page, r['package'])
             self.assertIn(
                 f"<loc>https://actually-free.com/app/{slug(r['package'])}</loc>",
                 self.sitemap)

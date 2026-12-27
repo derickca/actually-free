@@ -951,7 +951,7 @@ def store_badges(app, big=False):
             cls = "store-badge big" if big else "store-badge"
             parts.append(
                 f'<a class="{cls}" data-store="{key}" data-app="{esc(app["slug"])}" '
-                f'href="{esc(url)}" rel="noopener">{esc(label)}</a>')
+                f'href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>')
     return "\n".join(parts)
 
 
@@ -970,7 +970,7 @@ def windows_downloads(app):
                  else "Download from the developer")
         parts.append(
             f'<a class="dl-official" href="{esc(url)}" '
-            f'rel="noopener">{label}</a>')
+            f'target="_blank" rel="noopener">{label}</a>')
     for alt in dl.get("alternatives") or []:
         if alt.get("label") == "winget" and app.get("winget_id"):
             # A package-manager alternative with a known id renders as the
@@ -978,7 +978,7 @@ def windows_downloads(app):
             continue
         parts.append(
             f'<a class="store-badge big" href="{esc(alt["url"])}" '
-            f'rel="noopener">{esc(alt["label"])}</a>')
+            f'target="_blank" rel="noopener">{esc(alt["label"])}</a>')
     if app.get("winget_id"):
         parts.append(
             f'<p class="winget-cmd">Install with winget: '
@@ -996,13 +996,13 @@ def macos_downloads(app):
     if dl.get("official"):
         parts.append(
             f'<a class="dl-official" href="{esc(dl["official"])}" '
-            f'rel="noopener">Download from the developer</a>')
+            f'target="_blank" rel="noopener">Download from the developer</a>')
     for alt in dl.get("alternatives") or []:
         if alt.get("label") == "Homebrew" and app.get("brew_id"):
             continue
         parts.append(
             f'<a class="store-badge big" href="{esc(alt["url"])}" '
-            f'rel="noopener">{esc(alt["label"])}</a>')
+            f'target="_blank" rel="noopener">{esc(alt["label"])}</a>')
     if app.get("brew_id"):
         parts.append(
             f'<p class="brew-cmd">Install with Homebrew: '
@@ -1042,10 +1042,10 @@ def web_downloads(app):
     """A web listing's button goes to the app itself."""
     dl = app.get("downloads") or {}
     parts = [f'<a class="dl-official" href="{esc(dl["official"])}" '
-             f'rel="noopener">Open the app</a>']
+             f'target="_blank" rel="noopener">Open the app</a>']
     for alt in dl.get("alternatives") or []:
         parts.append(f'<a class="store-badge big" href="{esc(alt["url"])}" '
-                     f'rel="noopener">{esc(alt["label"])}</a>')
+                     f'target="_blank" rel="noopener">{esc(alt["label"])}</a>')
     return "\n".join(parts)
 
 

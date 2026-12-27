@@ -78,6 +78,8 @@ when the full gate is wanted before the push.
   checks every page and the service worker ask for the styles
   and scripts by an address that changes with their content
   (issue #116).
+- Links to apps: `python3 test_app_links.py` — each one opens in
+  a new tab (issue #120).
 - The filters: `python3 test_filters.py` — it taps every filter
   choice on every platform; none may show an empty list
   (issue #118).
