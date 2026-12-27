@@ -176,6 +176,18 @@ def static_checks():
     check("EV-HELP-1 a named Privacy section holding the counting line",
           re.search(r"<h2[^>]*>Privacy</h2>.*We count clicks, not people\.",
                     terms, re.S) is not None)
+    # The owner's standing rule: what it means for the reader, no mechanics.
+    said = re.findall(r"<p>(.*?)</p>", one(r"<h2>Privacy</h2>.*?</main>", terms))
+    check("Privacy says only what a visit and a message mean for the reader",
+          said == [
+              "We count clicks, not people. We set no cookies, ask for no "
+              "account and do not learn your name.",
+              "When you open a page, we count the visit, the site you came "
+              "from and roughly where in the world you are. When you send a "
+              "suggestion or a report, we receive what you typed and the page "
+              "it is about.",
+              "Your browser remembers your theme, your Playful or Geek choice "
+              "and your filters on your own device."], said)
     check("Help links to the Terms of Use",
           '<a href="/terms">Terms of Use</a>' in read("help.html"))
     check("sitemap lists /terms",
