@@ -29,10 +29,16 @@ when the full gate is wanted before the push.
 - The site surface: `python3 test_site.py` — it regenerates the tree,
   serves it locally and drives headless Chrome through the directory's
   behaviour at desktop and phone widths. Its smallest named subset:
-  `python3 test_site.py --standards-only`.
+  `python3 test_site.py --standards-only`. The Web section's browser
+  checks, with the tile-title check, run on their own with
+  `python3 test_site.py --web-only`.
 - The catalogue surfaces: `python3 tools/check-windows.py`,
-  `python3 tools/check-apple.py` and
-  `python3 -m unittest test_windows_catalog.py test_apple_catalog.py`.
+  `python3 tools/check-apple.py`, `python3 tools/check-web.py` and
+  `python3 -m unittest test_windows_catalog.py test_apple_catalog.py test_web_catalog.py`.
+  The Web seed check refuses a missing or non-https address, a
+  duplicate package, an unknown sibling, category or subcategory and
+  a description that counts an app's contents; test_web_catalog.py
+  also compares the seed with the built files (issue #103).
   The catalogue suites also run in the Catalogue validation workflow
   on every push to main and every pull request — a docs-only change
   runs nothing there (Test, Build and Release, §4).

@@ -489,6 +489,60 @@
   "rating_source": null
  },
  {
+  "name": "A $715 Painting",
+  "package": "a.715.painting.web",
+  "slug": "a-715-painting-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Photos",
+  "description": "A holy card painted entirely by code. Zoom in and every brush mark holds up.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://elliotbonneville.com/a-715-painting/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": []
+ },
+ {
   "name": "A Note",
   "package": "a.note.windows",
   "slug": "a-note-windows",
@@ -1046,6 +1100,64 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "AI Predictions",
+  "package": "ai.predictions.web",
+  "slug": "ai-predictions-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/ai.predictions.web.png",
+  "subcategory": "Education",
+  "description": "Maps of what experts predict AI will do. Shows at a glance who is hopeful or worried, and about what.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://ai.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5",
+   "Sonnet 5",
+   "Sonnet 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Sonnet 5",
+   "Sonnet 5.5"
+  ],
+  "needs": []
+ },
+ {
   "name": "AIMP",
   "package": "aimp.windows",
   "slug": "aimp-windows",
@@ -1278,6 +1390,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "All The Views",
+  "package": "all.the.views.web",
+  "slug": "all-the-views-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/all.the.views.web.png",
+  "subcategory": "Navigation",
+  "description": "The longest lines of sight on Earth, mapped. Find out how far anyone can possibly see.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://alltheviews.world",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "AltTab",
@@ -2018,6 +2179,55 @@
   "rating_source": null
  },
  {
+  "name": "Antimatter",
+  "package": "antimatter.web",
+  "slug": "antimatter-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Puzzle",
+  "description": "Mahjong solitaire where you match opposites. A neat twist that takes one move to understand.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.linguabase.org/antimatter/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Anuto TD",
   "package": "ch.logixisland.anuto",
   "slug": "ch-logixisland-anuto",
@@ -2312,6 +2522,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "Apogee",
+  "package": "apogee.web",
+  "slug": "apogee-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Arcade",
+  "description": "Fly starfighters over a city, solo or with friends. A space dogfight built in two hours, playable at once.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://apogee-sim.vercel.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": []
  },
  {
   "name": "App Manager",
@@ -3326,6 +3590,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Astra's virtual pet",
+  "package": "astras.virtual.pet.web",
+  "slug": "astras-virtual-pet-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/astras.virtual.pet.web.png",
+  "subcategory": "Arcade",
+  "description": "A 3D pet living in a cosy living room. Surprisingly lifelike for something one person made in days.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://westoncb.github.io/pip_virtual_pet/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": []
  },
  {
   "name": "Astro Loop",
@@ -4430,6 +4748,55 @@
   "rating_source": null
  },
  {
+  "name": "Background Removal (Transformers.js)",
+  "package": "background.removal.transformers.js.web",
+  "slug": "background-removal-transformers-js-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/background.removal.transformers.js.web.png",
+  "subcategory": "Photos",
+  "description": "One-click background removal that runs locally. The simplest possible version: drop a picture, get a cutout.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://xenova-remove-background-web.static.hf.space/index.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Balabolka",
   "package": "balabolka.windows",
   "slug": "balabolka-windows",
@@ -4868,6 +5235,104 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "beats",
+  "package": "beats.web",
+  "slug": "beats-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/beats.web.png",
+  "subcategory": "Music",
+  "description": "Drum machine with shareable links. A working beat in under a minute, then send the link.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://beats.lasagna.pizza",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Belle Lune 2",
+  "package": "belle.lune.2.web",
+  "slug": "belle-lune-2-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/belle.lune.2.web.png",
+  "subcategory": "Education",
+  "description": "Live 3D solar system with asteroids and tracked satellites. You can zoom from your satellites out to Voyager, all where they are now.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://space.bl2.net/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Beret",
@@ -5327,6 +5792,64 @@
   ],
   "sibling_slug": "com-bitchat-droid",
   "sibling_platform": "android"
+ },
+ {
+  "name": "Bitcoin Runner",
+  "package": "bitcoin.runner.web",
+  "slug": "bitcoin-runner-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/bitcoin.runner.web.png",
+  "subcategory": "Arcade",
+  "description": "Run and time pretend bitcoin trades on real history. A 90 second runner that makes price history a game.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://bitcoin.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Sonnet 5",
+   "Opus 5.5",
+   "Muse Wonder"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Sonnet 5",
+   "Opus 5.5",
+   "Muse Wonder"
+  ],
+  "needs": []
  },
  {
   "name": "Bitwarden",
@@ -7413,6 +7936,62 @@
   "rating_source": null
  },
  {
+  "name": "Catcopter",
+  "package": "catcopter.web",
+  "slug": "catcopter-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/catcopter.web.png",
+  "subcategory": "Arcade",
+  "description": "Multiplayer dogfights between cats with propeller hats. Instantly funny and busy with other players.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://catcopter.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5",
+   "Fable"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Fable"
+  ],
+  "needs": []
+ },
+ {
   "name": "Catima",
   "package": "me.hackerchick.catima",
   "slug": "me-hackerchick-catima",
@@ -7671,6 +8250,66 @@
   ],
   "sibling_slug": "celestia-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Certifiable Games",
+  "package": "certifiable.games.web",
+  "slug": "certifiable-games-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/certifiable.games.web.png",
+  "subcategory": "Puzzle",
+  "description": "Daily word and logic puzzles, no ads. A whole daily puzzle page with nothing to buy and no sign-up.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://games.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Sonnet 5.5",
+   "Sonnet 5.6",
+   "Opus 5.5",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Sonnet 5.5",
+   "Sonnet 5.6",
+   "Opus 5.5",
+   "Opus 5.6"
+  ],
+  "needs": []
  },
  {
   "name": "Chaka Book Reader",
@@ -8035,6 +8674,55 @@
   "sibling_platform": "android"
  },
  {
+  "name": "Chiptunes",
+  "package": "chiptunes.web",
+  "slug": "chiptunes-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/chiptunes.web.png",
+  "subcategory": "Music",
+  "description": "Write 8-bit music and share it by link. A tracker with demo songs and no sign-up.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://chiptunes.studio/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Chogan",
   "package": "io.github.choganhq.chogan",
   "slug": "io-github-choganhq-chogan",
@@ -8079,6 +8767,109 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "ChonkLM",
+  "package": "chonklm.web",
+  "slug": "chonklm-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/chonklm.web.png",
+  "subcategory": "Gadgets",
+  "description": "Tiny offline language models. Downloads once and works offline.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://chonklm.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
+  "name": "Chrome Music Lab: Song Maker",
+  "package": "chrome.music.lab.song.maker.web",
+  "slug": "chrome-music-lab-song-maker-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/chrome.music.lab.song.maker.web.png",
+  "subcategory": "Music",
+  "description": "Paint notes on a grid and hear a song. A child can compose something in a minute.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://musiclab.chromeexperiments.com/Song-Maker/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Chromium",
@@ -8353,6 +9144,55 @@
   "rating_source": null
  },
  {
+  "name": "CircuitJS",
+  "package": "circuitjs.web",
+  "slug": "circuitjs-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/circuitjs.web.png",
+  "subcategory": "Dev tools",
+  "description": "Draw circuits and watch the current flow. You can see electricity move and scope any part.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.falstad.com/circuit/circuitjs.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "ClamWin",
   "package": "clamwin.windows",
   "slug": "clamwin-windows",
@@ -8445,6 +9285,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Claude of Tanks",
+  "package": "claude.of.tanks.web",
+  "slug": "claude-of-tanks-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/claude.of.tanks.web.png",
+  "subcategory": "Arcade",
+  "description": "3D tank battles with bots or other players. A full tank game with a huge garage of vehicles and nothing to buy.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://cot.kevinliu.studio/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
  },
  {
   "name": "Clicky Gone",
@@ -8543,6 +9437,117 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Clipart Mania",
+  "package": "clipart.mania.web",
+  "slug": "clipart-mania-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/clipart.mania.web.png",
+  "subcategory": "Photos",
+  "description": "Free clipart of cats, dogs and reptiles in hats. Silly transparent pictures, one tap each.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://clipart.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Muse Wonder",
+   "Opus 5.5",
+   "Sonnet 5",
+   "Opus 5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Muse Wonder",
+   "Opus 5.5",
+   "Sonnet 5",
+   "Opus 5"
+  ],
+  "needs": []
+ },
+ {
+  "name": "Coffee Cup Navigation",
+  "package": "coffee.cup.navigation.web",
+  "slug": "coffee-cup-navigation-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Education",
+  "description": "Simulates which way your coffee lid hole should point. A silly question answered with real sloshing physics.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Colour Contrast Analyser",
@@ -10253,6 +11258,60 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "CubeMage",
+  "package": "cubemage.web",
+  "slug": "cubemage-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/cubemage.web.png",
+  "subcategory": "Education",
+  "description": "A coach that teaches you to solve Rubik's Cube. It tells you the next move and why, on your own cube.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://cubemage.natn.io/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": []
+ },
+ {
   "name": "Cuppa - Tea Timer",
   "package": "com.nathanatos.Cuppa",
   "slug": "com-nathanatos-cuppa",
@@ -10492,6 +11551,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "CyberChef",
+  "package": "cyberchef.web",
+  "slug": "cyberchef-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Dev tools",
+  "description": "Encode, decode and transform data. A toolbox developers are glad to be sent.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://gchq.github.io/CyberChef/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Daily You",
@@ -11775,6 +12883,60 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "Dental Scope",
+  "package": "dental.scope.web",
+  "slug": "dental-scope-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/dental.scope.web.png",
+  "subcategory": "Education",
+  "description": "Explore every tooth and jaw nerve in 3D. Shows you exactly which tooth your dentist means.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://dental-scope.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": []
+ },
+ {
   "name": "DesignCraft",
   "package": "designcraft.windows",
   "slug": "designcraft-windows",
@@ -11994,6 +13156,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Desmos Graphing Calculator",
+  "package": "desmos.graphing.calculator.web",
+  "slug": "desmos-graphing-calculator-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/desmos.graphing.calculator.web.png",
+  "subcategory": "Gadgets",
+  "description": "Graphing calculator that draws as you type. Type an equation and see it at once.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.desmos.com/calculator",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Detect It Easy",
@@ -13313,6 +14524,55 @@
   "rating_source": "appstore"
  },
  {
+  "name": "DragDropMath",
+  "package": "dragdropmath.web",
+  "slug": "dragdropmath-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/dragdropmath.web.png",
+  "subcategory": "Education",
+  "description": "Learn algebra by dragging terms around. Equations only move in ways the maths allows.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://dragdropmath.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Draw.io",
   "package": "draw.io.windows",
   "slug": "draw-io-windows",
@@ -13362,6 +14622,10 @@
    {
     "slug": "draw-io-mac",
     "platform": "macos"
+   },
+   {
+    "slug": "draw-io-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "draw-io-mac",
@@ -13418,6 +14682,71 @@
    {
     "slug": "draw-io-windows",
     "platform": "windows"
+   },
+   {
+    "slug": "draw-io-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "draw-io-windows",
+  "sibling_platform": "windows"
+ },
+ {
+  "name": "Draw.io",
+  "package": "draw.io.web",
+  "slug": "draw-io-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/draw.io.web.png",
+  "subcategory": "Design",
+  "description": "Diagram editor, no sign-up. Real diagrams with no account and your files stay yours.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://app.diagrams.net/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "draw.io.windows",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "draw-io-windows",
+    "platform": "windows"
+   },
+   {
+    "slug": "draw-io-mac",
+    "platform": "macos"
    }
   ],
   "sibling_slug": "draw-io-windows",
@@ -14033,6 +15362,55 @@
   ],
   "sibling_slug": "dvdstyler-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "earth (nullschool)",
+  "package": "earth.nullschool.web",
+  "slug": "earth-nullschool-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/earth.nullschool.web.png",
+  "subcategory": "Navigation",
+  "description": "Animated globe of wind, ocean and weather. You can watch every storm on the planet move.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://earth.nullschool.net",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "EarTrumpet",
@@ -15309,6 +16687,60 @@
   "rating_source": null
  },
  {
+  "name": "Etch",
+  "package": "etch.web",
+  "slug": "etch-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/etch.web.png",
+  "subcategory": "Gadgets",
+  "description": "QR codes that never expire or redirect. No redirect means nobody can start charging for your code later.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://etch.vibe-coding.fans",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5"
+  ],
+  "needs": []
+ },
+ {
   "name": "EtchDroid ISO to USB Writer",
   "package": "eu.depau.etchdroid",
   "slug": "eu-depau-etchdroid",
@@ -15724,6 +17156,63 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "FaderPort Arcade",
+  "package": "faderport.arcade.web",
+  "slug": "faderport-arcade-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/faderport.arcade.web.png",
+  "subcategory": "Arcade",
+  "description": "Games played on a mixing desk controller. Very clever if you own the hardware.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://faderportarcade.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs PreSonus FaderPort",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "PreSonus FaderPort"
+  ]
  },
  {
   "name": "FairEmail",
@@ -20426,6 +21915,68 @@
   "rating_source": null
  },
  {
+  "name": "FundingSpark",
+  "package": "fundingspark.web",
+  "slug": "fundingspark-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/fundingspark.web.png",
+  "subcategory": "Finance",
+  "description": "Canadian arts grants, searchable. Finds grants and calls for artists with no sign-up.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://fundingspark.ca/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5",
+   "Sonnet 5",
+   "Sonnet 5.5",
+   "Muse Wonder",
+   "Opus 5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Sonnet 5",
+   "Sonnet 5.5",
+   "Muse Wonder",
+   "Opus 5"
+  ],
+  "needs": []
+ },
+ {
   "name": "FUPX",
   "package": "fupx.windows",
   "slug": "fupx-windows",
@@ -21021,6 +22572,55 @@
   "sibling_platform": "android"
  },
  {
+  "name": "Gerrymandle",
+  "package": "gerrymandle.web",
+  "slug": "gerrymandle-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/gerrymandle.web.png",
+  "subcategory": "Puzzle",
+  "description": "Daily puzzle: redraw voting districts to win. It shows how gerrymandering works by making you do it.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://gerrymandle.cc/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Get Sudoku",
   "package": "get.sudoku.windows",
   "slug": "get-sudoku-windows",
@@ -21274,6 +22874,59 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Glitchy Camera",
+  "package": "glitchy.camera.web",
+  "slug": "glitchy-camera-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/glitchy.camera.web.png",
+  "subcategory": "Photos",
+  "description": "A circuit-bent camera effect. Instant glitch art.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://glitchycam.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs webcam"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "webcam"
+  ]
  },
  {
   "name": "Global Send",
@@ -21569,7 +23222,76 @@
   "winget_id": null,
   "windows11": null,
   "brew_id": null,
-  "rating_source": null
+  "rating_source": null,
+  "siblings": [
+   {
+    "slug": "godot-engine-4-release-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "godot-engine-4-release-web",
+  "sibling_platform": "web"
+ },
+ {
+  "name": "Godot Engine 4 (release)",
+  "package": "godot.engine.4.release.web",
+  "slug": "godot-engine-4-release-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/godot.engine.4.release.web.png",
+  "subcategory": "Dev tools",
+  "description": "Game engine editor in the browser. Build a game with nothing installed.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://editor.godotengine.org/releases/latest/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "org.godotengine.editor.v4",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "siblings": [
+   {
+    "slug": "org-godotengine-editor-v4",
+    "platform": "android"
+   }
+  ],
+  "sibling_slug": "org-godotengine-editor-v4",
+  "sibling_platform": "android"
  },
  {
   "name": "GoldenDict",
@@ -22623,6 +24345,60 @@
   "rating_source": null
  },
  {
+  "name": "GPU Demos 1997-2014",
+  "package": "gpu.demos.1997.2014.web",
+  "slug": "gpu-demos-1997-2014-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Video",
+  "description": "Old graphics card tech demos, running again. The demos people remember from the box their graphics card came in.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://gpu-demo-gallery.pages.dev/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": []
+ },
+ {
   "name": "GPU-Z",
   "package": "gpu.z.windows",
   "slug": "gpu-z-windows",
@@ -22668,6 +24444,68 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "GrabASpot",
+  "package": "grabaspot.web",
+  "slug": "grabaspot-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/grabaspot.web.png",
+  "subcategory": "Office",
+  "description": "Sign-up sheets, surveys and lending lists. Volunteer sign-ups without ads, and no account to take part.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://grabaspot.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {},
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Wonder",
+   "Fable 5",
+   "Muse Spark",
+   "Opus 4.8"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Wonder",
+   "Fable 5",
+   "Muse Spark",
+   "Opus 4.8"
+  ],
+  "needs": []
  },
  {
   "name": "Gramophone",
@@ -22825,6 +24663,113 @@
   ],
   "sibling_slug": "gramps-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Grand Chœur",
+  "package": "grand.choeur.web",
+  "slug": "grand-choeur-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/grand.choeur.web.png",
+  "subcategory": "Music",
+  "description": "A simulated pipe organ in its cathedral. Every pipe is computed live.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://grandchoeur.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
+  "name": "Gravity",
+  "package": "gravity.web",
+  "slug": "gravity-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Education",
+  "description": "Guided solar system tour from Newton to Einstein. It builds gravity up one step at a time with a model you can watch.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://qunabu.github.io/Gravity/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 4.7"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 4.7"
+  ],
+  "needs": []
  },
  {
   "name": "Greenfish Icon Editor Pro",
@@ -23250,6 +25195,55 @@
   "rating_source": "play"
  },
  {
+  "name": "Guitoro",
+  "package": "guitoro.web",
+  "slug": "guitoro-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/guitoro.web.png",
+  "subcategory": "Music",
+  "description": "Strum a virtual guitar from your keyboard. Chords and strumming work straight from the keys.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://guitoro.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "gVim",
   "package": "gvim.windows",
   "slug": "gvim-windows",
@@ -23509,6 +25503,57 @@
   "rating_source": null
  },
  {
+  "name": "Halflight",
+  "package": "halflight.web",
+  "slug": "halflight-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/halflight.web.png",
+  "subcategory": "Strategy",
+  "description": "Build a base and fight, Dota meets StarCraft. A real strategy game with a tutorial and no account.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://halflight.zindex.co.uk/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "HandBrake",
   "package": "handbrake.windows",
   "slug": "handbrake-windows",
@@ -23711,6 +25756,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Harness Corp",
+  "package": "harness.corp.web",
+  "slug": "harness-corp-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/harness.corp.web.png",
+  "subcategory": "Strategy",
+  "description": "Run a tiny AI company with a model in the page. A funny clicker where the worker is a real local model.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://simedw.com/projects/harness-corp/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "HDHacker",
@@ -24218,6 +26312,109 @@
   "rating_source": null
  },
  {
+  "name": "Hindsight",
+  "package": "hindsight.web",
+  "slug": "hindsight-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/hindsight.web.png",
+  "subcategory": "Read",
+  "description": "Read everything you ever said on Hacker News. A one-page way to revisit years of your own comments.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://abixb.github.io/hindsight/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": []
+ },
+ {
+  "name": "hjkl",
+  "package": "hjkl.web",
+  "slug": "hjkl-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/hjkl.web.png",
+  "subcategory": "Dev tools",
+  "description": "Learn Vim by playing small drills. A painless way in, on a computer with a keyboard.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://hjkl.duy.run",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "HomeBank",
   "package": "homebank.windows",
   "slug": "homebank-windows",
@@ -24373,6 +26570,116 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Hoover Dam",
+  "package": "hoover.dam.web",
+  "slug": "hoover-dam-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/hoover.dam.web.png",
+  "subcategory": "Navigation",
+  "description": "Walk around Hoover Dam and change the water level. Scroll the date and watch Lake Mead rise and fall.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://hooverdamusa.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.2",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2",
+   "Astra 6.3"
+  ],
+  "needs": []
+ },
+ {
+  "name": "Housefly",
+  "package": "housefly.web",
+  "slug": "housefly-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/housefly.web.png",
+  "subcategory": "Arcade",
+  "description": "Play as a housefly in a kitchen. Silly and well made; you will want to show someone.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://fly.by.vg/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": []
  },
  {
   "name": "HWiNFO",
@@ -25075,6 +27382,109 @@
   "sibling_platform": "android"
  },
  {
+  "name": "Incremendle",
+  "package": "incremendle.web",
+  "slug": "incremendle-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/incremendle.web.png",
+  "subcategory": "Strategy",
+  "description": "A new number-goes-up game every day. A fresh tiny game daily, open source and ad free.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://incremendle.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
+  "name": "InflightSimulator",
+  "package": "inflightsimulator.web",
+  "slug": "inflightsimulator-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/inflightsimulator.web.png",
+  "subcategory": "Arcade",
+  "description": "A flight simulator where you are only a passenger. Pick a route and sit by the window for the real flight time.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://inflightsimulator.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "IniTranslator",
   "package": "initranslator.windows",
   "slug": "initranslator-windows",
@@ -25236,6 +27646,60 @@
   ],
   "sibling_slug": "inkscape-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Inkwash",
+  "package": "inkwash.web",
+  "slug": "inkwash-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/inkwash.web.png",
+  "subcategory": "Photos",
+  "description": "Pen and water-brush sketching where the ink bleeds. Water really drags the ink about, which no ordinary paint app does.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://johnowhitaker.github.io/inkwash/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5"
+  ],
+  "needs": []
  },
  {
   "name": "InnerTune",
@@ -25446,6 +27910,57 @@
   ],
   "sibling_slug": "com-spotlightsix-zentimerlite2",
   "sibling_platform": "android"
+ },
+ {
+  "name": "Interactive Middle-earth Map",
+  "package": "interactive.middle.earth.map.web",
+  "slug": "interactive-middle-earth-map-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/interactive.middle.earth.map.web.png",
+  "subcategory": "Navigation",
+  "description": "Tolkien's world mapped with events and character journeys. Anyone who has read the books will lose an hour in it.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://middle-earth-interactive-map.web.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
  },
  {
   "name": "InviZible",
@@ -25705,6 +28220,109 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "appstore"
+ },
+ {
+  "name": "Island Explorers",
+  "package": "island.explorers.web",
+  "slug": "island-explorers-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/island.explorers.web.png",
+  "subcategory": "Navigation",
+  "description": "Vancouver Island geology, gold and earthquake data maps. Guided map tours of gold, faults and dinosaur finds.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://island.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Muse Wonder"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Muse Wonder"
+  ],
+  "needs": []
+ },
+ {
+  "name": "isochrone.dk",
+  "package": "isochrone.dk.web",
+  "slug": "isochrone-dk-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/isochrone.dk.web.png",
+  "subcategory": "Navigation",
+  "description": "See how far Danish transit takes you. Drag a pin and the reachable country repaints.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.isochrone.dk/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Isotoxin",
@@ -26904,6 +29522,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "appstore"
+ },
+ {
+  "name": "Kanly",
+  "package": "kanly.web",
+  "slug": "kanly-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/kanly.web.png",
+  "subcategory": "Education",
+  "description": "Learn Japanese kanji from the parts inside them. Kanji stop looking random once you see their pieces.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://p.migdal.pl/kanly/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.2"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": []
  },
  {
   "name": "Kanopy",
@@ -28244,6 +30916,60 @@
   "rating_source": null
  },
  {
+  "name": "Knot Check",
+  "package": "knot.check.web",
+  "slug": "knot-check-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Education",
+  "description": "Find out if you tie your shoes wrong. Most people have tied the weak knot for years without knowing.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://assortedfantasy.github.io/knot-check/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": []
+ },
+ {
   "name": "Kobo Deluxe",
   "package": "kobo.deluxe.windows",
   "slug": "kobo-deluxe-windows",
@@ -28333,6 +31059,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Kokoro Text-to-Speech",
+  "package": "kokoro.text.to.speech.web",
+  "slug": "kokoro-text-to-speech-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/kokoro.text.to.speech.web.png",
+  "subcategory": "Audio",
+  "description": "Natural text to speech in your browser. Good voices, any text, no limit.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://webml-community-kokoro-webgpu.static.hf.space/index.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Koler",
@@ -29169,6 +31944,57 @@
   ],
   "sibling_slug": "lan-messenger-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Laser Grid",
+  "package": "laser.grid.web",
+  "slug": "laser-grid-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/laser.grid.web.png",
+  "subcategory": "Puzzle",
+  "description": "Steer lasers with mirrors to light crystals. Clear puzzle that teaches itself.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://lasergrid.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Latest",
@@ -30838,7 +33664,72 @@
   "winget_id": null,
   "windows11": null,
   "brew_id": null,
-  "rating_source": "play"
+  "rating_source": "play",
+  "siblings": [
+   {
+    "slug": "linux-command-library-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "linux-command-library-web",
+  "sibling_platform": "web"
+ },
+ {
+  "name": "Linux Command Library",
+  "package": "linux.command.library.web",
+  "slug": "linux-command-library-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/linux.command.library.web.png",
+  "subcategory": "Dev tools",
+  "description": "Linux commands explained. Look up any command, with a terminal in the page.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://linuxcommandlibrary.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "com.inspiredandroid.linuxcommandbibliotheca",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "com-inspiredandroid-linuxcommandbibliotheca",
+    "platform": "android"
+   }
+  ],
+  "sibling_slug": "com-inspiredandroid-linuxcommandbibliotheca",
+  "sibling_platform": "android"
  },
  {
   "name": "Lissen",
@@ -31962,6 +34853,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "lunarsolve",
+  "package": "lunarsolve.web",
+  "slug": "lunarsolve-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/lunarsolve.web.png",
+  "subcategory": "Office",
+  "description": "A maths notebook that solves and formats as you type. Feels like paid maths software and asks for nothing.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://antoinemopa.github.io/lunarsolve/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
  },
  {
   "name": "Lune",
@@ -33945,6 +36890,126 @@
   ],
   "sibling_slug": "meditofoundation-medito",
   "sibling_platform": "android"
+ },
+ {
+  "name": "MemberSpark funding directory",
+  "package": "memberspark.funding.directory.web",
+  "slug": "memberspark-funding-directory-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/memberspark.funding.directory.web.png",
+  "subcategory": "Finance",
+  "description": "Grants and support for Canadian non-profits. Small groups can search for free.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://memberspark.ca/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Muse Wonder",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Spark 1.3",
+   "Muse Spark"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Muse Wonder",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Spark 1.3",
+   "Muse Spark"
+  ],
+  "needs": []
+ },
+ {
+  "name": "Meme Desk",
+  "package": "meme.desk.web",
+  "slug": "meme-desk-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/meme.desk.web.png",
+  "subcategory": "Photos",
+  "description": "Caption popular meme templates in your browser. Make a meme and save it with no watermark or account.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://memes.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5",
+   "Sonnet 5.5",
+   "Muse Wonder"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Sonnet 5.5",
+   "Muse Wonder"
+  ],
+  "needs": []
  },
  {
   "name": "Mensinator",
@@ -37737,6 +40802,55 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "NASA's Eyes on the Solar System",
+  "package": "nasas.eyes.on.the.solar.system.web",
+  "slug": "nasas-eyes-on-the-solar-system-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/nasas.eyes.on.the.solar.system.web.png",
+  "subcategory": "Education",
+  "description": "Fly around the live solar system and its spacecraft. You can follow real missions where they are today.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://eyes.nasa.gov/apps/solar-system/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "NClientV2",
   "package": "com.dar.nclientv2",
   "slug": "com-dar-nclientv2",
@@ -37886,6 +41000,55 @@
   ],
   "sibling_slug": "ch-pocketpc-nearbyglasses",
   "sibling_platform": "android"
+ },
+ {
+  "name": "Negs",
+  "package": "negs.web",
+  "slug": "negs-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/negs.web.png",
+  "subcategory": "Photos",
+  "description": "Develop your photos as if shot on film. Real film stocks and print papers, free.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://getnegs.com/try/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "NekoVideo",
@@ -39472,6 +42635,65 @@
   "rating_source": null
  },
  {
+  "name": "NYC Overworld",
+  "package": "nyc.overworld.web",
+  "slug": "nyc-overworld-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/nyc.overworld.web.png",
+  "subcategory": "Arcade",
+  "description": "Free-roam pixel Manhattan. Walk a whole city in pixel art.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://nycoverworld.volkopat.me",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "needs graphics card",
+   "Opus 5.6",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6",
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
   "name": "O&O ShutUp10++",
   "package": "o.o.shutup10.windows",
   "slug": "o-o-shutup10-windows",
@@ -39936,6 +43158,57 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "OfflaneAI",
+  "package": "offlaneai.web",
+  "slug": "offlaneai-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/offlaneai.web.png",
+  "subcategory": "Photos",
+  "description": "File tools with AI that stays on your device. Cut out a photo background without uploading it.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://offlaneai.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
  },
  {
   "name": "OfflineLLM",
@@ -40495,6 +43768,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "Open Food Facts",
+  "package": "open.food.facts.web",
+  "slug": "open-food-facts-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/open.food.facts.web.png",
+  "subcategory": "Food",
+  "description": "What is in your food, by barcode. Scores and ingredients for the products on your shelf.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://world.openfoodfacts.org",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Open Patience",
@@ -41739,6 +45061,109 @@
   "rating_source": null
  },
  {
+  "name": "Opus 5.6 Anatomy",
+  "package": "opus.5.6.anatomy.web",
+  "slug": "opus-5-6-anatomy-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Education",
+  "description": "Peel a 3D human body layer by layer. A whole anatomy atlas you can take apart in the browser.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://wooten-labs.com/opus56-anatomy/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
+  "name": "Orb.Farm",
+  "package": "orb.farm.web",
+  "slug": "orb-farm-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/orb.farm.web.png",
+  "subcategory": "Arcade",
+  "description": "Grow a tiny pond ecosystem and balance it. Algae, water fleas and fish live or die by what you add.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://orb.farm",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Organic Maps",
   "package": "app.organicmaps",
   "slug": "app-organicmaps",
@@ -42467,7 +45892,72 @@
   "winget_id": null,
   "windows11": null,
   "brew_id": null,
-  "rating_source": null
+  "rating_source": null,
+  "siblings": [
+   {
+    "slug": "paperknife-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "paperknife-web",
+  "sibling_platform": "web"
+ },
+ {
+  "name": "PaperKnife",
+  "package": "paperknife.web",
+  "slug": "paperknife-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/paperknife.web.png",
+  "subcategory": "Files",
+  "description": "PDF merge, split and compress on your device. PDF chores without uploading the file anywhere.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://paperknife.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "com.paperknife.app",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "com-paperknife-app",
+    "platform": "android"
+   }
+  ],
+  "sibling_slug": "com-paperknife-app",
+  "sibling_platform": "android"
  },
  {
   "name": "Passepartout",
@@ -44826,6 +48316,10 @@
    {
     "slug": "pixelorama-mac",
     "platform": "macos"
+   },
+   {
+    "slug": "pixelorama-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "pixelorama-mac",
@@ -44882,6 +48376,71 @@
    {
     "slug": "pixelorama-windows",
     "platform": "windows"
+   },
+   {
+    "slug": "pixelorama-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "pixelorama-windows",
+  "sibling_platform": "windows"
+ },
+ {
+  "name": "Pixelorama",
+  "package": "pixelorama.web",
+  "slug": "pixelorama-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/pixelorama.web.png",
+  "subcategory": "Photos",
+  "description": "Pixel art editor with animation. A full sprite editor that opens in a tab.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://orama-interactive.github.io/Pixelorama/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "pixelorama.windows",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "pixelorama-windows",
+    "platform": "windows"
+   },
+   {
+    "slug": "pixelorama-mac",
+    "platform": "macos"
    }
   ],
   "sibling_slug": "pixelorama-windows",
@@ -46123,6 +49682,62 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "printmytoy.app",
+  "package": "printmytoy.app.web",
+  "slug": "printmytoy-app-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/printmytoy.app.web.png",
+  "subcategory": "Design",
+  "description": "Design and download a 3D printable robot toy. A poseable robot with no glue that you can recolour and print.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://printmytoy.app",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3",
+   "Opus 5.6"
+  ],
+  "needs": []
  },
  {
   "name": "Privacium",
@@ -48484,6 +52099,55 @@
   "rating_source": null
  },
  {
+  "name": "Radio Garden",
+  "package": "radio.garden.web",
+  "slug": "radio-garden-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/radio.garden.web.png",
+  "subcategory": "Music",
+  "description": "Spin a globe and listen to local radio. Drop on any town and hear what is on there now.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://radio.garden",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Raivo OTP",
   "package": "raivo-otp.ios",
   "slug": "raivo-otp-ios",
@@ -48678,6 +52342,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Rarewords",
+  "package": "rarewords.web",
+  "slug": "rarewords-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/rarewords.web.png",
+  "subcategory": "Puzzle",
+  "description": "Daily game for answers nobody else thought of. A quick round of prompts, easy to compare with friends.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://pzlgames.com/games/rarewords/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Rattlegram",
@@ -49148,7 +52861,72 @@
   "winget_id": null,
   "windows11": null,
   "brew_id": null,
-  "rating_source": null
+  "rating_source": null,
+  "siblings": [
+   {
+    "slug": "readest-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "readest-web",
+  "sibling_platform": "web"
+ },
+ {
+  "name": "Readest",
+  "package": "readest.web",
+  "slug": "readest-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/readest.web.png",
+  "subcategory": "Read",
+  "description": "Ebook reader with classics loaded. Open it and you are reading Marcus Aurelius.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://web.readest.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "com.bilingify.readest",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "com-bilingify-readest",
+    "platform": "android"
+   }
+  ],
+  "sibling_slug": "com-bilingify-readest",
+  "sibling_platform": "android"
  },
  {
   "name": "ReadYou",
@@ -50108,6 +53886,109 @@
   "rating_source": null
  },
  {
+  "name": "RMBG",
+  "package": "rmbg.web",
+  "slug": "rmbg-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/rmbg.web.png",
+  "subcategory": "Photos",
+  "description": "Remove image backgrounds on your own device. No account, no credits, no watermark, nothing uploaded.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://velmet44.github.io/rmbg/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Roadster Thrust",
+  "package": "roadster.thrust.web",
+  "slug": "roadster-thrust-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/roadster.thrust.web.png",
+  "subcategory": "Arcade",
+  "description": "Fly a Tesla over parked Teslas on thrusters. A one-button game you get in five seconds.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://roadster.pavlin.dev",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.1"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.1"
+  ],
+  "needs": []
+ },
+ {
   "name": "Rocks'n'Diamonds",
   "package": "rocks.n.diamonds.windows",
   "slug": "rocks-n-diamonds-windows",
@@ -50606,6 +54487,59 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "runonweb",
+  "package": "runonweb.web",
+  "slug": "runonweb-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/runonweb.web.png",
+  "subcategory": "Dev tools",
+  "description": "AI tools that run locally. One place to try many models.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://runonweb.ai/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Ruslin",
@@ -51188,6 +55122,55 @@
   ],
   "sibling_slug": "sauerbraten-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Say Sans",
+  "package": "say.sans.web",
+  "slug": "say-sans-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/say.sans.web.png",
+  "subcategory": "Language",
+  "description": "Type English and see how it is pronounced. Silent letters fade and odd sounds get marked above the word.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://adam.am/saysans/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Sayboard",
@@ -52902,6 +56885,10 @@
    {
     "slug": "simontathams-puzzles-ios",
     "platform": "ios"
+   },
+   {
+    "slug": "simon-tathams-puzzles-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "simontathams-puzzles-ios",
@@ -52958,6 +56945,71 @@
    {
     "slug": "name-boyle-chris-sgtpuzzles",
     "platform": "android"
+   },
+   {
+    "slug": "simon-tathams-puzzles-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "name-boyle-chris-sgtpuzzles",
+  "sibling_platform": "android"
+ },
+ {
+  "name": "Simon Tatham's Puzzles",
+  "package": "simon.tathams.puzzles.web",
+  "slug": "simon-tathams-puzzles-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/simon.tathams.puzzles.web.png",
+  "subcategory": "Puzzle",
+  "description": "Endless logic puzzles, no frills. Every puzzle is generated fresh, so it never runs out.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "name.boyle.chris.sgtpuzzles",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "name-boyle-chris-sgtpuzzles",
+    "platform": "android"
+   },
+   {
+    "slug": "simontathams-puzzles-ios",
+    "platform": "ios"
    }
   ],
   "sibling_slug": "name-boyle-chris-sgtpuzzles",
@@ -53334,6 +57386,108 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "SkinLab",
+  "package": "skinlab.web",
+  "slug": "skinlab-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/skinlab.web.png",
+  "subcategory": "Education",
+  "description": "Cut a 3D block of skin and watch it heal. A dermatologist's toy model of how scars form.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.drmagnuslynch.com/skin",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Skyline Co-op",
+  "package": "skyline.co.op.web",
+  "slug": "skyline-co-op-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/skyline.co.op.web.png",
+  "subcategory": "Strategy",
+  "description": "SimTower rebuilt as a tenant-run cooperative. A tower builder where the residents can vote you out.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://intergalacticrobots.app/skyline-coop/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
  },
  {
   "name": "SkyTube",
@@ -53797,6 +57951,60 @@
   "rating_source": null
  },
  {
+  "name": "Somnium",
+  "package": "somnium.web",
+  "slug": "somnium-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/somnium.web.png",
+  "subcategory": "Education",
+  "description": "A dreamy tour of the night sky and solar system. Answers the sky questions people are shy to ask.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://pkaeding.github.io/somnium/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
   "name": "SoundCraft",
   "package": "soundcraft.windows",
   "slug": "soundcraft-windows",
@@ -54183,6 +58391,55 @@
   "rating_source": null
  },
  {
+  "name": "Squoosh",
+  "package": "squoosh.web",
+  "slug": "squoosh-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/squoosh.web.png",
+  "subcategory": "Photos",
+  "description": "Shrink pictures on your own device. Makes a photo tiny without uploading it.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://squoosh.app",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "SSD-Z",
   "package": "ssd.z.windows",
   "slug": "ssd-z-windows",
@@ -54285,6 +58542,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Standard Ebooks",
+  "package": "standard.ebooks.web",
+  "slug": "standard-ebooks-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/standard.ebooks.web.png",
+  "subcategory": "Read",
+  "description": "Beautifully made free public domain ebooks. Classics that look like real books, free.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://standardebooks.org",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Standard Notes",
@@ -54656,6 +58962,10 @@
    {
     "slug": "stellarium-mac",
     "platform": "macos"
+   },
+   {
+    "slug": "stellarium-web-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "stellarium-mac",
@@ -54712,6 +59022,71 @@
    {
     "slug": "stellarium-windows",
     "platform": "windows"
+   },
+   {
+    "slug": "stellarium-web-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "stellarium-windows",
+  "sibling_platform": "windows"
+ },
+ {
+  "name": "Stellarium Web",
+  "package": "stellarium.web.web",
+  "slug": "stellarium-web-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/stellarium.web.web.png",
+  "subcategory": "Education",
+  "description": "The night sky above you, in the browser. Shows which bright dot is which planet tonight.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://stellarium-web.org",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "stellarium.windows",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "stellarium-windows",
+    "platform": "windows"
+   },
+   {
+    "slug": "stellarium-mac",
+    "platform": "macos"
    }
   ],
   "sibling_slug": "stellarium-windows",
@@ -54809,6 +59184,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "stillwet",
+  "package": "stillwet.web",
+  "slug": "stillwet-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/stillwet.web.png",
+  "subcategory": "Photos",
+  "description": "Watch AI models paint pictures stroke by stroke. You see the brushstrokes and the model's own notes as the painting grows.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://stillwet.art/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Stirling PDF",
@@ -55015,6 +59439,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Storytella",
+  "package": "storytella.web",
+  "slug": "storytella-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/storytella.web.png",
+  "subcategory": "Audio",
+  "description": "Read articles aloud with an on-device voice. A private read-it-to-me app with no account.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://storytella.io/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Strawberry Music Player",
@@ -55260,6 +59733,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "appstore"
+ },
+ {
+  "name": "Strudel",
+  "package": "strudel.web",
+  "slug": "strudel-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/strudel.web.png",
+  "subcategory": "Music",
+  "description": "Make music by typing short patterns of code. Change one word while it plays and the beat changes.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://strudel.cc",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Substreamer",
@@ -55568,6 +60090,10 @@
    {
     "slug": "superproductivity-ios",
     "platform": "ios"
+   },
+   {
+    "slug": "super-productivity-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "superproductivity-ios",
@@ -55624,6 +60150,71 @@
    {
     "slug": "com-superproductivity-superproductivity",
     "platform": "android"
+   },
+   {
+    "slug": "super-productivity-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "com-superproductivity-superproductivity",
+  "sibling_platform": "android"
+ },
+ {
+  "name": "Super Productivity",
+  "package": "super.productivity.web",
+  "slug": "super-productivity-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/super.productivity.web.png",
+  "subcategory": "Tasks",
+  "description": "To-do list with timer, no account. A serious task app that keeps data in your browser.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://app.super-productivity.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "com.superproductivity.superproductivity",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "com-superproductivity-superproductivity",
+    "platform": "android"
+   },
+   {
+    "slug": "superproductivity-ios",
+    "platform": "ios"
    }
   ],
   "sibling_slug": "com-superproductivity-superproductivity",
@@ -56288,6 +60879,10 @@
    {
     "slug": "swi-prolog-mac",
     "platform": "macos"
+   },
+   {
+    "slug": "swi-prolog-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "swi-prolog-mac",
@@ -56344,6 +60939,71 @@
    {
     "slug": "swi-prolog-windows",
     "platform": "windows"
+   },
+   {
+    "slug": "swi-prolog-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "swi-prolog-windows",
+  "sibling_platform": "windows"
+ },
+ {
+  "name": "SWI-Prolog",
+  "package": "swi.prolog.web",
+  "slug": "swi-prolog-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/swi.prolog.web.png",
+  "subcategory": "Dev tools",
+  "description": "Run Prolog programs online. Try logic programming in seconds.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://swish.swi-prolog.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "swi.prolog.windows",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "swi-prolog-windows",
+    "platform": "windows"
+   },
+   {
+    "slug": "swi-prolog-mac",
+    "platform": "macos"
    }
   ],
   "sibling_slug": "swi-prolog-windows",
@@ -56600,6 +61260,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Synth Patch Hero",
+  "package": "synth.patch.hero.web",
+  "slug": "synth-patch-hero-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/synth.patch.hero.web.png",
+  "subcategory": "Music",
+  "description": "Learn sound synthesis by taking odd jobs. Teaches synthesizers as a career game with silly clients.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://swarkentin.github.io/synth-patch-hero/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": []
  },
  {
   "name": "System Informer",
@@ -56879,6 +61593,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Talus",
+  "package": "talus.web",
+  "slug": "talus-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/talus.web.png",
+  "subcategory": "Design",
+  "description": "Generate 3D mountain terrain with a small model. Press a button and get a new mountain range to export.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://talus.tersa.tech/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Tarnhelm",
@@ -57731,6 +62494,60 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "Thane's Quest",
+  "package": "thanes.quest.web",
+  "slug": "thanes-quest-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/thanes.quest.web.png",
+  "subcategory": "RPG",
+  "description": "80s-style open world role-playing game. A whole retro RPG with a story, free, no account.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://thanes-quest.daventry.io/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
   "name": "The Battle for Wesnoth",
   "package": "org.wesnoth.Wesnoth",
   "slug": "org-wesnoth-wesnoth",
@@ -57775,6 +62592,220 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "The birth of Jesus (Rejoy)",
+  "package": "the.birth.of.jesus.rejoy.web",
+  "slug": "the-birth-of-jesus-rejoy-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/the.birth.of.jesus.rejoy.web.png",
+  "subcategory": "Spirituality",
+  "description": "A short 3D animated Christmas story. A narrated film rendered live in the page.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://rejoy.games/stories/the-birth-of-jesus",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3",
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
+  "name": "The Duck Pond",
+  "package": "the.duck.pond.web",
+  "slug": "the-duck-pond-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/the.duck.pond.web.png",
+  "subcategory": "Arcade",
+  "description": "A pond of ducks whose quacks are synthesised live. Every quack is made in the browser as it happens, and you can throw the ducks peas.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://celphase.github.io/duck-pond/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "The Evolution of Trust",
+  "package": "the.evolution.of.trust.web",
+  "slug": "the-evolution-of-trust-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/the.evolution.of.trust.web.png",
+  "subcategory": "Educational",
+  "description": "Play game theory to learn when trust wins. Half an hour that changes how you think about cheating.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://ncase.me/trust/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "The Great Refinery Run",
+  "package": "the.great.refinery.run.web",
+  "slug": "the-great-refinery-run-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/the.great.refinery.run.web.png",
+  "subcategory": "Educational",
+  "description": "Pump, refine and deliver oil, step by step. It explains how petrol is made well enough for a child.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://fuelingcuriosity.com/game.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Claude",
+   "Copilot",
+   "Gemini"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Claude",
+   "Copilot",
+   "Gemini"
+  ],
+  "needs": []
  },
  {
   "name": "The Legend of Edgar",
@@ -57919,6 +62950,10 @@
    {
     "slug": "the-powder-toy-mac",
     "platform": "macos"
+   },
+   {
+    "slug": "the-powder-toy-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "the-powder-toy-mac",
@@ -57974,10 +63009,228 @@
    {
     "slug": "the-powder-toy-windows",
     "platform": "windows"
+   },
+   {
+    "slug": "the-powder-toy-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "the-powder-toy-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "The Powder Toy",
+  "package": "the.powder.toy.web",
+  "slug": "the-powder-toy-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/the.powder.toy.web.png",
+  "subcategory": "Arcade",
+  "description": "Falling sand physics sandbox. Pour sand, fire and water in a tab and watch.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://powdertoy.co.uk/Wasm.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "the.powder.toy.windows",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "the-powder-toy-windows",
+    "platform": "windows"
+   },
+   {
+    "slug": "the-powder-toy-mac",
+    "platform": "macos"
+   }
+  ],
+  "sibling_slug": "the-powder-toy-windows",
+  "sibling_platform": "windows"
+ },
+ {
+  "name": "Thisissand",
+  "package": "thisissand.web",
+  "slug": "thisissand-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/thisissand.web.png",
+  "subcategory": "Photos",
+  "description": "Pour coloured sand into layered pictures. Holding the button builds striped dunes; very calming.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://thisissand.com",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Three-Body Gravity Simulator",
+  "package": "three.body.gravity.simulator.web",
+  "slug": "three-body-gravity-simulator-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/three.body.gravity.simulator.web.png",
+  "subcategory": "Education",
+  "description": "Play with chaotic orbits of three or more bodies. Random presets give looping or wildly unstable orbits in seconds.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://trisolarchaos.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "three-llm",
+  "package": "three.llm.web",
+  "slug": "three-llm-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Gadgets",
+  "description": "Chat model running on three.js. A neat engine demo.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://three-llm.ben3d.ca/?model=qwen3.5-0.8b",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Thumb-Key",
@@ -58292,6 +63545,55 @@
   "rating_source": null
  },
  {
+  "name": "Tiny SFO",
+  "package": "tiny.sfo.web",
+  "slug": "tiny-sfo-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/tiny.sfo.web.png",
+  "subcategory": "Navigation",
+  "description": "A live toy model of San Francisco airport. Real planes move on a miniature airport you can spin.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://tinysfo.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "TinyTask",
   "package": "tinytask.windows",
   "slug": "tinytask-windows",
@@ -58337,6 +63639,59 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "tinywmcraft",
+  "package": "tinywmcraft.web",
+  "slug": "tinywmcraft-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/tinywmcraft.web.png",
+  "subcategory": "Arcade",
+  "description": "Minecraft dreamed frame by frame by a model. The game is the neural network.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://maharishiva.github.io/tinywmcraft/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "TIPP10",
@@ -58428,6 +63783,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "tixy.land",
+  "package": "tixy.land.web",
+  "slug": "tixy-land-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/tixy.land.web.png",
+  "subcategory": "Photos",
+  "description": "Animate a dot grid with one line of code. One tiny line of code makes a moving pattern you can share.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://tixy.land",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Todo",
@@ -59112,6 +64516,60 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "TTSLab",
+  "package": "ttslab.web",
+  "slug": "ttslab-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/ttslab.web.png",
+  "subcategory": "Audio",
+  "description": "Try speech models in your browser. Turns text into natural speech without sending it anywhere.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://ttslab.dev",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5"
+  ],
+  "needs": []
  },
  {
   "name": "Tuner",
@@ -61427,6 +66885,59 @@
   "rating_source": "play"
  },
  {
+  "name": "Voice Composer",
+  "package": "voice.composer.web",
+  "slug": "voice-composer-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Music",
+  "description": "Hum a tune, get notes and code. Sing and see the notes.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://dioptre.github.io/tidal/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs microphone"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "microphone"
+  ]
+ },
+ {
   "name": "Voyager",
   "package": "app.vger.voyager",
   "slug": "app-vger-voyager",
@@ -61522,6 +67033,10 @@
    {
     "slug": "vs-code-mac",
     "platform": "macos"
+   },
+   {
+    "slug": "vs-code-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "vs-code-mac",
@@ -61577,6 +67092,71 @@
    {
     "slug": "vs-code-windows",
     "platform": "windows"
+   },
+   {
+    "slug": "vs-code-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "vs-code-windows",
+  "sibling_platform": "windows"
+ },
+ {
+  "name": "VS Code",
+  "package": "vs.code.web",
+  "slug": "vs-code-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/vs.code.web.png",
+  "subcategory": "Dev tools",
+  "description": "The code editor in a browser tab. A real code editor on any computer with nothing installed.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://vscode.dev/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "vs.code.windows",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "vs-code-windows",
+    "platform": "windows"
+   },
+   {
+    "slug": "vs-code-mac",
+    "platform": "macos"
    }
   ],
   "sibling_slug": "vs-code-windows",
@@ -61923,6 +67503,60 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "Watched",
+  "package": "watched.web",
+  "slug": "watched-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/watched.web.png",
+  "subcategory": "Navigation",
+  "description": "See which satellites photographed any place this week. It shows real pictures taken of your street from space.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.watched.earth",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
   "name": "Water Sort",
   "package": "com.sidhant.watersort",
   "slug": "com-sidhant-watersort",
@@ -62160,6 +67794,108 @@
   "rating_source": null
  },
  {
+  "name": "WebGCM",
+  "package": "webgcm.web",
+  "slug": "webgcm-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/webgcm.web.png",
+  "subcategory": "Weather",
+  "description": "A global climate model running live. Watch weather form on a globe.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://gcm.echorelay.net/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
+ },
+ {
+  "name": "WebGL Fluid Simulation",
+  "package": "webgl.fluid.simulation.web",
+  "slug": "webgl-fluid-simulation-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/webgl.fluid.simulation.web.png",
+  "subcategory": "Arcade",
+  "description": "Swirl glowing coloured fluid with your finger. It looks wonderful immediately and needs no instructions.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "WebLibre: Private Browser",
   "package": "eu.weblibre.gecko",
   "slug": "eu-weblibre-gecko",
@@ -62202,6 +67938,59 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "WebLLM Chat",
+  "package": "webllm.chat.web",
+  "slug": "webllm-chat-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/webllm.chat.web.png",
+  "subcategory": "Gadgets",
+  "description": "Chat with models in your browser. Private chat with no account.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://chat.webllm.ai/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ]
  },
  {
   "name": "Whalebird",
@@ -62360,6 +68149,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Whisper Web",
+  "package": "whisper.web.web",
+  "slug": "whisper-web-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/whisper.web.web.png",
+  "subcategory": "Audio",
+  "description": "Turn recordings into text without uploading them. Private transcription that other sites charge for.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://xenova-whisper-web.static.hf.space/index.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "whoBIRD",
@@ -62902,6 +68740,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Windows 93",
+  "package": "windows.93.web",
+  "slug": "windows-93-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/windows.93.web.png",
+  "subcategory": "Arcade",
+  "description": "A surreal fake desktop full of jokes and games. Every icon opens something absurd.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.windows93.net",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Windows Error Lookup Tool",
@@ -64358,6 +70245,68 @@
   "rating_source": null
  },
  {
+  "name": "Writers' Atlas",
+  "package": "writers.atlas.web",
+  "slug": "writers-atlas-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/writers.atlas.web.png",
+  "subcategory": "Office",
+  "description": "Searchable map of story craft tools. Anyone writing a story can look up a device and see an example.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://writers-atlas.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Fable 5.1",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Wonder",
+   "Sonnet 5"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Fable 5.1",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Wonder",
+   "Sonnet 5"
+  ],
+  "needs": []
+ },
+ {
   "name": "wxMP3gain",
   "package": "wxmp3gain.windows",
   "slug": "wxmp3gain-windows",
@@ -65408,6 +71357,111 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Yamanote.fun",
+  "package": "yamanote.fun.web",
+  "slug": "yamanote-fun-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/yamanote.fun.web.png",
+  "subcategory": "Music",
+  "description": "Ride Tokyo's Yamanote line through its station jingles. It is the sound of a Tokyo train loop, one station melody at a time.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.yamanote.fun/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Yingzao Fashi Pavilion Studio",
+  "package": "yingzao.fashi.pavilion.studio.web",
+  "slug": "yingzao-fashi-pavilion-studio-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/yingzao.fashi.pavilion.studio.web.png",
+  "subcategory": "Design",
+  "description": "Design ancient Chinese buildings from a 900-year-old manual. Change a slider and a whole timber temple rebuilds.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://shi-yan.github.io/yingzaofashi/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Astra 6.3"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": []
  },
  {
   "name": "YtAlarm",

@@ -302,8 +302,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
   transition: transform 0.12s ease;
 }
 .tile:hover { transform: translateY(-2px); }
-.tile-top { display: flex; align-items: center; gap: 10px; }
-.tile-top > span { min-width: 0; }
+/* The title drops below the icon only when its longest word will not
+   fit beside it, so words never snap on narrow tiles. */
+.tile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tile-top > span:last-child:not(.icon-wrap) { flex: 1 1 min-content; min-width: 0; }
 .icon-wrap {
   width: 52px; height: 52px; flex: 0 0 52px;
   border-radius: 14px;
@@ -363,6 +365,17 @@ a.store-badge:hover { filter: brightness(0.96); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .free-enough { color: #fbd9a4; background: #4a2c10; border-color: #8a5a24; }
 }
+/* Web listing tags: vibe, hardware needs and models (issue #103). */
+.web-tag {
+  font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  border: 1px solid var(--card-edge);
+}
+.web-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.vibe-note { margin: 8px 0 0; font-weight: 600; }
 .free-enough-blurb {
   font-weight: 600;
 }
@@ -413,7 +426,7 @@ a.store-badge:hover { filter: brightness(0.96); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .personal-use-note { color: #d8c8fb; background: #2c1c4d; border-color: #7a5aae; }
 }
-/* Platform: segmented All/Android/Windows control + tile/detail glyphs. */
+/* Platform: segmented control (All, then each platform) + tile/detail glyphs. */
 .platform-seg {
   display: inline-flex; gap: 2px;
   background: var(--input-bg);
@@ -429,6 +442,15 @@ a.store-badge:hover { filter: brightness(0.96); }
   font: inherit; font-size: 0.85rem; font-weight: 600;
   padding: 7px 13px; border-radius: 999px; cursor: pointer;
   display: inline-flex; align-items: center; gap: 7px;
+  justify-content: center; min-height: 44px;
+}
+/* Phones: the glyph stands over its name so every choice is on screen. */
+@media (max-width: 640px) {
+  .platform-seg { display: flex; border-radius: 22px; }
+  .platform-seg .seg {
+    flex: 1 0 auto; flex-direction: column; gap: 2px;
+    padding: 5px 3px; font-size: 0.72rem; border-radius: 18px;
+  }
 }
 .platform-seg .seg.on { background: var(--accent); color: var(--on-accent); }
 .platform-seg .seg svg { width: 26px; height: 26px; display: block; }

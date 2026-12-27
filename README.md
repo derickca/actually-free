@@ -1,6 +1,6 @@
 # Actually Free — actually-free.com
 
-A hand-curated directory of Android, Windows, Mac and iPhone apps that are **actually free**:
+A hand-curated directory of Android, Windows, Mac, iPhone and web apps that are **actually free**:
 no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles. Every app is checked
 before listing. Static site, vanilla HTML/CSS/JS, zero backend.
 

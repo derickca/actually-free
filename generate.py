@@ -57,15 +57,22 @@ PLATFORM_SVG = {
         'stroke="currentColor" stroke-width="1.9"/>'
         '<path d="M10.4 18.9h3.2" stroke="currentColor" stroke-width="1.9" '
         'stroke-linecap="round"/></svg>',
+    "web":
+        '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" '
+        'stroke-width="1.9"/><path d="M2.4 12h19.2M12 2.4c2.7 2.7 4 5.9 4 9.6'
+        's-1.3 6.9-4 9.6c-2.7-2.7-4-5.9-4-9.6s1.3-6.9 4-9.6z" fill="none" '
+        'stroke="currentColor" stroke-width="1.6"/></svg>',
 }
 PLATFORM_NAMES = {"android": "Android", "windows": "Windows",
-                  "macos": "Mac", "ios": "iOS"}
+                  "macos": "Mac", "ios": "iOS", "web": "Web"}
 # Injected into app.js (tiles render client-side). json.dumps quoting keeps
 # the SVG attribute quotes intact.
 PLATFORM_SVGS_JS = ("var PLATFORM_SVGS = {\n" + ",\n".join(
     '  "%s": %s' % (k, json.dumps(v)) for k, v in PLATFORM_SVG.items()) + "\n};")
 PLATFORM_NAMES_JS = ("var PLATFORM_NAMES = {\n" + ",\n".join(
     '  "%s": %s' % (k, json.dumps(v)) for k, v in PLATFORM_NAMES.items()) + "\n};")
+VIBE_NOTE = "Vibe-coded: built with AI. Anything might happen."
 PER_BADGE_NOTE = ("The Play Store version of this app carries ads or in-app "
                   "purchases, so we only list the clean build.")
 # "Free Enough" — apps with paid upgrades whose free tier is the complete
@@ -424,9 +431,10 @@ def clean_record(rec):
     # Taxonomy placement: misfiled apps move first (by name), then the
     # subcategory merges apply. Order matters — the merges must not sweep
     # a moved app into the wrong new home.
+    web = rec.get("platform") == "web"
     category = CATEGORY_FIXUPS.get(rec.get("category"), rec.get("category") or "Utilities")
     subcategory = rec.get("subcategory") or ""
-    if rec["name"] in APP_REMAP:
+    if rec["name"] in APP_REMAP and not web:
         category, subcategory = APP_REMAP[rec["name"]]
     # Subcategory merges, applied iteratively so chains resolve
     # (File manager -> Files -> System/Files). Capped as a safety net.
@@ -435,7 +443,7 @@ def clean_record(rec):
             break
         category, subcategory = SUB_REMAP[(category, subcategory)]
     attrs = rec.get("attrs") or derive_attrs(rec)
-    return {
+    app = {
         "name": rec["name"],
         "package": rec["package"],
         "slug": slugify(rec["package"]),
@@ -482,6 +490,20 @@ def clean_record(rec):
         "rating_source": ("appstore" if ver.get("appstore_rating")
                           else "play" if ver.get("play_rating") else None),
     }
+    if web:
+        app["vibe"] = bool(rec.get("vibe"))
+        app["models"] = list(rec.get("models") or [])
+        app["needs"] = list(rec.get("needs") or [])
+        app["tags"] += web_tags(app)
+    return app
+
+
+def web_tags(app, models=None):
+    """The tags a web listing wears: vibe, what it needs, the models
+    that built it (the first `models` of them, all when None)."""
+    return ((["vibe"] if app.get("vibe") else []) +
+            [f"needs {n}" for n in app.get("needs") or []] +
+            list(app.get("models") or [])[:models])
 
 
 def load_corpus():
@@ -509,7 +531,8 @@ def load_corpus():
             wseed = json.load(f)
         take(wseed, win_seed)
     # Mac and iOS listings likewise (Apple platforms, decided 2026-10-16).
-    for extra in ("macos-seed.json", "ios-seed.json"):
+    # Web listings the same way (issue #103).
+    for extra in ("macos-seed.json", "ios-seed.json", "web-seed.json"):
         extra_seed = os.path.join(HERE, "data", extra)
         if os.path.exists(extra_seed):
             with open(extra_seed, encoding="utf-8") as f:
@@ -541,7 +564,7 @@ def resolve_siblings(apps):
             ra, rb = find(a["package"]), find(sib)
             if ra != rb:
                 parent[ra] = rb
-    order = {"android": 0, "windows": 1, "macos": 2, "ios": 3}
+    order = {"android": 0, "windows": 1, "macos": 2, "ios": 3, "web": 4}
     groups = {}
     for a in apps:
         groups.setdefault(find(a["package"]), []).append(a)
@@ -890,7 +913,7 @@ def kit_ui():
 # The site's own words, standing above the kit's closing block
 # (MS-LOOK-37): what the directory is, the fine print, its own
 # links, the geek-mode trimmings and the counting line.
-FOOTER_ABOVE = f"""<p class="about"><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac and iPhone apps that are
+FOOTER_ABOVE = f"""<p class="about"><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac, iPhone and web apps that are
     actually free. Every app is checked before listing: no ads, no purchases, no subscriptions,
     no trials, no nagging and no surprise bundles.
     If an app breaks the promise, report it and we'll take a look.</p>
@@ -943,7 +966,7 @@ def build_index(apps, forms):
     return f"""<!DOCTYPE html>
 <html lang="en" data-mode="playful" data-theme="default">
 {head("Actually Free \u2014 " + TAGLINE,
-      "A hand-curated directory of Android, Windows, Mac and iPhone apps that are actually free: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles. " + TAGLINE)}
+      "A hand-curated directory of Android, Windows, Mac, iPhone and web apps that are actually free: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles. " + TAGLINE)}
 <body>
 {site_header()}
 <main class="directory">
@@ -961,6 +984,7 @@ def build_index(apps, forms):
       <button class="seg" data-platform="windows">{PLATFORM_SVG["windows"]} Windows</button>
       <button class="seg" data-platform="macos">{PLATFORM_SVG["macos"]} Mac</button>
       <button class="seg" data-platform="ios">{PLATFORM_SVG["ios"]} iOS</button>
+      <button class="seg" data-platform="web">{PLATFORM_SVG["web"]} Web</button>
     </div>
     <div class="cat-stack">
       <div class="filter-row" id="category-chips" role="group" aria-label="Filter by category">
@@ -1015,7 +1039,8 @@ FILTER_STORES = [("fdroid", "F-Droid"), ("izzy", "IzzyOnDroid"),
 FILTER_ATTRS = [("open_source", "Open source"), ("offline", "Works offline"),
                 ("no_account", "No account needed"), ("made_by_us", "Made by us"),
                 ("reviewed", "Reviewed"), ("free_enough", "Free Enough"),
-                ("personal_use", "Personal Use")]
+                ("personal_use", "Personal Use"), ("vibe", "Vibe-coded"),
+                ("needs_hardware", "Needs special hardware")]
 
 
 def fdroid_url(package):
@@ -1120,6 +1145,17 @@ ATTR_LABELS = {"open_source": "Open source",
                "no_account": "No account needed"}
 
 
+def web_downloads(app):
+    """A web listing's button goes to the app itself."""
+    dl = app.get("downloads") or {}
+    parts = [f'<a class="dl-official" href="{esc(dl["official"])}" '
+             f'rel="noopener">Open the app</a>']
+    for alt in dl.get("alternatives") or []:
+        parts.append(f'<a class="store-badge big" href="{esc(alt["url"])}" '
+                     f'rel="noopener">{esc(alt["label"])}</a>')
+    return "\n".join(parts)
+
+
 def transparency_pills(app):
     pills = [f'<span class="t-pill">\u2713 {esc(ATTR_LABELS[k])}</span>'
              for k in ("open_source", "offline", "no_account")
@@ -1158,7 +1194,8 @@ def meta_description(app):
     name leads so the descriptions still differ."""
     plat_name = PLATFORM_NAMES.get(app.get("platform") or "android",
                                    "Android")
-    suffix = f" \u2014 for {plat_name}."
+    suffix = (" \u2014 in your browser." if app.get("platform") == "web"
+              else f" \u2014 for {plat_name}.")
     base = tidy(app["description"], 160 - len(suffix))
     base = re.sub(r"(\u2026|\.)$", "", base)
     if not base:
@@ -1197,11 +1234,12 @@ def build_detail(app, forms):
     plat_name = PLATFORM_NAMES.get(plat, "Android")
     maker = (f' ({_TITLE_MAKERS[app["slug"]]})'
              if app["slug"] in _TITLE_MAKERS else "")
+    where = "in your browser" if plat == "web" else f"for {plat_name}"
     if app["free_enough"]:
-        title = (f'{app["name"]}{maker} for {plat_name} '
+        title = (f'{app["name"]}{maker} {where} '
                  f'\u2014 free enough | Actually Free')
     else:
-        title = (f'{app["name"]}{maker} for {plat_name} '
+        title = (f'{app["name"]}{maker} {where} '
                  f'\u2014 actually free, no ads | Actually Free')
     desc = meta_description(app)
     rating_from = ("the App Store" if app.get("rating_source") == "appstore"
@@ -1252,9 +1290,15 @@ def build_detail(app, forms):
                  if app.get("description") else "")
     get_it = (windows_downloads(app) if app.get("platform") == "windows"
               else macos_downloads(app) if app.get("platform") == "macos"
+              else web_downloads(app) if plat == "web"
               else store_badges(app, big=True))
     compat = (windows_compatibility(app) if app.get("platform") == "windows"
               else "")
+    tags = "".join(f'<span class="web-tag">{esc(t)}</span>'
+                   for t in web_tags(app))
+    tags_block = f'<p class="web-tags">{tags}</p>' if tags else ""
+    if app.get("vibe"):
+        tags_block += f'\n    <p class="vibe-note">{esc(VIBE_NOTE)}</p>'
     platform_line = (
         f'<p class="platform-line"><span class="platform-tag">'
         f'{PLATFORM_SVG.get(plat, PLATFORM_SVG["android"])}</span>'
@@ -1308,6 +1352,7 @@ def build_detail(app, forms):
       </div>
     </div>
     {desc_html}
+    {tags_block}
     {review}
     <h2>Get it</h2>
     <div class="get-it">
@@ -1351,7 +1396,7 @@ def build_category_page(category, groups, forms):
     total = sum(len(groups[(category, s)]) for s in subs)
     title = f"{category} apps \u2014 actually free, no ads | Actually Free"
     desc = (f"{total} actually free {category} apps for Android, Windows, "
-            f"Mac and iPhone: no ads, no purchases, no subscriptions, "
+            f"Mac, iPhone and the web: no ads, no purchases, no subscriptions, "
             f"no trials, no nagging and no surprise bundles.")
     nav = "\n".join(
         f'<li><a href="/{subcategory_path(category, s)}">{esc(s)}</a>'
@@ -1394,7 +1439,7 @@ def build_subcategory_page(category, subcategory, group, forms):
     title = (f"{subcategory} apps in {category} \u2014 actually free, "
              f"no ads | Actually Free")
     desc = (f"{len(group)} actually free {subcategory} apps in {category} "
-            f"for Android, Windows, Mac and iPhone: no ads, no purchases, "
+            f"for Android, Windows, Mac, iPhone and the web: no ads, no purchases, "
             f"no subscriptions, no trials, no nagging and no surprise "
             f"bundles.")
     items = "\n".join(_hub_app_item(a) for a in doorway_order(group))
@@ -1425,7 +1470,7 @@ def build_suggest(forms):
     return f"""<!DOCTYPE html>
 <html lang="en" data-mode="playful" data-theme="default">
 {head("Suggest an app \u2014 Actually Free",
-      "Suggest an Android, Windows, Mac or iPhone app for the Actually Free directory: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles.",
+      "Suggest an Android, Windows, Mac, iPhone or web app for the Actually Free directory: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles.",
       og_path="suggest")}
 <body>
 {site_header()}
@@ -1435,7 +1480,7 @@ def build_suggest(forms):
     <div class="detail-head">
       <div>
         <h1>Suggest an app</h1>
-        <p class="cat">Know an Android, Windows, Mac or iPhone app that's actually free? Tell us where to find it and why.</p>
+        <p class="cat">Know an Android, Windows, Mac, iPhone or web app that's actually free? Tell us where to find it and why.</p>
       </div>
     </div>
 {forms.suggest_form(visible=True)}
@@ -2002,8 +2047,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
   transition: transform 0.12s ease;
 }
 .tile:hover { transform: translateY(-2px); }
-.tile-top { display: flex; align-items: center; gap: 10px; }
-.tile-top > span { min-width: 0; }
+/* The title drops below the icon only when its longest word will not
+   fit beside it, so words never snap on narrow tiles. */
+.tile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tile-top > span:last-child:not(.icon-wrap) { flex: 1 1 min-content; min-width: 0; }
 .icon-wrap {
   width: 52px; height: 52px; flex: 0 0 52px;
   border-radius: 14px;
@@ -2063,6 +2110,17 @@ a.store-badge:hover { filter: brightness(0.96); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .free-enough { color: #fbd9a4; background: #4a2c10; border-color: #8a5a24; }
 }
+/* Web listing tags: vibe, hardware needs and models (issue #103). */
+.web-tag {
+  font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  border: 1px solid var(--card-edge);
+}
+.web-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.vibe-note { margin: 8px 0 0; font-weight: 600; }
 .free-enough-blurb {
   font-weight: 600;
 }
@@ -2113,7 +2171,7 @@ a.store-badge:hover { filter: brightness(0.96); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .personal-use-note { color: #d8c8fb; background: #2c1c4d; border-color: #7a5aae; }
 }
-/* Platform: segmented All/Android/Windows control + tile/detail glyphs. */
+/* Platform: segmented control (All, then each platform) + tile/detail glyphs. */
 .platform-seg {
   display: inline-flex; gap: 2px;
   background: var(--input-bg);
@@ -2129,6 +2187,15 @@ a.store-badge:hover { filter: brightness(0.96); }
   font: inherit; font-size: 0.85rem; font-weight: 600;
   padding: 7px 13px; border-radius: 999px; cursor: pointer;
   display: inline-flex; align-items: center; gap: 7px;
+  justify-content: center; min-height: 44px;
+}
+/* Phones: the glyph stands over its name so every choice is on screen. */
+@media (max-width: 640px) {
+  .platform-seg { display: flex; border-radius: 22px; }
+  .platform-seg .seg {
+    flex: 1 0 auto; flex-direction: column; gap: 2px;
+    padding: 5px 3px; font-size: 0.72rem; border-radius: 18px;
+  }
 }
 .platform-seg .seg.on { background: var(--accent); color: var(--on-accent); }
 .platform-seg .seg svg { width: 26px; height: 26px; display: block; }
@@ -2718,6 +2785,19 @@ __PLATFORM_NAMES__
       if (target[k] === q[i]) i++;
     return i === q.length;
   }
+  /* A web listing's tags; `models` caps how many model names show. */
+  function webTags(app, models) {
+    return (app.vibe ? ["vibe"] : [])
+      .concat((app.needs || []).map(function (n) { return "needs " + n; }))
+      .concat((app.models || []).slice(0, models));
+  }
+  /* "opus 5.6" is one name, not three short words: a query of several
+     words that is exactly a listed model lists the apps tagged with it. */
+  function isModel(q) {
+    return tokens(q).length > 1 && state.apps.some(function (a) {
+      return (a.models || []).some(function (m) { return norm(m) === q; });
+    });
+  }
   /* Search relevance tiers. Returns -1 for no match, else a rank:
        0 = query appears in the app name,
        1 = query appears in the description / category / subcategory / tags,
@@ -2730,6 +2810,10 @@ __PLATFORM_NAMES__
     if (!q) return 0;
     var qtokens = tokens(q);
     var nameNorm = norm(app.name);
+    if (isModel(q)) {
+      if ((" " + nameNorm + " ").indexOf(" " + q + " ") !== -1) return 0;
+      return (app.models || []).some(function (m) { return norm(m) === q; }) ? 1 : -1;
+    }
     var longEnough = qtokens.some(function (qt) { return qt.length >= 5; });
     if (!longEnough) {
       var hayTokens = tokens([app.name, app.description, app.category,
@@ -2827,7 +2911,9 @@ __PLATFORM_NAMES__
       '<span class="tile-pills"><span class="subpill">' + escHtml(app.subcategory || app.category) + "</span>" + platTag + ribbon + "</span>" +
       rating +
       (app.description ? '<p class="desc">' + escHtml(app.description) + "</p>" : "") +
-      '<span class="badges">' + storeBadges(app) + needsBadge + accountBadge + personalBadge + "</span>" +
+      '<span class="badges">' + storeBadges(app) + webTags(app, 2).map(function (t) {
+        return '<span class="web-tag">' + escHtml(t) + "</span>";
+      }).join("") + needsBadge + accountBadge + personalBadge + "</span>" +
       trustLine + '</a>';
   }
 
@@ -3063,6 +3149,8 @@ __PLATFORM_NAMES__
     if (k === "reviewed") return !app.needs_review;
     if (k === "free_enough") return !!app.free_enough;
     if (k === "personal_use") return !!app.personal_use;
+    if (k === "vibe") return !!app.vibe;
+    if (k === "needs_hardware") return !!(app.needs && app.needs.length);
     return !!(app.attrs && app.attrs[k]);
   }
 
@@ -3154,6 +3242,7 @@ __PLATFORM_NAMES__
       : state.platform === "windows" ? "Actually free Windows apps."
       : state.platform === "macos" ? "Actually free Mac apps."
       : state.platform === "ios" ? "Actually free iOS apps."
+      : state.platform === "web" ? "Actually free web apps."
       : "Actually free apps.";
   }
   document.getElementById("sort").addEventListener("change", function (e) {
@@ -3245,7 +3334,7 @@ def build_config_js():
 
 README_MD = """# Actually Free — actually-free.com
 
-A hand-curated directory of Android, Windows, Mac and iPhone apps that are **actually free**:
+A hand-curated directory of Android, Windows, Mac, iPhone and web apps that are **actually free**:
 no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles. Every app is checked
 before listing. Static site, vanilla HTML/CSS/JS, zero backend.
 
@@ -3347,7 +3436,7 @@ def build_pwa_icons():
 MANIFEST = """{
   "name": "Actually Free",
   "short_name": "Actually Free",
-  "description": "A hand-curated directory of Android, Windows, Mac and iPhone apps that are actually free: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles.",
+  "description": "A hand-curated directory of Android, Windows, Mac, iPhone and web apps that are actually free: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -3459,6 +3548,10 @@ def _attr_matches_py(app, k):
         return bool(app.get("free_enough"))
     if k == "personal_use":
         return bool(app.get("personal_use"))
+    if k == "vibe":
+        return bool(app.get("vibe"))
+    if k == "needs_hardware":
+        return bool(app.get("needs"))
     return bool((app.get("attrs") or {}).get(k))
 
 

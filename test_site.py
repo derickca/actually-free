@@ -8,10 +8,12 @@ Covers the failure modes the owner has caught in review:
   4. Open subcategory row: stable height across subcategory selection.
   5. Mobile: subcategory row scrolls horizontally when chips overflow.
 
-Usage: python3 test_site.py [--serve-port 8131] [--standards-only]
+Usage: python3 test_site.py [--serve-port 8131] [--standards-only] [--web-only]
 Runs generate.py first, then serves and drives headless Chrome.
+--web-only runs just the Web section's browser checks (section 13).
 --standards-only runs just the site-standards file checks (section 4g).
 """
+import html as html_lib
 import json
 import re
 import struct
@@ -31,6 +33,9 @@ import glob as _glob
 _shells = sorted(_glob.glob(str(
     Path.home() / ".cache/ms-playwright/chromium_headless_shell-*"
     / "chrome-headless-shell-linux64/chrome-headless-shell")))
+_shells = _shells or sorted(_glob.glob(str(
+    Path.home() / "AppData/Local/ms-playwright/chromium_headless_shell-*"
+    / "chrome-headless-shell-win64/chrome-headless-shell.exe")))
 CHROME = _shells[-1] if _shells else ""
 
 FAILURES = []
@@ -44,12 +49,13 @@ def check(name, cond, detail=""):
 
 
 def chrome_eval(url, js, width=1280, height=800, vtb=15000, ua=None):
-    """Load url in headless Chrome, run js after load, return document.title."""
+    """Load url (the home page when "", else that built file) in headless Chrome, run js after load, return document.title."""
     probe = f"""<script>setTimeout(function(){{try{{{js}}}catch(e){{
         document.title='ERROR:'+e.message;}}}},1800);</script></body>"""
-    html = (HERE / "index.html").read_text().replace("</body>", probe)
+    html = (HERE / (url or "index.html")).read_text(
+        encoding="utf-8").replace("</body>", probe)
     tmp = HERE / "_test_probe.html"
-    tmp.write_text(html)
+    tmp.write_text(html, encoding="utf-8")
     try:
         args = [CHROME, "--no-sandbox", "--no-proxy-server", "--disable-gpu",
                 f"--virtual-time-budget={vtb}", "--dump-dom",
@@ -57,7 +63,8 @@ def chrome_eval(url, js, width=1280, height=800, vtb=15000, ua=None):
         if ua:
             args.append(f"--user-agent={ua}")
         args.append(f"http://127.0.0.1:{PORT}/_test_probe.html")
-        out = subprocess.run(args, capture_output=True, text=True, timeout=90)
+        out = subprocess.run(args, capture_output=True, text=True,
+                             encoding="utf-8", timeout=90)
         for line in out.stdout.splitlines():
             if "<title>" in line:
                 s = line.split("<title>", 1)[1]
@@ -213,6 +220,218 @@ def standards_checks():
           str(no_help[:5]))
 
 
+# Measured in the page: text contrast of each web tag against its own
+# background, anything wider than the screen, and tags spilling out.
+_WEB_MEASURE_JS = """
+  function rgb(c){ return c.match(/[\\d.]+/g).map(Number); }
+  function lum(c){ var v = c.slice(0,3).map(function(x){ x /= 255;
+    return x <= 0.03928 ? x/12.92 : Math.pow((x+0.055)/1.055, 2.4); });
+    return 0.2126*v[0] + 0.7152*v[1] + 0.0722*v[2]; }
+  function over(top, under){ var a = top.length > 3 ? top[3] : 1;
+    return [0,1,2].map(function(i){ return top[i]*a + under[i]*(1-a); }); }
+  function backdrop(el){ if (!el) return [255,255,255];
+    return over(rgb(getComputedStyle(el).backgroundColor), backdrop(el.parentElement)); }
+  function contrast(el){ var bg = backdrop(el);
+    var a = lum(over(rgb(getComputedStyle(el).color), bg)), b = lum(bg);
+    return (Math.max(a,b)+0.05) / (Math.min(a,b)+0.05); }
+  function measure(){
+    var tags = [].slice.call(document.querySelectorAll('.web-tag'));
+    return {
+      contrast: Math.min.apply(null, [21].concat(tags.slice(0, 40).map(contrast))),
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+      spill: tags.filter(function(t){
+        var box = t.closest('.tile, .detail-card').getBoundingClientRect();
+        var r = t.getBoundingClientRect();
+        return r.right > box.right + 0.5 || r.left < box.left - 0.5 ||
+               t.scrollWidth > t.clientWidth + 1; }).length
+    };
+  }
+"""
+
+
+def web_checks(apps):
+    """Section 13: the Web section (issue #103), at phone and desktop
+    width, light and dark."""
+    web = [a for a in apps if a.get("platform") == "web"]
+    check("web: listings exist", bool(web))
+    if not web:
+        return
+
+    def slugs(keep):
+        return sorted(a["slug"] for a in web if keep(a))
+
+    def tagged(model):
+        return slugs(lambda a: model in a["models"])
+
+    def ask(page, js, **kw):
+        return json.loads(html_lib.unescape(chrome_eval(page, js, **kw)))
+
+    for width, height in ((390, 844), (1280, 800)):
+        for theme in ("light", "dark"):
+            at = f"{width}px {theme}"
+            d = ask("", _WEB_MEASURE_JS + f"""
+              document.documentElement.setAttribute('data-theme', '{theme}');
+              var segs = [].slice.call(document.querySelectorAll('#platform-seg .seg'));
+              var seg = segs.map(function(b){{
+                var r = b.getBoundingClientRect();
+                return {{p: b.getAttribute('data-platform'), h: r.height,
+                         l: r.left, r: r.right}}; }});
+              var preselected = document.querySelector('#platform-seg .seg.on')
+                .getAttribute('data-platform');
+              document.querySelector('#platform-seg [data-platform="web"]').click();
+              var tiles = [].slice.call(document.querySelectorAll('#grid .tile'));
+              var m = measure();
+              m.seg = seg; m.preselected = preselected; m.tiles = tiles.length;
+              m.hero = document.getElementById('hero-title').textContent;
+              m.tags = {{}};
+              tiles.forEach(function(el){{
+                m.tags[el.getAttribute('data-slug')] =
+                  [].map.call(el.querySelectorAll('.web-tag'),
+                              function(x){{ return x.textContent; }});
+              }});
+              m.pills = [].map.call(document.querySelectorAll('#attr-pills .pill'),
+                                    function(x){{ return x.textContent; }});
+              document.title = JSON.stringify(m);
+            """, width=width, height=height)
+            check(f"web {at}: six choices, Web last",
+                  [x["p"] for x in d["seg"]] ==
+                  ["", "android", "windows", "macos", "ios", "web"], str(d["seg"]))
+            check(f"web {at}: every choice on screen and 44px tall",
+                  all(x["h"] >= 44 and x["l"] >= 0 and x["r"] <= width
+                      for x in d["seg"]), str(d["seg"]))
+            check(f"web {at}: Web is not preselected", d["preselected"] != "web")
+            check(f"web {at}: headline", d["hero"] == "Actually free web apps.",
+                  d["hero"])
+            check(f"web {at}: one tile per listing", d["tiles"] == len(web),
+                  f"{d['tiles']} vs {len(web)}")
+            wrong = [a["slug"] for a in web if d["tags"].get(a["slug"]) !=
+                     (["vibe"] if a["vibe"] else []) +
+                     [f"needs {n}" for n in a["needs"]] + a["models"][:2]]
+            check(f"web {at}: tiles wear vibe, needs and two models at most",
+                  not wrong, str(wrong[:5]))
+            check(f"web {at}: both new filters offered",
+                  {"Vibe-coded", "Needs special hardware"} <= set(d["pills"]),
+                  str(d["pills"]))
+            check(f"web {at}: tag contrast 4.5:1", d["contrast"] >= 4.5,
+                  str(d["contrast"]))
+            check(f"web {at}: no sideways scroll, no tag cut off",
+                  d["sw"] <= d["cw"] and d["spill"] == 0,
+                  str((d["sw"], d["cw"], d["spill"])))
+
+            # App pages: many models, needs hardware, other platforms.
+            for app in (max(web, key=lambda a: len(a["models"])),
+                        next(a for a in web if a["needs"]),
+                        next(a for a in web if a.get("siblings"))):
+                d = ask(f"app/{app['slug']}.html", _WEB_MEASURE_JS + f"""
+                  document.documentElement.setAttribute('data-theme', '{theme}');
+                  var m = measure();
+                  var button = document.querySelector('.get-it a.dl-official');
+                  m.text = button.textContent;
+                  m.href = button.getAttribute('href');
+                  document.title = JSON.stringify(m);
+                """, width=width, height=height)
+                check(f"web {at} {app['slug']}: button opens the app",
+                      d["text"] == "Open the app" and
+                      d["href"] == app["downloads"]["official"], str(d))
+                check(f"web {at} {app['slug']}: fits, readable",
+                      d["sw"] <= d["cw"] and d["spill"] == 0 and
+                      d["contrast"] >= 4.5, str(d))
+
+    # A tile title never snaps inside a word on a phone. Explicit
+    # hyphenation seams (a soft hyphen, a dash) may break.
+    broken = ask("", r"""
+      document.querySelector('#platform-seg [data-platform=""]').click();
+      var out = [];
+      [].forEach.call(document.querySelectorAll('#grid .tile h3'), function(h){
+        var walk = document.createTreeWalker(h, 4), n, m, word = /[^\s\u00ad\u2014-]+/g;
+        while ((n = walk.nextNode())) while ((m = word.exec(n.data))) {
+          /* The line of one letter: its last box, since the first letter
+             after a seam also reports the hyphen on the line above. */
+          function line(i){
+            var r = document.createRange();
+            r.setStart(n, i); r.setEnd(n, i + 1);
+            var boxes = r.getClientRects();
+            return Math.round(boxes[boxes.length - 1].top);
+          }
+          if (line(m.index) === line(m.index + m[0].length - 1)) continue;
+          var whole = document.createRange();
+          whole.setStart(n, m.index); whole.setEnd(n, m.index + m[0].length);
+          var wide = [].reduce.call(whole.getClientRects(),
+                                    function(sum, c){ return sum + c.width; }, 0);
+          /* A word wider than the whole tile has to break somewhere. */
+          var room = h.closest('.tile-top').clientWidth;
+          if (wide <= room) out.push(
+            m[0] + ' ' + Math.round(wide) + '/' + room + ' in ' + h.textContent);
+        }
+      });
+      document.title = JSON.stringify(out);
+    """, width=390, height=844)
+    check("tiles: no title breaks mid-word at 390px", not broken,
+          f"{len(broken)}: {broken[:8]}")
+
+    # Filters and search, from All.
+    queries = ["vibe", "opus 5.6", "fable 5", "graphics card", "webcam",
+               "sonnet 5"]
+    d = ask("", f"""
+      var out = {{}};
+      function shown(){{ return [].map.call(document.querySelectorAll('#grid .tile'),
+        function(x){{ return x.getAttribute('data-slug'); }}).sort(); }}
+      document.querySelector('#platform-seg [data-platform=""]').click();
+      ['vibe', 'needs_hardware'].forEach(function(k){{
+        var pill = document.querySelector('#attr-pills [data-attr="' + k + '"]');
+        pill.click(); out['pill ' + k] = shown(); pill.click();
+      }});
+      var box = document.getElementById('search'), qs = {json.dumps(queries)};
+      (function next(i){{
+        if (i === qs.length) {{ document.title = JSON.stringify(out); return; }}
+        box.value = qs[i];
+        box.dispatchEvent(new Event('input'));
+        setTimeout(function(){{ out[qs[i]] = shown(); next(i + 1); }}, 500);
+      }})(0);
+    """, vtb=30000)
+    vibe = slugs(lambda a: a["vibe"])
+    hardware = slugs(lambda a: a["needs"])
+    check("web: Vibe-coded filter", d["pill vibe"] == vibe,
+          str(len(d["pill vibe"])))
+    check("web: hardware filter", d["pill needs_hardware"] == hardware,
+          str(d["pill needs_hardware"]))
+    check("web: search 'vibe' lists the vibe-coded apps",
+          set(vibe) <= set(d["vibe"]))
+    for q, model in (("opus 5.6", "Opus 5.6"), ("fable 5", "Fable 5"),
+                     ("sonnet 5", "Sonnet 5")):
+        check(f"web: search '{q}' lists the apps tagged {model}",
+              d[q] == tagged(model),
+              str(sorted(set(d[q]) ^ set(tagged(model)))[:5]))
+    for q, need in (("graphics card", "graphics card"), ("webcam", "webcam")):
+        check(f"web: search '{q}' finds what needs it",
+              set(slugs(lambda a: need in a["needs"])) <= set(d[q]), str(d[q][:5]))
+
+
+def serve():
+    """Serve the built tree on PORT; returns once it answers."""
+    import os
+    import threading
+
+    class H(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    os.chdir(HERE)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    # Condition wait, never a fixed sleep: poll until the server
+    # answers, bounded, so a slow start cannot race the first check.
+    deadline = time.time() + 10
+    while True:
+        try:
+            urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=2)
+            return srv
+        except Exception:
+            if time.time() >= deadline:
+                raise
+            time.sleep(0.1)
+
+
 def main():
     global PORT
     PORT = int(sys.argv[sys.argv.index("--serve-port") + 1]) if "--serve-port" in sys.argv else 8131
@@ -223,7 +442,14 @@ def main():
     r = subprocess.run(["node", "--check", "assets/app.js"], cwd=HERE, capture_output=True)
     check("app.js syntax OK", r.returncode == 0)
 
-    apps = json.loads((HERE / "data/apps.json").read_text())
+    apps = json.loads((HERE / "data/apps.json").read_text(encoding="utf-8"))
+    if "--web-only" in sys.argv:
+        srv = serve()
+        web_checks(apps)
+        srv.shutdown()
+        print(f"\n{len(FAILURES)} FAILURES: {FAILURES}" if FAILURES
+              else "\nWeb checks passed.")
+        return 1 if FAILURES else 0
     m = {a["name"]: (a["category"], a["subcategory"]) for a in apps}
 
     # 2. Taxonomy placements (the owner's rulings)
@@ -556,24 +782,7 @@ def main():
                   for a in _big))
 
     # Serve + browser checks
-    class H(SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
-    import threading, os
-    os.chdir(HERE)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    # Condition wait, never a fixed sleep: poll until the server
-    # answers, bounded, so a slow start cannot race the first check.
-    _deadline = time.time() + 10
-    while True:
-        try:
-            urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=2)
-            break
-        except Exception:
-            if time.time() >= _deadline:
-                raise
-            time.sleep(0.1)
+    srv = serve()
 
     # 5. Collapsed state: zero height, no overlap, gap to attr pills.
     t = chrome_eval("", """
@@ -894,6 +1103,8 @@ def main():
     d = json.loads(t)
     check("saved: deliberate Windows beats Android detection", d["segOn"], t)
     check("saved: deliberate Windows hero copy", d["hero"] == "Actually free Windows apps.", t)
+
+    web_checks(apps)
 
     srv.shutdown()
     print()

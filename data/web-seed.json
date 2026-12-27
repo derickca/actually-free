@@ -1,0 +1,3066 @@
+[
+ {
+  "name": "A $715 Painting",
+  "package": "a.715.painting.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "A holy card painted entirely by code. Zoom in and every brush mark holds up.",
+  "official_url": "https://elliotbonneville.com/a-715-painting/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://elliotbonneville.com/a-715-painting/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "AI Predictions",
+  "package": "ai.predictions.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Maps of what experts predict AI will do. Shows at a glance who is hopeful or worried, and about what.",
+  "official_url": "https://ai.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Sonnet 5",
+   "Sonnet 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://ai.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "All The Views",
+  "package": "all.the.views.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "The longest lines of sight on Earth, mapped. Find out how far anyone can possibly see.",
+  "official_url": "https://alltheviews.world",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://alltheviews.world",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Antimatter",
+  "package": "antimatter.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Mahjong solitaire where you match opposites. A neat twist that takes one move to understand.",
+  "official_url": "https://www.linguabase.org/antimatter/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.linguabase.org/antimatter/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Apogee",
+  "package": "apogee.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Fly starfighters over a city, solo or with friends. A space dogfight built in two hours, playable at once.",
+  "official_url": "https://apogee-sim.vercel.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://apogee-sim.vercel.app/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Astra's virtual pet",
+  "package": "astras.virtual.pet.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "A 3D pet living in a cosy living room. Surprisingly lifelike for something one person made in days.",
+  "official_url": "https://westoncb.github.io/pip_virtual_pet/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://westoncb.github.io/pip_virtual_pet/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Background Removal (Transformers.js)",
+  "package": "background.removal.transformers.js.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "One-click background removal that runs locally. The simplest possible version: drop a picture, get a cutout.",
+  "official_url": "https://xenova-remove-background-web.static.hf.space/index.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://xenova-remove-background-web.static.hf.space/index.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "beats",
+  "package": "beats.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Drum machine with shareable links. A working beat in under a minute, then send the link.",
+  "official_url": "https://beats.lasagna.pizza",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://beats.lasagna.pizza",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Belle Lune 2",
+  "package": "belle.lune.2.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Live 3D solar system with asteroids and tracked satellites. You can zoom from your satellites out to Voyager, all where they are now.",
+  "official_url": "https://space.bl2.net/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://space.bl2.net/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Bitcoin Runner",
+  "package": "bitcoin.runner.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Run and time pretend bitcoin trades on real history. A 90 second runner that makes price history a game.",
+  "official_url": "https://bitcoin.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Sonnet 5",
+   "Opus 5.5",
+   "Muse Wonder"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://bitcoin.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Catcopter",
+  "package": "catcopter.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Multiplayer dogfights between cats with propeller hats. Instantly funny and busy with other players.",
+  "official_url": "https://catcopter.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Fable"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://catcopter.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Certifiable Games",
+  "package": "certifiable.games.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Daily word and logic puzzles, no ads. A whole daily puzzle page with nothing to buy and no sign-up.",
+  "official_url": "https://games.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Sonnet 5.5",
+   "Sonnet 5.6",
+   "Opus 5.5",
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://games.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Chiptunes",
+  "package": "chiptunes.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Write 8-bit music and share it by link. A tracker with demo songs and no sign-up.",
+  "official_url": "https://chiptunes.studio/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://chiptunes.studio/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "ChonkLM",
+  "package": "chonklm.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Gadgets",
+  "description": "Tiny offline language models. Downloads once and works offline.",
+  "official_url": "https://chonklm.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://chonklm.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Chrome Music Lab: Song Maker",
+  "package": "chrome.music.lab.song.maker.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Paint notes on a grid and hear a song. A child can compose something in a minute.",
+  "official_url": "https://musiclab.chromeexperiments.com/Song-Maker/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://musiclab.chromeexperiments.com/Song-Maker/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "CircuitJS",
+  "package": "circuitjs.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "Draw circuits and watch the current flow. You can see electricity move and scope any part.",
+  "official_url": "https://www.falstad.com/circuit/circuitjs.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.falstad.com/circuit/circuitjs.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Claude of Tanks",
+  "package": "claude.of.tanks.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "3D tank battles with bots or other players. A full tank game with a huge garage of vehicles and nothing to buy.",
+  "official_url": "https://cot.kevinliu.studio/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://cot.kevinliu.studio/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Clipart Mania",
+  "package": "clipart.mania.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Free clipart of cats, dogs and reptiles in hats. Silly transparent pictures, one tap each.",
+  "official_url": "https://clipart.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Muse Wonder",
+   "Opus 5.5",
+   "Sonnet 5",
+   "Opus 5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://clipart.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Coffee Cup Navigation",
+  "package": "coffee.cup.navigation.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Simulates which way your coffee lid hole should point. A silly question answered with real sloshing physics.",
+  "official_url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "CubeMage",
+  "package": "cubemage.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "A coach that teaches you to solve Rubik's Cube. It tells you the next move and why, on your own cube.",
+  "official_url": "https://cubemage.natn.io/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://cubemage.natn.io/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "CyberChef",
+  "package": "cyberchef.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "Encode, decode and transform data. A toolbox developers are glad to be sent.",
+  "official_url": "https://gchq.github.io/CyberChef/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://gchq.github.io/CyberChef/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Dental Scope",
+  "package": "dental.scope.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Explore every tooth and jaw nerve in 3D. Shows you exactly which tooth your dentist means.",
+  "official_url": "https://dental-scope.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://dental-scope.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Desmos Graphing Calculator",
+  "package": "desmos.graphing.calculator.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Gadgets",
+  "description": "Graphing calculator that draws as you type. Type an equation and see it at once.",
+  "official_url": "https://www.desmos.com/calculator",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.desmos.com/calculator",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "DragDropMath",
+  "package": "dragdropmath.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Learn algebra by dragging terms around. Equations only move in ways the maths allows.",
+  "official_url": "https://dragdropmath.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://dragdropmath.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Draw.io",
+  "package": "draw.io.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Design",
+  "description": "Diagram editor, no sign-up. Real diagrams with no account and your files stay yours.",
+  "official_url": "https://app.diagrams.net/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://app.diagrams.net/",
+   "method": "official-site"
+  },
+  "sibling": "draw.io.windows"
+ },
+ {
+  "name": "earth (nullschool)",
+  "package": "earth.nullschool.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "Animated globe of wind, ocean and weather. You can watch every storm on the planet move.",
+  "official_url": "https://earth.nullschool.net",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://earth.nullschool.net",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Etch",
+  "package": "etch.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Gadgets",
+  "description": "QR codes that never expire or redirect. No redirect means nobody can start charging for your code later.",
+  "official_url": "https://etch.vibe-coding.fans",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://etch.vibe-coding.fans",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "FaderPort Arcade",
+  "package": "faderport.arcade.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Games played on a mixing desk controller. Very clever if you own the hardware.",
+  "official_url": "https://faderportarcade.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [
+   "PreSonus FaderPort"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://faderportarcade.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "FundingSpark",
+  "package": "fundingspark.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Finance",
+  "description": "Canadian arts grants, searchable. Finds grants and calls for artists with no sign-up.",
+  "official_url": "https://fundingspark.ca/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Sonnet 5",
+   "Sonnet 5.5",
+   "Muse Wonder",
+   "Opus 5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://fundingspark.ca/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Gerrymandle",
+  "package": "gerrymandle.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Daily puzzle: redraw voting districts to win. It shows how gerrymandering works by making you do it.",
+  "official_url": "https://gerrymandle.cc/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://gerrymandle.cc/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Glitchy Camera",
+  "package": "glitchy.camera.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "A circuit-bent camera effect. Instant glitch art.",
+  "official_url": "https://glitchycam.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "webcam"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://glitchycam.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Godot Engine 4 (release)",
+  "package": "godot.engine.4.release.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "Game engine editor in the browser. Build a game with nothing installed.",
+  "official_url": "https://editor.godotengine.org/releases/latest/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://editor.godotengine.org/releases/latest/",
+   "method": "official-site"
+  },
+  "sibling": "org.godotengine.editor.v4"
+ },
+ {
+  "name": "GPU Demos 1997-2014",
+  "package": "gpu.demos.1997.2014.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Video",
+  "description": "Old graphics card tech demos, running again. The demos people remember from the box their graphics card came in.",
+  "official_url": "https://gpu-demo-gallery.pages.dev/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://gpu-demo-gallery.pages.dev/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "GrabASpot",
+  "package": "grabaspot.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Office",
+  "description": "Sign-up sheets, surveys and lending lists. Volunteer sign-ups without ads, and no account to take part.",
+  "official_url": "https://grabaspot.org/",
+  "alt_downloads": [],
+  "attrs": {},
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Wonder",
+   "Fable 5",
+   "Muse Spark",
+   "Opus 4.8"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://grabaspot.org/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Grand Chœur",
+  "package": "grand.choeur.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "A simulated pipe organ in its cathedral. Every pipe is computed live.",
+  "official_url": "https://grandchoeur.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://grandchoeur.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Gravity",
+  "package": "gravity.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Guided solar system tour from Newton to Einstein. It builds gravity up one step at a time with a model you can watch.",
+  "official_url": "https://qunabu.github.io/Gravity/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 4.7"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://qunabu.github.io/Gravity/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Guitoro",
+  "package": "guitoro.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Strum a virtual guitar from your keyboard. Chords and strumming work straight from the keys.",
+  "official_url": "https://guitoro.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://guitoro.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Halflight",
+  "package": "halflight.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "Build a base and fight, Dota meets StarCraft. A real strategy game with a tutorial and no account.",
+  "official_url": "https://halflight.zindex.co.uk/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://halflight.zindex.co.uk/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Harness Corp",
+  "package": "harness.corp.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "Run a tiny AI company with a model in the page. A funny clicker where the worker is a real local model.",
+  "official_url": "https://simedw.com/projects/harness-corp/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://simedw.com/projects/harness-corp/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Hindsight",
+  "package": "hindsight.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Read",
+  "description": "Read everything you ever said on Hacker News. A one-page way to revisit years of your own comments.",
+  "official_url": "https://abixb.github.io/hindsight/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://abixb.github.io/hindsight/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "hjkl",
+  "package": "hjkl.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "Learn Vim by playing small drills. A painless way in, on a computer with a keyboard.",
+  "official_url": "https://hjkl.duy.run",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://hjkl.duy.run",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Hoover Dam",
+  "package": "hoover.dam.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "Walk around Hoover Dam and change the water level. Scroll the date and watch Lake Mead rise and fall.",
+  "official_url": "https://hooverdamusa.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2",
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://hooverdamusa.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Housefly",
+  "package": "housefly.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Play as a housefly in a kitchen. Silly and well made; you will want to show someone.",
+  "official_url": "https://fly.by.vg/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://fly.by.vg/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Incremendle",
+  "package": "incremendle.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "A new number-goes-up game every day. A fresh tiny game daily, open source and ad free.",
+  "official_url": "https://incremendle.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://incremendle.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "InflightSimulator",
+  "package": "inflightsimulator.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "A flight simulator where you are only a passenger. Pick a route and sit by the window for the real flight time.",
+  "official_url": "https://inflightsimulator.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://inflightsimulator.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Inkwash",
+  "package": "inkwash.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Pen and water-brush sketching where the ink bleeds. Water really drags the ink about, which no ordinary paint app does.",
+  "official_url": "https://johnowhitaker.github.io/inkwash/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://johnowhitaker.github.io/inkwash/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Interactive Middle-earth Map",
+  "package": "interactive.middle.earth.map.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "Tolkien's world mapped with events and character journeys. Anyone who has read the books will lose an hour in it.",
+  "official_url": "https://middle-earth-interactive-map.web.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://middle-earth-interactive-map.web.app/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Island Explorers",
+  "package": "island.explorers.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "Vancouver Island geology, gold and earthquake data maps. Guided map tours of gold, faults and dinosaur finds.",
+  "official_url": "https://island.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Muse Wonder"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://island.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "isochrone.dk",
+  "package": "isochrone.dk.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "See how far Danish transit takes you. Drag a pin and the reachable country repaints.",
+  "official_url": "https://www.isochrone.dk/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.isochrone.dk/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Kanly",
+  "package": "kanly.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Learn Japanese kanji from the parts inside them. Kanji stop looking random once you see their pieces.",
+  "official_url": "https://p.migdal.pl/kanly/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.2"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://p.migdal.pl/kanly/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Knot Check",
+  "package": "knot.check.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Find out if you tie your shoes wrong. Most people have tied the weak knot for years without knowing.",
+  "official_url": "https://assortedfantasy.github.io/knot-check/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://assortedfantasy.github.io/knot-check/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Kokoro Text-to-Speech",
+  "package": "kokoro.text.to.speech.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Audio",
+  "description": "Natural text to speech in your browser. Good voices, any text, no limit.",
+  "official_url": "https://webml-community-kokoro-webgpu.static.hf.space/index.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://webml-community-kokoro-webgpu.static.hf.space/index.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Laser Grid",
+  "package": "laser.grid.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Steer lasers with mirrors to light crystals. Clear puzzle that teaches itself.",
+  "official_url": "https://lasergrid.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://lasergrid.app/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Linux Command Library",
+  "package": "linux.command.library.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "Linux commands explained. Look up any command, with a terminal in the page.",
+  "official_url": "https://linuxcommandlibrary.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://linuxcommandlibrary.com/",
+   "method": "official-site"
+  },
+  "sibling": "com.inspiredandroid.linuxcommandbibliotheca"
+ },
+ {
+  "name": "lunarsolve",
+  "package": "lunarsolve.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Office",
+  "description": "A maths notebook that solves and formats as you type. Feels like paid maths software and asks for nothing.",
+  "official_url": "https://antoinemopa.github.io/lunarsolve/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://antoinemopa.github.io/lunarsolve/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "MemberSpark funding directory",
+  "package": "memberspark.funding.directory.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Finance",
+  "description": "Grants and support for Canadian non-profits. Small groups can search for free.",
+  "official_url": "https://memberspark.ca/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Muse Wonder",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Spark 1.3",
+   "Muse Spark"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://memberspark.ca/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Meme Desk",
+  "package": "meme.desk.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Caption popular meme templates in your browser. Make a meme and save it with no watermark or account.",
+  "official_url": "https://memes.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Sonnet 5.5",
+   "Muse Wonder"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://memes.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "NASA's Eyes on the Solar System",
+  "package": "nasas.eyes.on.the.solar.system.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Fly around the live solar system and its spacecraft. You can follow real missions where they are today.",
+  "official_url": "https://eyes.nasa.gov/apps/solar-system/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://eyes.nasa.gov/apps/solar-system/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Negs",
+  "package": "negs.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Develop your photos as if shot on film. Real film stocks and print papers, free.",
+  "official_url": "https://getnegs.com/try/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://getnegs.com/try/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "NYC Overworld",
+  "package": "nyc.overworld.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Free-roam pixel Manhattan. Walk a whole city in pixel art.",
+  "official_url": "https://nycoverworld.volkopat.me",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6",
+   "Astra 6.3"
+  ],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://nycoverworld.volkopat.me",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "OfflaneAI",
+  "package": "offlaneai.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "File tools with AI that stays on your device. Cut out a photo background without uploading it.",
+  "official_url": "https://offlaneai.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://offlaneai.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Open Food Facts",
+  "package": "open.food.facts.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Food",
+  "description": "What is in your food, by barcode. Scores and ingredients for the products on your shelf.",
+  "official_url": "https://world.openfoodfacts.org",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://world.openfoodfacts.org",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Opus 5.6 Anatomy",
+  "package": "opus.5.6.anatomy.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Peel a 3D human body layer by layer. A whole anatomy atlas you can take apart in the browser.",
+  "official_url": "https://wooten-labs.com/opus56-anatomy/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://wooten-labs.com/opus56-anatomy/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Orb.Farm",
+  "package": "orb.farm.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Grow a tiny pond ecosystem and balance it. Algae, water fleas and fish live or die by what you add.",
+  "official_url": "https://orb.farm",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://orb.farm",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "PaperKnife",
+  "package": "paperknife.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Files",
+  "description": "PDF merge, split and compress on your device. PDF chores without uploading the file anywhere.",
+  "official_url": "https://paperknife.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://paperknife.app/",
+   "method": "official-site"
+  },
+  "sibling": "com.paperknife.app"
+ },
+ {
+  "name": "Pixelorama",
+  "package": "pixelorama.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Pixel art editor with animation. A full sprite editor that opens in a tab.",
+  "official_url": "https://orama-interactive.github.io/Pixelorama/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://orama-interactive.github.io/Pixelorama/",
+   "method": "official-site"
+  },
+  "sibling": "pixelorama.windows"
+ },
+ {
+  "name": "printmytoy.app",
+  "package": "printmytoy.app.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Design",
+  "description": "Design and download a 3D printable robot toy. A poseable robot with no glue that you can recolour and print.",
+  "official_url": "https://printmytoy.app",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3",
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://printmytoy.app",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Radio Garden",
+  "package": "radio.garden.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Spin a globe and listen to local radio. Drop on any town and hear what is on there now.",
+  "official_url": "https://radio.garden",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://radio.garden",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Rarewords",
+  "package": "rarewords.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Daily game for answers nobody else thought of. A quick round of prompts, easy to compare with friends.",
+  "official_url": "https://pzlgames.com/games/rarewords/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://pzlgames.com/games/rarewords/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Readest",
+  "package": "readest.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Read",
+  "description": "Ebook reader with classics loaded. Open it and you are reading Marcus Aurelius.",
+  "official_url": "https://web.readest.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://web.readest.com/",
+   "method": "official-site"
+  },
+  "sibling": "com.bilingify.readest"
+ },
+ {
+  "name": "RMBG",
+  "package": "rmbg.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Remove image backgrounds on your own device. No account, no credits, no watermark, nothing uploaded.",
+  "official_url": "https://velmet44.github.io/rmbg/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://velmet44.github.io/rmbg/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Roadster Thrust",
+  "package": "roadster.thrust.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Fly a Tesla over parked Teslas on thrusters. A one-button game you get in five seconds.",
+  "official_url": "https://roadster.pavlin.dev",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Fable 5.1"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://roadster.pavlin.dev",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "runonweb",
+  "package": "runonweb.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "AI tools that run locally. One place to try many models.",
+  "official_url": "https://runonweb.ai/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://runonweb.ai/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Say Sans",
+  "package": "say.sans.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Language",
+  "description": "Type English and see how it is pronounced. Silent letters fade and odd sounds get marked above the word.",
+  "official_url": "https://adam.am/saysans/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://adam.am/saysans/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Simon Tatham's Puzzles",
+  "package": "simon.tathams.puzzles.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Endless logic puzzles, no frills. Every puzzle is generated fresh, so it never runs out.",
+  "official_url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+   "method": "official-site"
+  },
+  "sibling": "name.boyle.chris.sgtpuzzles"
+ },
+ {
+  "name": "SkinLab",
+  "package": "skinlab.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Cut a 3D block of skin and watch it heal. A dermatologist's toy model of how scars form.",
+  "official_url": "https://www.drmagnuslynch.com/skin",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.drmagnuslynch.com/skin",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Skyline Co-op",
+  "package": "skyline.co.op.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "SimTower rebuilt as a tenant-run cooperative. A tower builder where the residents can vote you out.",
+  "official_url": "https://intergalacticrobots.app/skyline-coop/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://intergalacticrobots.app/skyline-coop/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Somnium",
+  "package": "somnium.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "A dreamy tour of the night sky and solar system. Answers the sky questions people are shy to ask.",
+  "official_url": "https://pkaeding.github.io/somnium/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://pkaeding.github.io/somnium/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Squoosh",
+  "package": "squoosh.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Shrink pictures on your own device. Makes a photo tiny without uploading it.",
+  "official_url": "https://squoosh.app",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://squoosh.app",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Standard Ebooks",
+  "package": "standard.ebooks.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Read",
+  "description": "Beautifully made free public domain ebooks. Classics that look like real books, free.",
+  "official_url": "https://standardebooks.org",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://standardebooks.org",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Stellarium Web",
+  "package": "stellarium.web.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "The night sky above you, in the browser. Shows which bright dot is which planet tonight.",
+  "official_url": "https://stellarium-web.org",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://stellarium-web.org",
+   "method": "official-site"
+  },
+  "sibling": "stellarium.windows"
+ },
+ {
+  "name": "stillwet",
+  "package": "stillwet.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Watch AI models paint pictures stroke by stroke. You see the brushstrokes and the model's own notes as the painting grows.",
+  "official_url": "https://stillwet.art/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://stillwet.art/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Storytella",
+  "package": "storytella.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Audio",
+  "description": "Read articles aloud with an on-device voice. A private read-it-to-me app with no account.",
+  "official_url": "https://storytella.io/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://storytella.io/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Strudel",
+  "package": "strudel.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Make music by typing short patterns of code. Change one word while it plays and the beat changes.",
+  "official_url": "https://strudel.cc",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://strudel.cc",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Super Productivity",
+  "package": "super.productivity.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Tasks",
+  "description": "To-do list with timer, no account. A serious task app that keeps data in your browser.",
+  "official_url": "https://app.super-productivity.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://app.super-productivity.com/",
+   "method": "official-site"
+  },
+  "sibling": "com.superproductivity.superproductivity"
+ },
+ {
+  "name": "SWI-Prolog",
+  "package": "swi.prolog.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "Run Prolog programs online. Try logic programming in seconds.",
+  "official_url": "https://swish.swi-prolog.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://swish.swi-prolog.org/",
+   "method": "official-site"
+  },
+  "sibling": "swi.prolog.windows"
+ },
+ {
+  "name": "Synth Patch Hero",
+  "package": "synth.patch.hero.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Learn sound synthesis by taking odd jobs. Teaches synthesizers as a career game with silly clients.",
+  "official_url": "https://swarkentin.github.io/synth-patch-hero/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://swarkentin.github.io/synth-patch-hero/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Talus",
+  "package": "talus.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Design",
+  "description": "Generate 3D mountain terrain with a small model. Press a button and get a new mountain range to export.",
+  "official_url": "https://talus.tersa.tech/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://talus.tersa.tech/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Thane's Quest",
+  "package": "thanes.quest.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "RPG",
+  "description": "80s-style open world role-playing game. A whole retro RPG with a story, free, no account.",
+  "official_url": "https://thanes-quest.daventry.io/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://thanes-quest.daventry.io/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "The birth of Jesus (Rejoy)",
+  "package": "the.birth.of.jesus.rejoy.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Spirituality",
+  "description": "A short 3D animated Christmas story. A narrated film rendered live in the page.",
+  "official_url": "https://rejoy.games/stories/the-birth-of-jesus",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3",
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://rejoy.games/stories/the-birth-of-jesus",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "The Duck Pond",
+  "package": "the.duck.pond.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "A pond of ducks whose quacks are synthesised live. Every quack is made in the browser as it happens, and you can throw the ducks peas.",
+  "official_url": "https://celphase.github.io/duck-pond/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://celphase.github.io/duck-pond/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "The Evolution of Trust",
+  "package": "the.evolution.of.trust.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Educational",
+  "description": "Play game theory to learn when trust wins. Half an hour that changes how you think about cheating.",
+  "official_url": "https://ncase.me/trust/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://ncase.me/trust/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "The Great Refinery Run",
+  "package": "the.great.refinery.run.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Educational",
+  "description": "Pump, refine and deliver oil, step by step. It explains how petrol is made well enough for a child.",
+  "official_url": "https://fuelingcuriosity.com/game.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Claude",
+   "Copilot",
+   "Gemini"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://fuelingcuriosity.com/game.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "The Powder Toy",
+  "package": "the.powder.toy.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Falling sand physics sandbox. Pour sand, fire and water in a tab and watch.",
+  "official_url": "https://powdertoy.co.uk/Wasm.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://powdertoy.co.uk/Wasm.html",
+   "method": "official-site"
+  },
+  "sibling": "the.powder.toy.windows"
+ },
+ {
+  "name": "Thisissand",
+  "package": "thisissand.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Pour coloured sand into layered pictures. Holding the button builds striped dunes; very calming.",
+  "official_url": "https://thisissand.com",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://thisissand.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Three-Body Gravity Simulator",
+  "package": "three.body.gravity.simulator.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Education",
+  "description": "Play with chaotic orbits of three or more bodies. Random presets give looping or wildly unstable orbits in seconds.",
+  "official_url": "https://trisolarchaos.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://trisolarchaos.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "three-llm",
+  "package": "three.llm.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Gadgets",
+  "description": "Chat model running on three.js. A neat engine demo.",
+  "official_url": "https://three-llm.ben3d.ca/?model=qwen3.5-0.8b",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://three-llm.ben3d.ca/?model=qwen3.5-0.8b",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Tiny SFO",
+  "package": "tiny.sfo.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "A live toy model of San Francisco airport. Real planes move on a miniature airport you can spin.",
+  "official_url": "https://tinysfo.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://tinysfo.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "tinywmcraft",
+  "package": "tinywmcraft.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Minecraft dreamed frame by frame by a model. The game is the neural network.",
+  "official_url": "https://maharishiva.github.io/tinywmcraft/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://maharishiva.github.io/tinywmcraft/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "tixy.land",
+  "package": "tixy.land.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Photos",
+  "description": "Animate a dot grid with one line of code. One tiny line of code makes a moving pattern you can share.",
+  "official_url": "https://tixy.land",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://tixy.land",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "TTSLab",
+  "package": "ttslab.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Audio",
+  "description": "Try speech models in your browser. Turns text into natural speech without sending it anywhere.",
+  "official_url": "https://ttslab.dev",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://ttslab.dev",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Voice Composer",
+  "package": "voice.composer.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Hum a tune, get notes and code. Sing and see the notes.",
+  "official_url": "https://dioptre.github.io/tidal/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "microphone"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://dioptre.github.io/tidal/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "VS Code",
+  "package": "vs.code.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Dev tools",
+  "description": "The code editor in a browser tab. A real code editor on any computer with nothing installed.",
+  "official_url": "https://vscode.dev/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://vscode.dev/",
+   "method": "official-site"
+  },
+  "sibling": "vs.code.windows"
+ },
+ {
+  "name": "Watched",
+  "package": "watched.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Navigation",
+  "description": "See which satellites photographed any place this week. It shows real pictures taken of your street from space.",
+  "official_url": "https://www.watched.earth",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.watched.earth",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "WebGCM",
+  "package": "webgcm.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Weather",
+  "description": "A global climate model running live. Watch weather form on a globe.",
+  "official_url": "https://gcm.echorelay.net/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://gcm.echorelay.net/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "WebGL Fluid Simulation",
+  "package": "webgl.fluid.simulation.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Swirl glowing coloured fluid with your finger. It looks wonderful immediately and needs no instructions.",
+  "official_url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "WebLLM Chat",
+  "package": "webllm.chat.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Gadgets",
+  "description": "Chat with models in your browser. Private chat with no account.",
+  "official_url": "https://chat.webllm.ai/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://chat.webllm.ai/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Whisper Web",
+  "package": "whisper.web.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Audio",
+  "description": "Turn recordings into text without uploading them. Private transcription that other sites charge for.",
+  "official_url": "https://xenova-whisper-web.static.hf.space/index.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://xenova-whisper-web.static.hf.space/index.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Windows 93",
+  "package": "windows.93.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "A surreal fake desktop full of jokes and games. Every icon opens something absurd.",
+  "official_url": "https://www.windows93.net",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.windows93.net",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Writers' Atlas",
+  "package": "writers.atlas.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Office",
+  "description": "Searchable map of story craft tools. Anyone writing a story can look up a device and see an example.",
+  "official_url": "https://writers-atlas.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Fable 5.1",
+   "Sonnet 5.5",
+   "Opus 5.5",
+   "Muse Wonder",
+   "Sonnet 5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://writers-atlas.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Yamanote.fun",
+  "package": "yamanote.fun.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Music",
+  "description": "Ride Tokyo's Yamanote line through its station jingles. It is the sound of a Tokyo train loop, one station melody at a time.",
+  "official_url": "https://www.yamanote.fun/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.yamanote.fun/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Yingzao Fashi Pavilion Studio",
+  "package": "yingzao.fashi.pavilion.studio.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Design",
+  "description": "Design ancient Chinese buildings from a 900-year-old manual. Change a slider and a whole timber temple rebuilds.",
+  "official_url": "https://shi-yan.github.io/yingzaofashi/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Astra 6.3"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://shi-yan.github.io/yingzaofashi/",
+   "method": "official-site"
+  }
+ }
+]
