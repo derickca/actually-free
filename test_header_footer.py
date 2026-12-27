@@ -280,6 +280,13 @@ var out = {};
     if (shown(e) && box(e).height < 43.9) bad.push('footer control under 44: '+e.textContent); });
   [].forEach.call(document.querySelectorAll('.brand-title,.switcher button,.header-help,.foot-links a,.foot-lines p,.foot-lines a'), function(e){
     if (shown(e) && ratio(e) < 4.5) bad.push('contrast '+ratio(e).toFixed(2)+' '+e.textContent.trim()); });
+  // Issue #121: a page's text starts on the margin the header stands on.
+  [].forEach.call(main.querySelectorAll(':scope > *, .hero > *, .detail-card > *'), function(e){
+    if (shown(e)) near('6 text starts on the margin '+e.tagName+'.'+e.className, box(e).left, left); });
+  if (main.matches('.detail')) [].forEach.call(main.querySelectorAll('h1,h2,h3,p,li,a,button,span'), function(e){
+    var own = [].some.call(e.childNodes, function(n){ return n.nodeType === 3 && n.data.trim(); });
+    if (own && shown(e) && !e.closest('.icon-wrap,[hidden]') && ratio(e) < 4.5)
+      bad.push('contrast '+ratio(e).toFixed(2)+' '+e.tagName+'.'+e.className+' '+e.textContent.trim().slice(0,30)); });
   if (root.scrollWidth > root.clientWidth) bad.push('sideways scroll '+root.scrollWidth);
   if (bad.length) out[mode+' '+theme] = bad.slice(0, 6);
 }); });
@@ -345,12 +352,17 @@ def browser_checks():
         test_site.PORT = s.getsockname()[1]
     srv = test_site.serve()
     try:
+        stands = {}
         for page in kinds:
             if not (HERE / page).exists():
                 continue
             for width in (320, 390, 1280):
                 d = ask(page, MEASURE, width)
                 check(f"browser {page} at {width}px", d["bad"] == {}, d["bad"])
+                stands.setdefault(width, {})[page] = d.get("left")
+        for width, seen in stands.items():
+            check(f"#121 every page's column stands in one place at {width}px",
+                  len(set(seen.values())) == 1, seen)
         # CM-LOOK-25: a page that fits the window and the same page
         # scrolling put the column in the same place.
         for page in ("404.html", "help.html"):

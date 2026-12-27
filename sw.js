@@ -1,8 +1,8 @@
-// Actually Free service worker — build 202612270429
-const CACHE = "actually-free-v2-202612270429";
+// Actually Free service worker — build 202612270500
+const CACHE = "actually-free-v2-202612270500";
 const PRECACHE = [
   "/", "/suggest", "/what-is-free", "/about", "/help", "/terms", "/manifest.webmanifest",
-  "/assets/styles.css?v=18630f2201", "/assets/app.js?v=377338fa63", "/assets/config.js?v=226c03686e",
+  "/assets/styles.css?v=06a15686f2", "/assets/app.js?v=377338fa63", "/assets/config.js?v=226c03686e",
   "/assets/icon-192.png", "/assets/icon-512.png", "/assets/flag-ca.svg"
 ];
 self.addEventListener("install", (e) => {

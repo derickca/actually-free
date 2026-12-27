@@ -1685,13 +1685,13 @@ CSS_CONTENT = r"""
 :root, :root[data-theme="light"] {
   --bg: #fdf4e7;
   --ink: #33241a;
-  --muted: #8a6f5c;
+  --muted: #7d6452;
   --card: #ffffff;
   --card-edge: #eed7b8;
-  --accent: #c2570b;
+  --accent: #a84a08;
   --accent-soft: #fce8d2;
   --on-accent: #ffffff;
-  --good: #1f9d55;
+  --good: #177a41;
   --good-soft: #e0f4e8;
   --header-bg: #fff9f0;
   --chip-bg: #f8e6cc;
@@ -1741,11 +1741,10 @@ CSS_CONTENT = r"""
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; } /* no horizontal scrolling, ever */
 /* The column stands in the same place whether or not the page
-   scrolls (CM-LOOK-25). Header, content and footer share one column
-   width, narrower on reading pages (CM-LOOK-21). */
+   scrolls (CM-LOOK-25). Header, content and footer share one column,
+   the same on every page (CM-LOOK-6, CM-LOOK-21, issue #121). */
 html { scrollbar-gutter: stable; }
 body { --col: 1100px; }
-body:has(> main.detail) { --col: 760px; }
 body {
   margin: 0;
   font-family: var(--font);
@@ -2147,21 +2146,17 @@ a.store-badge:hover { filter: brightness(0.96); }
 
 /* ---------- detail page ---------- */
 /* ---------- breadcrumb and Terms of Use (EV-HELP-2) ---------- */
-.terms { padding-top: 4px; }
+main.detail { padding-top: 4px; }
 .terms h1 { font-size: 1.6rem; margin: 4px 0 12px; }
 .terms h2 { font-size: 1.05rem; margin: 22px 0 8px; }
 .terms a { color: var(--ink); }
 .crumbs { font-size: 0.9rem; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
-.back { text-decoration: none; font-weight: 600; }
-.detail-card {
-  background: var(--card);
-  border: 1px solid var(--card-edge);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: var(--shadow);
-  margin-top: 12px;
-}
+.detail > p:first-child { margin: 0; }
+.back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
+/* No box: the text starts on the page margin, under the header's name. */
+.detail-card { margin-top: 4px; }
+.detail-card:first-child { padding-top: 20px; }
 .detail-head { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
 .detail-head h1 { margin: 0 0 4px; font-size: 1.6rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .detail-head .cat { color: var(--muted); margin: 0; }
@@ -2179,7 +2174,7 @@ a.store-badge:hover { filter: brightness(0.96); }
   padding: 10px 20px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   text-decoration: none;
 }
 .dl-official:hover { filter: brightness(0.94); }
@@ -2330,7 +2325,6 @@ a.store-badge:hover { filter: brightness(0.96); }
 }
 :root[data-mode="geek"] .tile:hover { transform: none; border-style: inset; }
 :root[data-mode="geek"] .icon-wrap { border-radius: 0; }
-:root[data-mode="geek"] .detail-card { border: 3px ridge #7df9ff; }
 :root[data-mode="geek"] .chip, :root[data-mode="geek"] .pill,
 :root[data-mode="geek"] #search, :root[data-mode="geek"] .sort-row select {
   border-radius: 0;
@@ -2391,7 +2385,7 @@ a.store-badge:hover { filter: brightness(0.96); }
   --card-edge: #8c8cc9;
   --accent: #0000cc;
   --accent-soft: #dadaf5;
-  --good: #0a7a2e;
+  --good: #075a21;
   --good-soft: #d9f0de;
   --header-bg: #b3b3da;
   --chip-bg: #e0e0f4;
@@ -2417,7 +2411,7 @@ a.store-badge:hover { filter: brightness(0.96); }
     --card-edge: #8c8cc9;
     --accent: #0000cc;
     --accent-soft: #dadaf5;
-    --good: #0a7a2e;
+    --good: #075a21;
     --good-soft: #d9f0de;
     --header-bg: #b3b3da;
     --chip-bg: #e0e0f4;
@@ -2442,7 +2436,6 @@ a.store-badge:hover { filter: brightness(0.96); }
   .brand img { width: 34px; height: 34px; }
   .brand-title { font-size: 1.05rem; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-  .detail-card { padding: 18px; }
 }
 
 @media (max-width: 360px) {
