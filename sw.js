@@ -1,5 +1,5 @@
-// Actually Free service worker — build 202612270309
-const CACHE = "actually-free-v2-202612270309";
+// Actually Free service worker — build 202612270406
+const CACHE = "actually-free-v2-202612270406";
 const PRECACHE = [
   "/", "/suggest", "/what-is-free", "/about", "/help", "/terms", "/manifest.webmanifest",
   "/assets/styles.css?v=18630f2201", "/assets/app.js?v=377338fa63", "/assets/config.js?v=226c03686e",

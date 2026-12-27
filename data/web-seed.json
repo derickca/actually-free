@@ -2286,6 +2286,35 @@
   "sibling": "com.inspiredandroid.linuxcommandbibliotheca"
  },
  {
+  "name": "Lit.Fish",
+  "package": "lit.fish.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Internet",
+  "description": "Shorten a link, build a one-page site from a ready-made design, and keep your QR cards on hand.",
+  "official_url": "https://lit.fish/",
+  "alt_downloads": [],
+  "attrs": {},
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "GPT-6",
+   "Muse Wonder",
+   "Sonnet 5.5",
+   "Opus 5.5"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://lit.fish/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Lummock",
   "package": "lummock.web",
   "platform": "web",
