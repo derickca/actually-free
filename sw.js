@@ -1,9 +1,9 @@
-// Actually Free service worker — build 202612270110
-const CACHE = "actually-free-202612270110";
+// Actually Free service worker — build 202612270237
+const CACHE = "actually-free-202612270237";
 const PRECACHE = [
-  "/", "/suggest", "/what-is-free", "/about", "/help", "/manifest.webmanifest",
+  "/", "/suggest", "/what-is-free", "/about", "/help", "/terms", "/manifest.webmanifest",
   "/assets/styles.css", "/assets/app.js", "/assets/config.js",
-  "/assets/icon-192.png", "/assets/icon-512.png"
+  "/assets/icon-192.png", "/assets/icon-512.png", "/assets/flag-ca.svg"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

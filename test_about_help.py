@@ -57,10 +57,11 @@ check("help: has a Help heading and points at Suggest",
 for page in ("index.html", "suggest.html", "what-is-free.html", "about.html",
              "help.html", "404.html"):
     html = read(page)
-    footer = (re.search(r'<footer class="ms-footer[\s\S]*?</footer>', html) or [""])[0]
-    check(f"{page}: footer About -> /about, Help -> /help",
+    footer = (re.search(r'<footer class="site-footer[\s\S]*?</footer>', html) or [""])[0]
+    # CM-LOOK-22: Help is in the header, so the footer does not repeat it.
+    check(f"{page}: footer About -> /about, no Help",
           '<a href="/about">About</a>' in footer
-          and '<a href="/help">Help</a>' in footer, footer[:0])
+          and 'href="/help"' not in footer)
     check(f"{page}: header Help -> /help",
           re.search(r'class="header-help"[^>]*', html) is not None
           and 'class="header-help" href="/help"' in html)

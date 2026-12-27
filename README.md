@@ -13,7 +13,7 @@ python3 generate.py
 ```
 
 This reads `~/workspace/certifiable-apps/apps-seed.json`, keeps the
-verified listings (`include` + `per-badge` + `free-enough`), adds QR Cards, and emits:
+verified listings (`include` + `per-badge` + `free-enough`), and emits:
 
 - `data/apps.json` — the 79 listings as JSON
 - `index.html` — the directory (tiles render client-side)

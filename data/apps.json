@@ -52388,54 +52388,6 @@
   "sibling_platform": "windows"
  },
  {
-  "name": "QR Cards",
-  "package": "derickca/qr-cards",
-  "slug": "derickca-qr-cards",
-  "category": "Utilities",
-  "platform": "android",
-  "promises": {
-   "no_ads": true,
-   "no_iap": true,
-   "no_subs": true
-  },
-  "icon_svg": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#0f766e\"/><rect x=\"18\" y=\"4\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#0f766e\"/><rect x=\"4\" y=\"18\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#0f766e\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"7\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"21\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"18\" y=\"18\" width=\"3\" height=\"3\" fill=\"#0f766e\"/><rect x=\"23\" y=\"18\" width=\"3\" height=\"3\" fill=\"#0f766e\"/><rect x=\"18\" y=\"23\" width=\"3\" height=\"3\" fill=\"#0f766e\"/><rect x=\"25\" y=\"25\" width=\"3\" height=\"3\" fill=\"#0f766e\"/></svg>",
-  "icon": null,
-  "subcategory": "Gadgets",
-  "description": "A free offline Android app that keeps QR codes for the people, places, and things you actually need: vCards, guest Wi-Fi, saved addresses. Searchable library with color labels, present mode (full-screen QR at max brightness), a dynamic editor for 9 card types, per-card launcher shortcuts, and PNG/SVG export. No ads, no accounts, fully offline.",
-  "stores": {
-   "play": null,
-   "fdroid": false,
-   "izzy": null,
-   "github": "https://github.com/derickca/qr-cards",
-   "openapk": null,
-   "appstore": null
-  },
-  "downloads": {
-   "official": null,
-   "alternatives": []
-  },
-  "rating": null,
-  "attrs": {
-   "open_source": true,
-   "offline": true,
-   "no_account": true
-  },
-  "made_by_us": true,
-  "per_badge": false,
-  "free_enough": false,
-  "free_enough_reason": "",
-  "needs_account": false,
-  "personal_use": false,
-  "tags": [],
-  "needs_review": false,
-  "review_notes": "",
-  "sibling_package": null,
-  "winget_id": null,
-  "windows11": null,
-  "brew_id": null,
-  "rating_source": null
- },
- {
   "name": "QR code & barcode scanner, reader",
   "package": "qr.qrcode.barcode.scanner.reader",
   "slug": "qr-qrcode-barcode-scanner-reader",

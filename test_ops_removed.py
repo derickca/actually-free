@@ -8,8 +8,9 @@ proves the removal stands and stays:
   1. The site has no Functions, and _routes.json sends nothing to
      them, so every dynamic address answers the static 404 page.
   2. No sign-in kit, ops kit or services kit is vendored, and the
-     app-kit pin record is gone. Only the family header and footer
-     looks (ui-memberspark) remain.
+     app-kit pin record is gone. The header and footer are the
+     site's own (CM-LOOK-17 to 28, issue #111), so no look is
+     vendored either.
   3. generate.py, sw.js, the smoke and the reporter name no
      operator door or run-record road.
 
@@ -69,8 +70,8 @@ def main():
     # 2. No sign-in kit; the pin names the agent reporter alone.
     vendored = sorted(p.name for p in (ROOT / "vendor/app-kit").iterdir()) \
         if (ROOT / "vendor/app-kit").exists() else []
-    check("only the agent reporter and the ui-memberspark look are vendored",
-          vendored == ["agent-report", "ui-memberspark"],
+    check("only the agent reporter is vendored (CM-LOOK-18, issue #111)",
+          vendored == ["agent-report"],
           ", ".join(vendored))
     report_files = sorted(
         p.relative_to(ROOT / "vendor/app-kit").as_posix()
@@ -87,11 +88,22 @@ def main():
           pin.get("kits") == ["agent-report"], json.dumps(pin.get("kits")))
     for f in ("test_operator_door.mjs", "test_app_kit_pin.mjs"):
         check(f"{f} is gone", not (ROOT / f).exists())
-    kit_files = sorted(p.name for p in (ROOT / "vendor/app-kit/ui-memberspark").glob("*.js")) \
-        if vendored else []
-    check("no sign-in, account or arrival code is kept in the look",
-          not [f for f in kit_files if f in ("account.js", "nudge.js", "initials.js")],
-          ", ".join(kit_files))
+    # Carried over from the retired look kit suite (issue #80).
+    css = read("assets/styles.css")
+    check("the stylesheet carries no account, initials or ops styles",
+          not re.search(r"ak-account|ms-initials|\.ops-", css)
+          and not (ROOT / "assets/fonts").exists())
+    signed = []
+    for p in ("index.html", "suggest.html", "what-is-free.html", "about.html",
+              "help.html", "terms.html", "404.html"):
+        page = read(p)
+        header = re.search(r"<header[\s\S]*?</header>", page)
+        words = re.sub(r"<[^>]*>", " ", header.group(0) if header else "")
+        if (re.search(r"sign[ -]?in|log[ -]?in|logged in", words, re.I)
+                or "data-ak-account" in page):
+            signed.append(p)
+    check("no page carries a sign-in word in its header or an account control",
+          not signed, ", ".join(signed))
 
     # 3. No operator door anywhere in the build or the checks.
     gen_text = read("generate.py")
@@ -106,10 +118,8 @@ def main():
     check("sw.js is exactly what build_sw writes",
           stamp is not None and gen.build_sw(stamp.group(1)) == sw)
     check("sw.js names no operator door", "/operator/" not in sw)
-    check("styles.css opens with exactly generate.py's own rules",
-          read("assets/styles.css").startswith(
-              gen.CSS_CONTENT.strip()
-              + "\n\n/* ---------- app-kit ui-memberspark (issue #65) ---------- */\n"))
+    check("styles.css is exactly generate.py's own rules",
+          read("assets/styles.css") == gen.CSS_CONTENT.strip() + "\n")
     for f in ("tools/smoke.py", "tools/reporter.py", "tools/build-tests.py"):
         check(f"{f} names no operator door or run-record road",
               not re.search(r"/operator/|operator door|run-record door|RUN_RECORD", read(f)))

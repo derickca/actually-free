@@ -18,22 +18,30 @@
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     try { localStorage.setItem("af-theme", theme); } catch (e) {}
-    document.querySelectorAll('[data-theme]').forEach(function (b) {
-      if (b.tagName === "BUTTON") b.classList.toggle("on", b.getAttribute("data-theme") === theme);
-    });
+    var btn = document.getElementById("theme-btn");
+    if (btn) {
+      var label = "Theme: " + THEME_NAMES[theme] + ". Switch to " + THEME_NAMES[nextTheme(theme)] + ".";
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
   }
+  var THEMES = ["default", "light", "dark"];
+  var THEME_NAMES = { "default": "system", light: "light", dark: "dark" };
+  function nextTheme(theme) { return THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; }
   var savedMode = "playful", savedTheme = "default";
   try {
     savedMode = localStorage.getItem("af-mode") || "playful";
     savedTheme = localStorage.getItem("af-theme") || "default";
   } catch (e) {}
+  if (THEMES.indexOf(savedTheme) < 0) savedTheme = "default";
   applyMode(savedMode);
   applyTheme(savedTheme);
   document.querySelectorAll('button[data-mode]').forEach(function (b) {
     b.addEventListener("click", function () { applyMode(b.getAttribute("data-mode")); });
   });
-  document.querySelectorAll('button[data-theme]').forEach(function (b) {
-    b.addEventListener("click", function () { applyTheme(b.getAttribute("data-theme")); });
+  var themeBtn = document.getElementById("theme-btn");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    applyTheme(nextTheme(root.getAttribute("data-theme")));
   });
 
   /* ---------- feedback ------------------------------------------------

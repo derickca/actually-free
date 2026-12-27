@@ -27,15 +27,10 @@ CATEGORY_FIXUPS = {
 def live_category(rec):
     return CATEGORY_FIXUPS.get(rec["category"], rec["category"])
 
-# Mirrors generate.py: QR Cards is hard-coded into the live corpus.
-QR_CARDS = {"name": "QR Cards", "category": "Utilities",
-            "subcategory": "QR codes", "status": "include"}
-
 def main():
     with open(SEED) as f:
         seed = json.load(f)
     live = [r for r in seed if r.get("status") in ("include", "per-badge")]
-    live.append(QR_CARDS)
 
     counts = {}
     for r in live:

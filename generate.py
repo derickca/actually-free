@@ -2,7 +2,7 @@
 """Actually Free — static site generator.
 
 Reads ~/workspace/certifiable-apps/apps-seed.json, keeps the verified
-listings (status=include + status=per-badge + status=free-enough), adds QR Cards, and emits a
+listings (status=include + status=per-badge + status=free-enough), and emits a
 fully static site deployable as-is to Cloudflare Pages.
 
 Regenerate everything with:  python3 generate.py
@@ -81,46 +81,6 @@ PER_BADGE_NOTE = ("The Play Store version of this app carries ads or in-app "
 FREE_ENOUGH_BLURB = ("This app has paid upgrades \u2014 but its free tier is the complete "
                      "product. Most people who use it never feel the need to pay.")
 
-# The QR Cards glyph: same logo in the site header app-icon, the directory
-# tile, and the detail page heading.
-QR_GLYPH_SVG = (
-    '<svg viewBox="0 0 32 32" aria-hidden="true">'
-    '<rect x="4" y="4" width="10" height="10" rx="2" fill="#0f766e"/>'
-    '<rect x="18" y="4" width="10" height="10" rx="2" fill="#0f766e"/>'
-    '<rect x="4" y="18" width="10" height="10" rx="2" fill="#0f766e"/>'
-    '<rect x="7" y="7" width="4" height="4" rx="1" fill="#ffffff"/>'
-    '<rect x="21" y="7" width="4" height="4" rx="1" fill="#ffffff"/>'
-    '<rect x="7" y="21" width="4" height="4" rx="1" fill="#ffffff"/>'
-    '<rect x="18" y="18" width="3" height="3" fill="#0f766e"/>'
-    '<rect x="23" y="18" width="3" height="3" fill="#0f766e"/>'
-    '<rect x="18" y="23" width="3" height="3" fill="#0f766e"/>'
-    '<rect x="25" y="25" width="3" height="3" fill="#0f766e"/>'
-    "</svg>"
-)
-
-QR_CARDS = {
-    "name": "QR Cards",
-    "package": "derickca/qr-cards",
-    "category": "Utilities",
-    "subcategory": "QR tools",
-    "stores": {"play": None, "fdroid": False,
-               "github": "https://github.com/derickca/qr-cards"},
-    "verification": {"play_labels_clean": None, "play_rating": None,
-                     "fdroid_antifeatures": [], "method": "curated"},
-    "notes": "",
-    "status": "include",
-    "made_by_us": True,
-    "icon_svg": QR_GLYPH_SVG,
-    "description": ("A free offline Android app that keeps QR codes for the "
-                    "people, places, and things you actually need: vCards, "
-                    "guest Wi-Fi, saved addresses. Searchable library with "
-                    "color labels, present mode (full-screen QR at max "
-                    "brightness), a dynamic editor for 9 card types, per-card "
-                    "launcher shortcuts, and PNG/SVG export. No ads, no "
-                    "accounts, fully offline."),
-    "attrs": {"open_source": True, "offline": True, "no_account": True},
-}
-
 # Hand-written one-liners where the research notes don't yield a clean
 # description. Kept plain and factual.
 DESC_OVERRIDES = {
@@ -198,11 +158,6 @@ def esc(s):
 
 def slugify(package):
     return re.sub(r"[^a-z0-9]+", "-", package.lower()).strip("-")
-
-
-# Slug computed from the package, never hardcoded: header/footer links to the
-# QR Cards detail page use this so a package rename can't leave them 404ing.
-QR_CARDS_SLUG = slugify(QR_CARDS["package"])
 
 
 def tidy(s, cap=190):
@@ -521,9 +476,6 @@ def load_corpus():
     # SEED lives outside the repo; its identical in-repo mirror carries
     # the git history the sitemap dates come from.
     take(seed, os.path.join(HERE, "data", "apps-seed.json"))
-    qr = clean_record(QR_CARDS)
-    SEED_ORIGINS[qr["slug"]] = os.path.join(HERE, "generate.py")
-    kept.append(qr)
     # Windows listings live in-repo (reviewed in staged batches).
     win_seed = os.path.join(HERE, "data", "windows-seed.json")
     if os.path.exists(win_seed):
@@ -796,146 +748,77 @@ def head(title, description, og_path="", og_image="og-share.png"):
 </head>"""
 
 
-def site_header():
-    """Header shared by index + detail pages. Mode/theme switchers included.
+# The Certifiable Media header and footer (CM-LOOK-17 to 28, issue
+# #111). The seven colours and their order are the standard's. Geek
+# mode hides the bar and keeps its own look (the owner, 2026-12-26).
+CM_BAR_COLOURS = ("#a4bc45", "#00eeb9", "#07b9a7", "#372f8f",
+                  "#eb208c", "#f9552c", "#fa8c2e")
 
-    No Directory/QR-Cards tab pair: QR Cards lives in the header as an
-    Android-style app icon, and its detail page links back to the directory.
+
+def cm_bar(cls):
+    spans = "".join(f'<span style="background:{c}"></span>'
+                    for c in CM_BAR_COLOURS)
+    return f'<div class="cm-bar {cls}" aria-hidden="true">{spans}</div>'
+
+
+THEME_ICONS = {
+    # Borrowed from FundingSpark: half-circle = follow system,
+    # sun = light, moon = dark.
+    "default": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>',
+    "light": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
+    "dark": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+}
+
+
+def site_header():
+    """Header shared by every page: icon and name at the left; mode,
+    theme and Help at the right; the bar underneath.
+
+    The theme button shows the glyph of the theme the next tap brings.
+    On phones the Playful/Geek pair shows only the mode you are not in.
     """
-    # Theme icons borrowed from FundingSpark: half-circle = follow system,
-    # sun = light, moon = dark. Icon-only buttons keep the header to one row.
-    theme_btns = "".join(
-        f'<button data-theme="{v}"{ " class=\"on\"" if v == "default" else "" }'
-        f' title="{t}" aria-label="{t}">{s}</button>'
-        for v, (s, t) in {
-            "default": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>', "Follow system"),
-            "light": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>', "Light"),
-            "dark": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>', "Dark"),
-        }.items()
-    )
-    help_href = FOOTER_LINKS["help"]
+    icons = "".join(f'<span data-next-icon="{v}">{s}</span>'
+                    for v, s in THEME_ICONS.items())
     return f"""<header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/">
-      <img id="mascot" src="/assets/mascot-friendly.webp" alt="Actually Guy, the Actually Free mascot" width="56" height="56">
-      <span class="brand-text"><strong>Actually Free</strong><em>{esc(TAGLINE)}</em></span>
-    </a>
-    <a class="qr-appicon" href="/app/{QR_CARDS_SLUG}.html" title="QR Cards — a free app we made">
-      <span class="qr-appicon-glyph" aria-hidden="true">{QR_GLYPH_SVG}</span>
-      <span class="qr-appicon-label">QR Cards</span>
-    </a>
-    <div class="switchers">
-      <div class="switcher" role="group" aria-label="Site mode">
-        <button data-mode="playful" class="on" title="Playful mode">Playful</button><button data-mode="geek" title="Geek mode: full 2000s internet">Geek</button>
-      </div>
-      <div class="switcher theme-switcher" role="group" aria-label="Color theme">
-        {theme_btns}
+    <div class="header-row">
+      <a class="brand" href="/">
+        <img id="mascot" src="/assets/mascot-friendly.webp" alt="" width="40" height="40">
+        <span class="brand-title">Actually Free</span>
+      </a>
+      <div class="head-right">
+        <div class="switcher" role="group" aria-label="Site mode">
+          <button type="button" data-mode="playful" class="on" title="Playful mode" aria-label="Playful mode">Playful</button><button type="button" data-mode="geek" title="Geek mode: full 2000s internet" aria-label="Geek mode">Geek</button>
+        </div>
+        <button type="button" id="theme-btn" aria-label="Theme: system. Switch to light." title="Theme: system. Switch to light.">{icons}</button>
+        <a class="header-help" href="/help" title="Help" aria-label="Help"><span aria-hidden="true">?</span></a>
       </div>
     </div>
-    <a class="header-help" href="{help_href}" title="Help" aria-label="Help"><span aria-hidden="true">?</span></a>
+    {cm_bar("head-bar")}
   </div>
 </header>"""
 
 
-
-# app-kit ui-memberspark (issue #65): the family footer's markup
-# and styles are the kit's own, rendered by the kit's JavaScript
-# from the vendored copy in vendor/app-kit/ (never edited). No
-# sign-in code (#80). One exception since #84: the closing block
-# is the site's own (see _own_closing below).
-KIT_UI_DIR = os.path.join(HERE, "vendor", "app-kit", "ui-memberspark")
-FOOTER_LINKS = {"about": "/about", "feedback": "/suggest",
-                "help": "/help"}
-_KIT_UI_SCRIPT = r"""
-import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
-const req = JSON.parse(readFileSync(0, "utf8"));
-const kit = (f) => import(pathToFileURL(req.dir + "/" + f).href);
-const { siteFooterHtml } = await kit("footer.js");
-const { UI_MEMBERSPARK_FOOTER_CSS } = await kit("footer-styles.js");
-process.stdout.write(JSON.stringify({
-  footer: siteFooterHtml(req.footer),
-  css: UI_MEMBERSPARK_FOOTER_CSS,
-}));
-"""
-_KIT_UI = {}
-
-
-# The closing block is the site's own (#84). The kit's closing names
-# MemberSpark, but the owner's placement ruling (2026-12-14) puts
-# Actually Free under Certifiable Media, and app footers align with
-# the owner. The kit still renders the links row, the site's words
-# above and the stripe bar; the closing three lines are drawn here,
-# in the kit's shape and classes, with Certifiable Media's name,
-# its link and its tagline.
-def _own_closing(footer, product, year):
-    marker = '<div class="ms-footer__closing">'
-    head, sep, tail = footer.partition(marker)
-    if not sep:
-        raise SystemExit("app-kit footer has no closing block (#84)")
-    end = tail.find("</div>")
-    if end < 0:
-        raise SystemExit("app-kit footer closing block never ends (#84)")
-    own = ('<div class="ms-footer__closing">'
-           '<p class="ms-footer__product">' + product + " © "
-           + str(year) + "</p>"
-           '<p>By <a href="https://certifiable.media">Certifiable '
-           "Media</a></p>"
-           "<p>Certifiably creative.</p></div>")
-    return head + own + tail[end + len("</div>"):]
-
-
-def kit_ui():
-    """The kit's footer markup and styles, rendered
-    once per build by node from the pinned copy."""
-    if not _KIT_UI:
-        req = {"dir": KIT_UI_DIR.replace(os.sep, "/"),
-               "footer": {"product": "Actually Free",
-                          "year": datetime.datetime.now(
-                              datetime.timezone.utc).year,
-                          "links": FOOTER_LINKS,
-                          "above": FOOTER_ABOVE}}
-        out = subprocess.run(
-            ["node", "--input-type=module", "-e", _KIT_UI_SCRIPT],
-            input=json.dumps(req), capture_output=True, text=True,
-            encoding="utf-8", timeout=60)
-        if out.returncode != 0:
-            raise SystemExit("app-kit ui-memberspark could not render: "
-                             + out.stderr.strip())
-        rendered = json.loads(out.stdout)
-        rendered["footer"] = _own_closing(rendered["footer"],
-                                          req["footer"]["product"],
-                                          req["footer"]["year"])
-        _KIT_UI.update(rendered)
-    return _KIT_UI
-
-
-# The site's own words, standing above the kit's closing block
-# (MS-LOOK-37): what the directory is, the fine print, its own
-# links, the geek-mode trimmings and the counting line.
-FOOTER_ABOVE = f"""<p class="about"><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac, iPhone and web apps that are
-    actually free. Every app is checked before listing: no ads, no purchases, no subscriptions,
-    no trials, no nagging and no surprise bundles.
-    If an app breaks the promise, report it and we'll take a look.</p>
-    <p class="fine-print"><strong>The fine print:</strong> We don't own these apps (except QR Cards).
-    Not every store is equally trustworthy &mdash; download with judgment, use at your own risk.</p>
-    <p class="footer-links">
-      <a href="/suggest">Suggest an app</a> &middot;
-      <a href="/what-is-free">What Is Free?</a> &middot;
-      <a href="/">Directory</a> &middot;
-      <a href="/app/{QR_CARDS_SLUG}.html">QR Cards</a>
-    </p>
-    <p class="geek-webring" aria-hidden="true"><span>&larr; prev</span> &middot; <button id="random-app" type="button">random</button> &middot; <span>next &rarr;</span></p>
-    <p class="construction" aria-hidden="true"><span>UNDER CONSTRUCTION</span></p>
-    <p class="count-line">We count clicks, not people.</p>"""
-
-
 def site_footer(forms):
-    return f"""<div class="site-footer">
+    """Footer shared by every page: one row of links, the bar, the
+    three closing lines (CM-LOOK-22, 23). The webring and the
+    construction sign show in geek mode only."""
+    year = datetime.datetime.now(datetime.timezone.utc).year
+    return f"""<footer class="site-footer">
   <div class="footer-inner">
-{kit_ui()["footer"]}
+    <p class="foot-links"><a href="/about">About</a><a href="/terms">Terms</a><a href="/suggest">Feedback</a><a href="/what-is-free">What Is Free?</a></p>
+    <div class="foot-geek">
+      <p class="geek-webring"><span>&larr; prev</span> &middot; <button id="random-app" type="button">random</button> &middot; <span>next &rarr;</span></p>
+      <p class="construction" aria-hidden="true"><span>UNDER CONSTRUCTION</span></p>
+    </div>
+    {cm_bar("foot-bar")}
+    <div class="foot-lines">
+      <p class="foot-brand">Actually Free © {year}</p>
+      <p class="foot-made">Made by <a href="https://certifiable.media">Certifiable Media</a> <img src="/assets/flag-ca.svg" alt="Canada" width="24" height="12"></p>
+      <p class="foot-tag">Certifiably creative.</p>
+    </div>
   </div>
-</div>
+</footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/app.js"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("/sw.js").catch(function(){{}});}}</script>"""
@@ -1608,9 +1491,10 @@ def build_about(forms):
     <div class="detail-head">
       <div>
         <h1>About Actually Free</h1>
-        <p class="cat">A hand-curated directory of apps that are actually free. What we mean by that is on <a href="/what-is-free">What Is Free?</a>.</p>
+        <p class="cat">What we mean by free is on <a href="/what-is-free">What Is Free?</a>.</p>
       </div>
     </div>
+    <p><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac, iPhone and web apps that are actually free. Every app is checked before listing: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles. If an app breaks the promise, report it and we'll take a look.</p>
     <h2>Who made this</h2>
     <p>Actually Free is made by Certifiable Media on Vancouver Island, Canada. {CANADA_FLAG_SVG}</p>
     <p>Crafted by makers, for makers.</p>
@@ -1647,9 +1531,50 @@ def build_help(forms):
     <p>Every app's page has a button to report a problem with that listing. If an app starts charging or showing ads, tell us there and we'll re-check it.</p>
     <h2>Adding an app</h2>
     <p>Use <a href="/suggest">Suggest an app</a>. What counts as free is on <a href="/what-is-free">What Is Free?</a>.</p>
+    <h2>The rules and your privacy</h2>
+    <p><a href="/terms">Terms of Use</a></p>
     <h2>Anything else</h2>
     <p>Send it through <a href="/suggest">the feedback form</a>; it reaches the people who run the site.</p>
   </article>
+</main>
+{site_footer(forms)}
+</body>
+</html>
+"""
+
+
+# The day the terms last materially changed (EV-HELP-15), not the
+# day of the build. Move it only when what a reader must do, or what
+# happens to them or to what they send, changes.
+TERMS_UPDATED = "December 26, 2026"
+
+
+def build_terms(forms):
+    return f"""<!DOCTYPE html>
+<html lang="en" data-mode="playful" data-theme="default">
+{head("Terms of Use",
+      "The Terms of Use for Actually Free, including what a visit and a message mean for your privacy.",
+      og_path="terms")}
+<body>
+{site_header()}
+<main class="detail terms">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/help">Help</a> <span aria-hidden="true">›</span> <span aria-current="page">Terms of Use</span></nav>
+  <h1>Terms of Use</h1>
+  <p>These are the Terms of Use for Actually Free.</p>
+  <p>Last updated {TERMS_UPDATED}</p>
+  <h2>The apps</h2>
+  <p>We don't own the apps listed here, except those marked &ldquo;Made by us&rdquo;. Each one belongs to its maker.</p>
+  <h2>Other sites and stores</h2>
+  <p>Links lead to other people's sites and stores. Their own terms and privacy rules apply there.</p>
+  <h2>Before you install</h2>
+  <p>We check apps before we list them, but we have not installed or tested them all, and apps change. Read what you are installing. You download and use apps at your own risk.</p>
+  <h2>Suggestions and reports</h2>
+  <p>You may send us an app's name, a link to it, and a note on why it is free or what is wrong. Don't send private information about yourself or anyone else, or anything unlawful or abusive. We may use what you send to change the directory. We don't promise a reply or a change.</p>
+  <h2>Privacy</h2>
+  <p>We count clicks, not people. We set no cookies, ask for no account and do not learn your name.</p>
+  <p>When you open a page, we record the page, the site you came from, the time, and the country, region and city your connection points to. To count a visitor once a day, your internet address and browser details are turned into a code that changes every day. The address itself is not stored with your visit.</p>
+  <p>When you send a suggestion or a report, we receive what you typed, the page it is about and the time. Your internet address is held for about an hour to limit spam. We normally keep messages for about six months.</p>
+  <p>Your own browser keeps your theme, your Playful or Geek choice, your filters, when you last sent a message and copies of pages so they open offline. The company that hosts the site sees your internet address in order to send you its pages.</p>
 </main>
 {site_footer(forms)}
 </body>
@@ -1719,7 +1644,8 @@ def build_sitemap(apps):
             f"  <url><loc>{SITE_URL}/suggest</loc><lastmod>{site_date}</lastmod></url>",
             f"  <url><loc>{SITE_URL}/what-is-free</loc><lastmod>{site_date}</lastmod></url>",
             f"  <url><loc>{SITE_URL}/about</loc><lastmod>{site_date}</lastmod></url>",
-            f"  <url><loc>{SITE_URL}/help</loc><lastmod>{site_date}</lastmod></url>"]
+            f"  <url><loc>{SITE_URL}/help</loc><lastmod>{site_date}</lastmod></url>",
+            f"  <url><loc>{SITE_URL}/terms</loc><lastmod>{site_date}</lastmod></url>"]
     # The hub pages (issue #52): they render the whole catalogue's
     # data, so they carry the site date like the home page.
     groups = subcategory_groups(apps)
@@ -1805,6 +1731,12 @@ CSS_CONTENT = r"""
 
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; } /* no horizontal scrolling, ever */
+/* The column stands in the same place whether or not the page
+   scrolls (CM-LOOK-25). Header, content and footer share one column
+   width, narrower on reading pages (CM-LOOK-21). */
+html { scrollbar-gutter: stable; }
+body { --col: 1100px; }
+body:has(> main.detail) { --col: 760px; }
 body {
   margin: 0;
   font-family: var(--font);
@@ -1815,80 +1747,57 @@ body {
 }
 a { color: var(--accent); }
 
-/* ---------- header ---------- */
-/* The Standards' 56px header band (#61): the height holds the
-   border, in both modes, at every width; everything inside is
-   sized to fit one row. */
+/* ---------- header (CM-LOOK-18 to 28) ---------- */
+/* A 56px band (#61): a row of 44px controls over the 5px bar. */
 .site-header {
   background: var(--header-bg);
-  border-bottom: 1px solid var(--card-edge);
   position: sticky;
   top: 0;
   z-index: 50;
-  box-sizing: border-box;
   height: 56px;
 }
 .header-inner {
-  max-width: 1100px;
+  max-width: var(--col);
   height: 100%;
   margin: 0 auto;
   padding: 0 16px;
-  box-sizing: border-box;
   display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: nowrap;
+  flex-direction: column;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand img { width: 42px; height: 42px; border-radius: 10px; box-shadow: var(--shadow); }
-.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-.brand-text strong { font-size: 1.2rem; letter-spacing: 0.2px; color: var(--accent); }
-.brand-text em { font-style: normal; font-size: 0.78rem; color: var(--muted); }
-/* QR Cards as an Android-style home-screen app icon, next to the switchers */
-.qr-appicon {
-  margin-left: auto;
-  display: flex; flex-direction: column; align-items: center; gap: 1px;
-  text-decoration: none; color: var(--ink);
-  padding: 2px 6px; border-radius: 10px;
+.header-row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 16px; }
+.cm-bar { display: flex; flex: none; height: 5px; border-radius: 999px; overflow: hidden; }
+.cm-bar span { flex: 1 1 0; }
+.brand { display: flex; flex: none; align-items: center; gap: 8px; min-height: 44px; color: var(--brand-ink, var(--ink)); text-decoration: none; font-weight: 700; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: var(--shadow); }
+.brand-title { font-size: 1.2rem; line-height: 1.2; white-space: nowrap; }
+.head-right { margin-left: auto; display: flex; flex: none; align-items: center; gap: 8px; }
+.switcher { display: flex; border: 1px solid var(--card-edge); border-radius: 999px; overflow: hidden; }
+.switcher button, #theme-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
-.qr-appicon:hover { background: var(--accent-soft); }
-.qr-appicon-glyph {
-  width: 32px; height: 32px; border-radius: 8px;
-  background: #ffffff; border: 1px solid var(--card-edge);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow); overflow: hidden;
-}
-.qr-appicon-glyph svg { width: 26px; height: 26px; display: block; }
-.qr-appicon-label { font-size: 0.62rem; font-weight: 600; line-height: 1.2; color: var(--muted); white-space: nowrap; }
-/* Help in the header (the Standards' header-help, #61): a round
-   question mark that opens the Help section of What Is Free. */
-.header-help {
-  flex: none;
+.switcher button { font-size: 0.78rem; font-weight: 600; min-width: 44px; height: 44px; padding: 0 11px; }
+.switcher button.on { background: var(--ink); color: var(--bg); }
+#theme-btn { width: 44px; height: 44px; padding: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+#theme-btn svg { width: 22px; height: 22px; display: block; }
+#theme-btn span { display: none; }
+:root[data-theme="default"] #theme-btn [data-next-icon="light"],
+:root[data-theme="light"] #theme-btn [data-next-icon="dark"],
+:root[data-theme="dark"] #theme-btn [data-next-icon="default"] { display: block; }
+/* Help: a 44px target whose ring ends on the text margin. */
+.header-help { width: 44px; height: 44px; display: flex; align-items: center; justify-content: flex-end; color: var(--ink); text-decoration: none; }
+.header-help span {
   width: 30px; height: 30px; border-radius: 999px;
   border: 1px solid var(--card-edge);
   display: flex; align-items: center; justify-content: center;
   font-weight: 700; font-size: 0.95rem; line-height: 1;
-  color: var(--muted); text-decoration: none;
 }
-.header-help:hover { background: var(--accent-soft); color: var(--ink); }
-.switchers { display: flex; gap: 8px; }
-.switcher { display: flex; border: 1px solid var(--card-edge); border-radius: 999px; overflow: hidden; }
-.switcher button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 7px 11px;
-  cursor: pointer;
-}
-.switcher button.on { background: var(--ink); color: var(--bg); }
-/* Icon-only theme buttons (FundingSpark's half-circle / sun / moon) */
-.switcher.theme-switcher button { padding: 6px 9px; line-height: 0; }
-.switcher.theme-switcher button svg { width: 20px; height: 20px; display: block; }
+.header-help:hover span { background: var(--accent-soft); }
 /* ---------- layout ---------- */
-main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+main { max-width: var(--col); margin: 0 auto; padding: 20px 16px 48px; }
 .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0.2em 0 0.1em; }
 .tagline { color: var(--muted); font-size: 1.05rem; margin: 0 0 1em; overflow: hidden; }
 
@@ -2228,7 +2137,13 @@ a.store-badge:hover { filter: brightness(0.96); }
 }
 
 /* ---------- detail page ---------- */
-.detail { max-width: 760px; }
+/* ---------- breadcrumb and Terms of Use (EV-HELP-2) ---------- */
+.terms { padding-top: 4px; }
+.terms h1 { font-size: 1.6rem; margin: 4px 0 12px; }
+.terms h2 { font-size: 1.05rem; margin: 22px 0 8px; }
+.terms a { color: var(--ink); }
+.crumbs { font-size: 0.9rem; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .back { text-decoration: none; font-weight: 600; }
 .detail-card {
   background: var(--card);
@@ -2331,15 +2246,24 @@ a.store-badge:hover { filter: brightness(0.96); }
 .af-thanks { font-weight: 600; color: var(--good); }
 .feedback-off { color: var(--muted); font-style: italic; }
 
-/* ---------- footer ---------- */
-.site-footer { border-top: 1px solid var(--card-edge); background: var(--header-bg); }
-.footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-.about { max-width: 640px; color: var(--muted); font-size: 0.92rem; }
-.fine-print { max-width: 640px; color: var(--muted); font-size: 0.85rem; }
-.footer-links { font-size: 0.92rem; }
-.count-line { color: var(--muted); font-size: 0.85rem; font-style: italic; }
-.geek-webring, .construction { display: none; }
-
+/* ---------- footer (CM-LOOK-20 to 24) ---------- */
+.site-footer { border-top: 1px solid var(--card-edge); background: var(--card); color: var(--muted); }
+.footer-inner {
+  max-width: var(--col); margin: 0 auto; padding: 20px 16px 28px;
+  display: flex; flex-direction: column; gap: 12px;
+  font-size: 13.5px; line-height: 18px; text-align: left;
+}
+.footer-inner p { margin: 0; }
+/* Rows stand 26px apart so wrapped links' 44px targets never overlap. */
+.foot-links { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 26px; }
+/* 44px to tap without adding height to the line. */
+.foot-links a, .foot-made a, .geek-webring button { display: inline-block; padding: 13px 0; margin: -13px 0; line-height: 18px; }
+.foot-made a { color: inherit; }
+.foot-made img { vertical-align: -2px; margin-left: 3px; }
+.foot-lines { display: flex; flex-direction: column; gap: 2px; }
+.foot-brand { font-weight: 700; }
+.foot-tag { font-style: italic; }
+.foot-geek { display: none; }
 /* ================================================================
    GEEK MODE — full 2000s internet skin over the same markup.
    The comedy lives in the chrome; content stays readable.
@@ -2377,7 +2301,9 @@ a.store-badge:hover { filter: brightness(0.96); }
   --on-accent: #00001a;
 }
 :root[data-mode="geek"] .site-header { border-bottom: 3px ridge #7df9ff; }
-:root[data-mode="geek"] .brand-text strong { font-family: "Times New Roman", serif; color: #ffe97a; }
+:root[data-mode="geek"] .cm-bar { display: none; }
+:root[data-mode="geek"] .brand-title { font-family: "Times New Roman", serif; }
+:root[data-mode="geek"]:not([data-theme="light"]) .site-header { --brand-ink: #ffe97a; }
 :root[data-mode="geek"] .tagline { overflow: hidden; white-space: nowrap; }
 :root[data-mode="geek"] .marquee-text {
   display: inline-block;
@@ -2419,12 +2345,12 @@ a.store-badge:hover { filter: brightness(0.96); }
 :root[data-mode="geek"] .needs-review { border-radius: 0; }
 :root[data-mode="geek"] .made-by-us { border-radius: 0; }
 :root[data-mode="geek"] .site-footer { border-top: 3px ridge #7df9ff; }
-:root[data-mode="geek"] .geek-webring { display: block; text-align: center; color: var(--muted); }
+:root[data-mode="geek"] .foot-geek { display: flex; flex-direction: column; gap: 12px; }
 :root[data-mode="geek"] .geek-webring button {
-  font: inherit; color: var(--accent); background: none; border: none;
-  text-decoration: underline; cursor: pointer; padding: 0;
+  font: inherit; color: var(--accent); background: none; border-width: 0;
+  text-decoration: underline; cursor: pointer;
 }
-:root[data-mode="geek"] .construction { display: block; text-align: center; margin: 14px 0 4px; }
+:root[data-mode="geek"] .construction { line-height: 30px; }
 :root[data-mode="geek"] .construction span {
   font-weight: 800; letter-spacing: 2px; color: #000;
   background: repeating-linear-gradient(45deg, #ffe97a 0 14px, #111 14px 28px);
@@ -2438,8 +2364,6 @@ a.store-badge:hover { filter: brightness(0.96); }
 :root[data-mode="geek"] .chip.on, :root[data-mode="geek"] .pill.on {
   background: var(--chip-on); color: #00001a; border: 2px inset #5a5ac8;
 }
-:root[data-mode="geek"] .qr-appicon-glyph { border-radius: 0; }
-:root[data-mode="geek"] .qr-appicon:hover { background: var(--accent-soft); }
 :root[data-mode="geek"] .switcher { border-radius: 0; }
 :root[data-mode="geek"] .switcher button.on { background: #ffe97a; color: #000; }
 
@@ -2467,7 +2391,6 @@ a.store-badge:hover { filter: brightness(0.96); }
   --shadow: none;
   --on-accent: #ffffff;
 }
-:root[data-mode="geek"][data-theme="light"] .brand-text strong,
 :root[data-mode="geek"][data-theme="light"] .hero h1 { color: #5a4a00; }
 :root[data-mode="geek"][data-theme="light"] .marquee-text { color: #0000cc; }
 :root[data-mode="geek"][data-theme="light"] .chip.on,
@@ -2494,50 +2417,32 @@ a.store-badge:hover { filter: brightness(0.96); }
     --shadow: none;
     --on-accent: #ffffff;
   }
-  :root[data-mode="geek"]:not([data-theme="dark"]) .brand-text strong,
+  :root[data-mode="geek"]:not([data-theme="dark"]) .site-header { --brand-ink: initial; }
   :root[data-mode="geek"]:not([data-theme="dark"]) .hero h1 { color: #5a4a00; }
   :root[data-mode="geek"]:not([data-theme="dark"]) .marquee-text { color: #0000cc; }
   :root[data-mode="geek"]:not([data-theme="dark"]) .chip.on,
   :root[data-mode="geek"]:not([data-theme="dark"]) .pill.on { color: #ffffff; }
 }
 
-/* ---------- desktop refinements ---------- */
-@media (min-width: 641px) {
-  /* Playful desktop: the tagline repeats the hero heading, so it goes. Geek keeps it — classic. */
-  :root[data-mode="playful"] .hero .tagline { display: none; }
-}
-
 @media (max-width: 640px) {
-  /* One header row on phones: brand + both toggles side by side, compact.
-     Verified at 390/360/320px viewports: no horizontal overflow, no wrap,
-     header held at the Standards' 56px (#61). The brand name folds to
-     two lines to make room. Horizontal scroll is never acceptable. */
-  .header-inner { gap: 8px; flex-wrap: nowrap; }
-  .switchers { flex-direction: row; align-items: center; gap: 6px; margin-left: auto; }
-  .switcher button { padding: 6px 8px; font-size: 0.72rem; }
-  .switcher.theme-switcher button { padding: 5px 7px; }
-  .qr-appicon { display: none; } /* the QR Cards icon lives in the desktop header only */
-  .brand { gap: 8px; }
-  .brand-text em { display: none; } /* tagline hides on phones to save vertical room */
-  .brand-text strong { font-size: 1rem; }
-  .brand img { width: 36px; height: 36px; }
-  .brand-text strong { line-height: 1.1; }
-  .header-help { width: 28px; height: 28px; }
+  /* One header row on phones: the mode pair becomes one button naming
+     the other mode. */
+  .header-row { gap: 8px; }
+  .head-right { gap: 4px; }
+  .switcher button.on { display: none; }
+  .brand img { width: 34px; height: 34px; }
+  .brand-title { font-size: 1.05rem; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .detail-card { padding: 18px; }
 }
 
 @media (max-width: 360px) {
-  /* The narrowest phones: the brand, both toggles and Help still
-     share one row inside the 56px band (#61). */
-  .header-inner { padding: 0 8px; gap: 4px; }
-  .switchers { gap: 4px; }
-  .switcher button { padding: 5px 5px; }
-  .switcher.theme-switcher button { padding: 4px 4px; }
-  .header-help { width: 26px; height: 26px; }
-  .switcher.theme-switcher button svg { width: 18px; height: 18px; }
-  .brand { gap: 6px; }
-  .brand img { width: 32px; height: 32px; }
+  /* The narrowest phones: name, mode, theme and Help on one row. */
+  .header-row, .head-right { gap: 2px; }
+  .brand { gap: 5px; }
+  .brand img { width: 28px; height: 28px; }
+  .brand-title { font-size: 0.92rem; }
+  .switcher button { padding: 0 5px; font-size: 0.72rem; }
 }
 """
 
@@ -2562,22 +2467,30 @@ JS_CONTENT = r"""
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     try { localStorage.setItem("af-theme", theme); } catch (e) {}
-    document.querySelectorAll('[data-theme]').forEach(function (b) {
-      if (b.tagName === "BUTTON") b.classList.toggle("on", b.getAttribute("data-theme") === theme);
-    });
+    var btn = document.getElementById("theme-btn");
+    if (btn) {
+      var label = "Theme: " + THEME_NAMES[theme] + ". Switch to " + THEME_NAMES[nextTheme(theme)] + ".";
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
   }
+  var THEMES = ["default", "light", "dark"];
+  var THEME_NAMES = { "default": "system", light: "light", dark: "dark" };
+  function nextTheme(theme) { return THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; }
   var savedMode = "playful", savedTheme = "default";
   try {
     savedMode = localStorage.getItem("af-mode") || "playful";
     savedTheme = localStorage.getItem("af-theme") || "default";
   } catch (e) {}
+  if (THEMES.indexOf(savedTheme) < 0) savedTheme = "default";
   applyMode(savedMode);
   applyTheme(savedTheme);
   document.querySelectorAll('button[data-mode]').forEach(function (b) {
     b.addEventListener("click", function () { applyMode(b.getAttribute("data-mode")); });
   });
-  document.querySelectorAll('button[data-theme]').forEach(function (b) {
-    b.addEventListener("click", function () { applyTheme(b.getAttribute("data-theme")); });
+  var themeBtn = document.getElementById("theme-btn");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    applyTheme(nextTheme(root.getAttribute("data-theme")));
   });
 
   /* ---------- feedback ------------------------------------------------
@@ -3347,7 +3260,7 @@ python3 generate.py
 ```
 
 This reads `~/workspace/certifiable-apps/apps-seed.json`, keeps the
-verified listings (`include` + `per-badge` + `free-enough`), adds QR Cards, and emits:
+verified listings (`include` + `per-badge` + `free-enough`), and emits:
 
 - `data/apps.json` — the 79 listings as JSON
 - `index.html` — the directory (tiles render client-side)
@@ -3457,9 +3370,9 @@ def build_sw(build_id):
     return f"""// Actually Free service worker — build {build_id}
 const CACHE = "actually-free-{build_id}";
 const PRECACHE = [
-  "/", "/suggest", "/what-is-free", "/about", "/help", "/manifest.webmanifest",
+  "/", "/suggest", "/what-is-free", "/about", "/help", "/terms", "/manifest.webmanifest",
   "/assets/styles.css", "/assets/app.js", "/assets/config.js",
-  "/assets/icon-192.png", "/assets/icon-512.png"
+  "/assets/icon-192.png", "/assets/icon-512.png", "/assets/flag-ca.svg"
 ];
 self.addEventListener("install", (e) => {{
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -3627,6 +3540,7 @@ def main():
     write("what-is-free.html", build_free_bar(forms))
     write("about.html", build_about(forms))
     write("help.html", build_help(forms))
+    write("terms.html", build_terms(forms))
     not_found_html = build_404(forms)
     write("404.html", not_found_html)
     for app in apps:
@@ -3667,10 +3581,7 @@ def main():
     sitemap_text = build_sitemap(apps)
     write("sitemap.xml", sitemap_text)
     write("robots.txt", ROBOTS)
-    write("assets/styles.css",
-          CSS_CONTENT.strip()
-          + "\n\n/* ---------- app-kit ui-memberspark (issue #65) ---------- */\n"
-          + kit_ui()["css"].strip() + "\n")
+    write("assets/styles.css", CSS_CONTENT.strip() + "\n")
     write("assets/app.js", app_js)
     write("assets/config.js", build_config_js())
     build_pwa_icons()

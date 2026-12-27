@@ -57,8 +57,8 @@ when the full gate is wanted before the push.
   files. The one exception the owner approved (issue #95) is
   proved there too, exactly as wide as it was given: the agent
   reporter's middleware is the only Function, its kit the only
-  kit vendored beside the look, and the app-kit pin names that
-  kit alone.
+  kit vendored, and the app-kit pin names that kit alone. It
+  also proves no account or sign-in code is served (issue #80).
 - The agent reporter kit: `node
   vendor/app-kit/agent-report/test/agent-report.test.mjs` —
   the vendored kit's own suite, run against the vendored copy
@@ -70,11 +70,10 @@ when the full gate is wanted before the push.
   reports nothing for a browser or with no key set, and
   returns the response without waiting for the report
   (issue #95).
-- The look kit: `node test_look_kit.mjs` — it reads the built
-  pages and stylesheet and proves the footer is app-kit
-  ui-memberspark's family footer around the site's own
-  words, and that no account or sign-in code is served
-  (issues #65 and #80).
+- The header and footer: `python3 test_header_footer.py` — it
+  reads every built page, then measures each kind of page in a
+  headless browser at 320, 390 and 1280px, against CM-LOOK-18
+  to 28 and EV-HELP-2 (issues #111 and #112).
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the

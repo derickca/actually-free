@@ -6,10 +6,12 @@ name: WWW redirect rule (actually-free.com zone)
 # redirect phase, before Pages, so the rule answers for the www
 # host while it also stands as a Pages custom domain.
 #
+# The same job also carries the rule that sends the retired QR Cards
+# page to Lit.Fish (issue #112).
+#
 # Modes:
-#   check - probe the repo deploy credential and read the
-#           zone redirect ruleset; change nothing
-#   apply - write the one rule (creating the entrypoint
+#   check - read the zone redirect ruleset; change nothing
+#   apply - write the rules (creating the entrypoint
 #           ruleset when the zone has none), then read it back
 #
 # The credential is handed to the job for this run only.
@@ -34,9 +36,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Probe or apply the www redirect rule
+      - name: Check or apply the redirect rules
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MODE: ${{ inputs.mode }}
         run: python3 .github/scripts/www_redirect.py

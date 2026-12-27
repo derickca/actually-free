@@ -1,13 +1,11 @@
 import json, os, sys, urllib.request, urllib.error
 
 API = "https://api.cloudflare.com/client/v4"
-ACCT = os.environ["CLOUDFLARE_ACCOUNT_ID"]
 ZONE = "fa168315ddcc99d86cbb05b5ee7f21db"  # actually-free.com
 MODE = os.environ.get("MODE", "check")
 ENTRY = f"/zones/{ZONE}/rulesets/phases/http_request_dynamic_redirect/entrypoint"
-REF = "af-www-apex"
 RULE = {
-    "ref": REF,
+    "ref": "af-www-apex",
     "description": "www to the apex (actually-free issue #17)",
     "expression": '(http.host eq "www.actually-free.com")',
     "action": "redirect",
@@ -17,6 +15,22 @@ RULE = {
         "preserve_query_string": True}},
     "enabled": True,
 }
+
+# QR Cards left the directory (issue #112): a saved link goes on to
+# Lit.Fish, which does that job now.
+QR_RULE = {
+    "ref": "af-qr-cards-litfish",
+    "description": "retired QR Cards page to Lit.Fish (actually-free issue #112)",
+    "expression": ('(http.host eq "actually-free.com" and http.request.uri.path in '
+                   '{"/app/derickca-qr-cards" "/app/derickca-qr-cards.html"})'),
+    "action": "redirect",
+    "action_parameters": {"from_value": {
+        "status_code": 301,
+        "target_url": {"value": "https://lit.fish/"},
+        "preserve_query_string": False}},
+    "enabled": True,
+}
+RULES = [RULE, QR_RULE]
 
 def call(method, path, token, body=None):
     data = json.dumps(body).encode() if body is not None else None
@@ -40,21 +54,6 @@ def show(tag, status, payload):
     return ok
 
 tok = os.environ["CLOUDFLARE_API_TOKEN"]
-
-# --- probe: token identity and permission reach ---
-s, d = call("GET", "/user/tokens/verify", tok)
-show("deploy token, user verify route", s, d)
-if d.get("result"):
-    print("  token id:", d["result"].get("id"), "status:", d["result"].get("status"))
-s, d = call("GET", f"/accounts/{ACCT}/tokens/permission_groups", tok)
-show("deploy token, account permission_groups", s, d)
-print("  groups:", len(d.get("result") or []))
-s, d = call("GET", f"/accounts/{ACCT}/tokens", tok)
-show("deploy token, account tokens list", s, d)
-ids = {}
-for t in d.get("result") or []:
-    ids[t["name"]] = t["id"]
-    print("  acct token:", t["id"], "|", t["name"], "|", t.get("status"))
 
 # --- the zone read that decides the route ---
 s, d = call("GET", ENTRY, tok)
@@ -80,8 +79,9 @@ if existing is None:
     print("read refused - not writing blind")
     sys.exit(1)
 
-kept = [r for r in existing if r.get("ref") != REF]
-rules = kept + [RULE]
+ours = [r["ref"] for r in RULES]
+kept = [r for r in existing if r.get("ref") not in ours]
+rules = kept + RULES
 if existing:
     s, d = call("PUT", ENTRY, tok, {"rules": rules})
 else:

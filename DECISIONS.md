@@ -12,3 +12,10 @@ The owner's rulings for this project, in his words. Entries stand under their ru
 - "We shouldn't use exact numbers when talking about items in an app". Later the same day: "this was specific feedback for our directory in actually free."
 
 The working rules drawn from these stand in AGENTS.md, under "The bar for web apps".
+
+## 2026-12-26: header, footer and QR Cards
+
+- The owner: "Let's remove QR Cards from Actually Free directory, header and footer. We are using Lit.Fish now to provide that functionality."
+- The owner: "Geek mode should stay available - it doesn't need to adhere to the CM standards" (recorded as EX-34 in the agents-policy exceptions register).
+- The owner: "there is a large text description of Actually Free at the bottom of our pages. That info should be in About, not on every page."
+- So Playful mode follows the Certifiable Media header and footer standard (CM-LOOK-17 to 28), the footer is the site's own instead of the vendored app-kit one, and the old QR Cards address redirects to Lit.Fish.

@@ -33,23 +33,20 @@
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/">
-      <img id="mascot" src="/assets/mascot-friendly.webp" alt="Actually Guy, the Actually Free mascot" width="56" height="56">
-      <span class="brand-text"><strong>Actually Free</strong><em>Find the free apps they don&#x27;t want you to see.</em></span>
-    </a>
-    <a class="qr-appicon" href="/app/derickca-qr-cards.html" title="QR Cards — a free app we made">
-      <span class="qr-appicon-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2" fill="#0f766e"/><rect x="18" y="4" width="10" height="10" rx="2" fill="#0f766e"/><rect x="4" y="18" width="10" height="10" rx="2" fill="#0f766e"/><rect x="7" y="7" width="4" height="4" rx="1" fill="#ffffff"/><rect x="21" y="7" width="4" height="4" rx="1" fill="#ffffff"/><rect x="7" y="21" width="4" height="4" rx="1" fill="#ffffff"/><rect x="18" y="18" width="3" height="3" fill="#0f766e"/><rect x="23" y="18" width="3" height="3" fill="#0f766e"/><rect x="18" y="23" width="3" height="3" fill="#0f766e"/><rect x="25" y="25" width="3" height="3" fill="#0f766e"/></svg></span>
-      <span class="qr-appicon-label">QR Cards</span>
-    </a>
-    <div class="switchers">
-      <div class="switcher" role="group" aria-label="Site mode">
-        <button data-mode="playful" class="on" title="Playful mode">Playful</button><button data-mode="geek" title="Geek mode: full 2000s internet">Geek</button>
-      </div>
-      <div class="switcher theme-switcher" role="group" aria-label="Color theme">
-        <button data-theme="default" class="on" title="Follow system" aria-label="Follow system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></button><button data-theme="light" title="Light" aria-label="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><button data-theme="dark" title="Dark" aria-label="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <div class="header-row">
+      <a class="brand" href="/">
+        <img id="mascot" src="/assets/mascot-friendly.webp" alt="" width="40" height="40">
+        <span class="brand-title">Actually Free</span>
+      </a>
+      <div class="head-right">
+        <div class="switcher" role="group" aria-label="Site mode">
+          <button type="button" data-mode="playful" class="on" title="Playful mode" aria-label="Playful mode">Playful</button><button type="button" data-mode="geek" title="Geek mode: full 2000s internet" aria-label="Geek mode">Geek</button>
+        </div>
+        <button type="button" id="theme-btn" aria-label="Theme: system. Switch to light." title="Theme: system. Switch to light."><span data-next-icon="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg></span><span data-next-icon="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span><span data-next-icon="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button>
+        <a class="header-help" href="/help" title="Help" aria-label="Help"><span aria-hidden="true">?</span></a>
       </div>
     </div>
-    <a class="header-help" href="/help" title="Help" aria-label="Help"><span aria-hidden="true">?</span></a>
+    <div class="cm-bar head-bar" aria-hidden="true"><span style="background:#a4bc45"></span><span style="background:#00eeb9"></span><span style="background:#07b9a7"></span><span style="background:#372f8f"></span><span style="background:#eb208c"></span><span style="background:#f9552c"></span><span style="background:#fa8c2e"></span></div>
   </div>
 </header>
 <main class="detail">
@@ -102,7 +99,7 @@
 <li><a href="/app/powertoys-windows">PowerToys</a> <span class="hub-meta">Windows</span></li>
 <li><a href="/app/qalculate-windows">Qalculate</a> <span class="hub-meta">Windows</span></li>
 <li><a href="/app/com-jherkenhoff-qalculate">Qalculate!</a> <span class="hub-meta">Android</span></li>
-<li><a href="/app/derickca-qr-cards">QR Cards</a> <span class="hub-meta">Android</span></li>
+<li><a href="/app/rapid-crc-unicode-windows">Rapid CRC Unicode</a> <span class="hub-meta">Windows</span></li>
 </ul></div>
     <h2>Something wrong?</h2>
     <p class="feedback-note">Reports go to a human review queue. No timeline promised
@@ -133,25 +130,21 @@
     </div>
   </article>
 </main>
-<div class="site-footer">
+<footer class="site-footer">
   <div class="footer-inner">
-<footer class="ms-footer" data-ak-ui><nav aria-label="Footer"><ul class="ms-footer__links"><li><a href="/about">About</a></li><li><a href="/suggest">Feedback</a></li><li><a href="/help">Help</a></li></ul></nav><div class="ms-footer__above"><p class="about"><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac, iPhone and web apps that are
-    actually free. Every app is checked before listing: no ads, no purchases, no subscriptions,
-    no trials, no nagging and no surprise bundles.
-    If an app breaks the promise, report it and we'll take a look.</p>
-    <p class="fine-print"><strong>The fine print:</strong> We don't own these apps (except QR Cards).
-    Not every store is equally trustworthy &mdash; download with judgment, use at your own risk.</p>
-    <p class="footer-links">
-      <a href="/suggest">Suggest an app</a> &middot;
-      <a href="/what-is-free">What Is Free?</a> &middot;
-      <a href="/">Directory</a> &middot;
-      <a href="/app/derickca-qr-cards.html">QR Cards</a>
-    </p>
-    <p class="geek-webring" aria-hidden="true"><span>&larr; prev</span> &middot; <button id="random-app" type="button">random</button> &middot; <span>next &rarr;</span></p>
-    <p class="construction" aria-hidden="true"><span>UNDER CONSTRUCTION</span></p>
-    <p class="count-line">We count clicks, not people.</p></div><div class="ms-footer__bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ms-footer__closing"><p class="ms-footer__product">Actually Free © 2026</p><p>By <a href="https://certifiable.media">Certifiable Media</a></p><p>Certifiably creative.</p></div></footer>
+    <p class="foot-links"><a href="/about">About</a><a href="/terms">Terms</a><a href="/suggest">Feedback</a><a href="/what-is-free">What Is Free?</a></p>
+    <div class="foot-geek">
+      <p class="geek-webring"><span>&larr; prev</span> &middot; <button id="random-app" type="button">random</button> &middot; <span>next &rarr;</span></p>
+      <p class="construction" aria-hidden="true"><span>UNDER CONSTRUCTION</span></p>
+    </div>
+    <div class="cm-bar foot-bar" aria-hidden="true"><span style="background:#a4bc45"></span><span style="background:#00eeb9"></span><span style="background:#07b9a7"></span><span style="background:#372f8f"></span><span style="background:#eb208c"></span><span style="background:#f9552c"></span><span style="background:#fa8c2e"></span></div>
+    <div class="foot-lines">
+      <p class="foot-brand">Actually Free © 2026</p>
+      <p class="foot-made">Made by <a href="https://certifiable.media">Certifiable Media</a> <img src="/assets/flag-ca.svg" alt="Canada" width="24" height="12"></p>
+      <p class="foot-tag">Certifiably creative.</p>
+    </div>
   </div>
-</div>
+</footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/app.js"></script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
