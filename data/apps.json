@@ -35377,7 +35377,7 @@
   "icon_svg": null,
   "icon": "assets/icons/lit.fish.web.png",
   "subcategory": "Internet",
-  "description": "Shorten a link, build a one-page site from a ready-made design, and keep your QR cards on hand.",
+  "description": "Shorten a link, build a one-page site from a ready-made design, and make QR codes for things like your contact details or guest Wi-Fi.",
   "stores": {
    "play": null,
    "fdroid": false,
