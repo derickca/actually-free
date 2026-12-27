@@ -78,6 +78,12 @@ when the full gate is wanted before the push.
   checks every page and the service worker ask for the styles
   and scripts by an address that changes with their content
   (issue #116).
+- The filters: `python3 test_filters.py` — it taps every filter
+  choice on every platform; none may show an empty list
+  (issue #118).
+- The saved copy: `node test_saved_copy.mjs` — pages come from
+  the network first, and a phone with an old copy mends itself
+  (issue #117). Its browser part needs Playwright.
 - The results reporter: `python3 test_reporter.py` — it
   drives tools/reporter.py against a local stub intake: the
   declaration and report shapes, the event windows, the

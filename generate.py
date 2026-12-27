@@ -3107,12 +3107,12 @@ __PLATFORM_NAMES__
       b.addEventListener("click", function () { togglePill(b, store, kind); });
       row.appendChild(b);
     });
-    if (!any) row.style.display = "none";
+    row.style.display = any ? "" : "none";
   }
 
   function renderCategories() {
     var seen = {};
-    state.apps.forEach(function (a) { seen[a.category] = true; });
+    platformApps().forEach(function (a) { seen[a.category] = true; });
     var cats = Object.keys(seen).sort(function (x, y) {
       return x.toLowerCase().localeCompare(y.toLowerCase());
     });
@@ -3129,14 +3129,40 @@ __PLATFORM_NAMES__
     });
   }
 
+  /* The filters offer only what the chosen platform has, so no choice
+     leads to an empty list (issue #118). */
+  function platformApps() {
+    return state.apps.filter(function (a) {
+      return !state.platform || (a.platform || "android") === state.platform;
+    });
+  }
+  function hasAttr(k) { return platformApps().some(function (a) { return attrMatches(a, k); }); }
+  function hasStore(k) { return platformApps().some(function (a) { return a.stores && a.stores[k]; }); }
+
   function renderFilters() {
+    var subs = {};
+    platformApps().forEach(function (a) {
+      if (a.subcategory) (subs[a.category] = subs[a.category] || {})[a.subcategory] = true;
+    });
+    state.subcats = {};
+    Object.keys(subs).forEach(function (c) {
+      state.subcats[c] = Object.keys(subs[c]).sort(function (x, y) {
+        return x.toLowerCase().localeCompare(y.toLowerCase());
+      });
+    });
+    /* A choice the platform does not have is let go. */
+    if (state.cat && !platformApps().some(function (a) { return a.category === state.cat; })) state.cat = "";
+    if ((state.subcats[state.cat] || []).indexOf(state.subcat) < 0) state.subcat = "";
+    Object.keys(state.attrs).forEach(function (k) { if (!hasAttr(k)) delete state.attrs[k]; });
+    Object.keys(state.stores).forEach(function (k) { if (!hasStore(k)) delete state.stores[k]; });
     renderCategories();
-    renderPills("attr-pills", DEFS.attrs, "data-attr", function (k) {
-      return state.apps.some(function (a) { return attrMatches(a, k); });
-    }, state.attrs, "attr");
-    renderPills("store-pills", DEFS.stores, "data-store", function (k) {
-      return state.apps.some(function (a) { return a.stores && a.stores[k]; });
-    }, state.stores, "store");
+    renderPills("attr-pills", DEFS.attrs, "data-attr", hasAttr, state.attrs, "attr");
+    renderPills("store-pills", DEFS.stores, "data-store", hasStore, state.stores, "store");
+    syncControls();
+    subRow.innerHTML = subChipsHtml(state.subcats[state.cat] || []);
+    bindSubChips();
+    lastSubCat = state.cat;
+    renderSubcats();
   }
 
   /* The static "All" category button lives in the shell; the rest render. */
@@ -3149,6 +3175,8 @@ __PLATFORM_NAMES__
       b.classList.add("on");
       state.platform = b.getAttribute("data-platform");
       state.platformChosen = true;
+      state.query = searchInput.value;
+      renderFilters();
       render();
     });
   });
@@ -3195,44 +3223,13 @@ __PLATFORM_NAMES__
           state.platform = detected;
         }
       }
-      /* A restored category that no longer exists (stale after a data
-         update) resets instead of showing an empty grid. */
-      if (state.cat && !apps.some(function (a) { return a.category === state.cat; })) {
-        state.cat = ""; state.subcat = "";
-      }
       /* A platform with no listings keeps its segment out of sight. */
       document.querySelectorAll('#platform-seg .seg[data-platform]').forEach(function (seg) {
         var p = seg.getAttribute("data-platform");
         if (!p) return;
         seg.style.display = apps.some(function (a) { return a.platform === p; }) ? "" : "none";
       });
-      /* Build the subcategory chip map from the fetched data itself:
-         count per (category, subcategory), most apps first, then A-Z.
-         One payload drives both chips and tiles, so they cannot disagree. */
-      var counts = {};
-      apps.forEach(function (a) {
-        var sub = a.subcategory || "";
-        if (!sub) return;
-        var k = a.category + "\u0000" + sub;
-        counts[k] = (counts[k] || 0) + 1;
-      });
-      state.subcats = {};
-      Object.keys(counts).forEach(function (k) {
-        var i = k.indexOf("\u0000");
-        var c = k.slice(0, i), s = k.slice(i + 1);
-        (state.subcats[c] = state.subcats[c] || []).push([s, counts[k]]);
-      });
-      Object.keys(state.subcats).forEach(function (c) {
-        /* Subcategory filters sort alphabetically, left to right. */
-        state.subcats[c].sort(function (x, y) {
-          var a = x[0].toLowerCase(), b = y[0].toLowerCase();
-          return a < b ? -1 : (a > b ? 1 : 0);
-        });
-        state.subcats[c] = state.subcats[c].map(function (p) { return p[0]; });
-      });
       renderFilters();
-      syncControls();
-      renderSubcats();
       render();
     })
     .catch(function () {
@@ -3389,9 +3386,11 @@ MANIFEST = """{
 
 
 def build_sw(build_id):
-    """Cache-first service worker: installed pages work offline."""
+    """Service worker: pages and app data come from the network, the
+    saved copy is for offline (issue #117). Styles, scripts and icons
+    come from the saved copy first."""
     return f"""// Actually Free service worker — build {build_id}
-const CACHE = "actually-free-{build_id}";
+const CACHE = "actually-free-v2-{build_id}";
 const PRECACHE = [
   "/", "/suggest", "/what-is-free", "/about", "/help", "/terms", "/manifest.webmanifest",
   "{asset_url("styles.css")}", "{asset_url("app.js")}", "{asset_url("config.js")}",
@@ -3400,25 +3399,43 @@ const PRECACHE = [
 self.addEventListener("install", (e) => {{
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, {{ cache: "reload" }})))).then(() => self.skipWaiting()));
 }});
+// Caches from before v2 could hold a new page with old styles: pages
+// opened from one load again, once. The form page is left alone.
 self.addEventListener("activate", (e) => {{
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {{
+    const keys = (await caches.keys()).filter((k) => k !== CACHE);
+    const old = keys.some((k) => /^actually-free-\\d/.test(k));
+    await Promise.all(keys.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (!old) return;
+    const open = await self.clients.matchAll({{ type: "window" }});
+    open.filter((c) => !c.url.includes("/suggest"))
+      .forEach((c) => c.navigate(c.url).catch(() => {{}}));
+  }})());
 }});
+const save = (req, res) => {{
+  if (res.ok) {{
+    const copy = res.clone();
+    caches.open(CACHE).then((c) => c.put(req, copy));
+  }}
+  return res;
+}};
 self.addEventListener("fetch", (e) => {{
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
+  const page = e.request.mode === "navigate";
+  if (page || u.pathname.startsWith("/data/")) {{
+    e.respondWith(
+      fetch(e.request, page ? {{}} : {{ cache: "no-cache" }})
+        .then((res) => save(e.request, res))
+        .catch(() => caches.match(e.request)
+          .then((hit) => hit || (page ? caches.match("/") : Response.error())))
+    );
+    return;
+  }}
   e.respondWith(
-    caches.match(e.request).then((hit) => {{
-      if (hit) return hit;
-      return fetch(e.request, e.request.mode === "navigate" ? {{}} : {{ cache: "no-cache" }}).then((res) => {{
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      }}).catch(() => caches.match("/"));
-    }})
+    caches.match(e.request).then((hit) => hit ||
+      fetch(e.request, {{ cache: "no-cache" }}).then((res) => save(e.request, res)))
   );
 }});
 """
