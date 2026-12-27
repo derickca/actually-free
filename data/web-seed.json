@@ -28,6 +28,32 @@
   }
  },
  {
+  "name": "A Dark Room",
+  "package": "a.dark.room.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "RPG",
+  "description": "Minimalist text adventure that keeps opening up. Starts with one button and turns into something much bigger.",
+  "official_url": "https://adarkroom.doublespeakgames.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://adarkroom.doublespeakgames.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "AI Predictions",
   "package": "ai.predictions.web",
   "platform": "web",
@@ -166,6 +192,32 @@
   }
  },
  {
+  "name": "Back Of Your Hand",
+  "package": "back.of.your.hand.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Educational",
+  "description": "Find the streets around any place. See how well you really know your own neighbourhood.",
+  "official_url": "https://backofyourhand.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://backofyourhand.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Background Removal (Transformers.js)",
   "package": "background.removal.transformers.js.web",
   "platform": "web",
@@ -299,6 +351,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://catcopter.com",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Cboard",
+  "package": "cboard.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Accessibility",
+  "description": "A talking picture board for people who cannot speak. A speech aid that costs nothing and opens on any tablet.",
+  "official_url": "https://app.cboard.io/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://app.cboard.io/",
    "method": "official-site"
   }
  },
@@ -525,6 +603,58 @@
   }
  },
  {
+  "name": "Cover Your Tracks",
+  "package": "cover.your.tracks.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Privacy",
+  "description": "See how trackers recognise your browser. It tells you in one click that your browser is unique.",
+  "official_url": "https://coveryourtracks.eff.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://coveryourtracks.eff.org/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Crosshare",
+  "package": "crosshare.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Solve and make crosswords. Free crosswords, and you can publish your own.",
+  "official_url": "https://crosshare.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://crosshare.org/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "CubeMage",
   "package": "cubemage.web",
   "platform": "web",
@@ -579,6 +709,58 @@
   }
  },
  {
+  "name": "DAREBEE",
+  "package": "darebee.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Health",
+  "description": "Free printable workouts and training plans. A large workout library paid for by donations.",
+  "official_url": "https://darebee.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://darebee.com/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Dasher",
+  "package": "dasher.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Accessibility",
+  "description": "Type by steering into letters. Writing with only a pointer feels like flying.",
+  "official_url": "https://dasher-project.github.io/dasher-web/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://dasher-project.github.io/dasher-web/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Dental Scope",
   "package": "dental.scope.web",
   "platform": "web",
@@ -629,6 +811,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://www.desmos.com/calculator",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Doodad Pattern Generator",
+  "package": "doodad.pattern.generator.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Look",
+  "description": "Make seamless patterns and save them. Shuffle until a wallpaper appears that nobody else has.",
+  "official_url": "https://doodad.dev/pattern-generator/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://doodad.dev/pattern-generator/",
    "method": "official-site"
   }
  },
@@ -770,6 +978,34 @@
   }
  },
  {
+  "name": "Fingerspelling",
+  "package": "fingerspelling.web",
+  "platform": "web",
+  "category": "Utilities",
+  "subcategory": "Language",
+  "description": "Learn the sign alphabet with your webcam. Your hand is the controller and it checks your letters.",
+  "official_url": "https://fingerspelling.xyz/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "webcam"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://fingerspelling.xyz/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "FundingSpark",
   "package": "fundingspark.web",
   "platform": "web",
@@ -798,6 +1034,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://fundingspark.ca/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "GeoTraceroute",
+  "package": "geotraceroute.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Internet",
+  "description": "Watch your data hop across a globe. Seeing the route to a site cross oceans is a delight.",
+  "official_url": "https://geotraceroute.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://geotraceroute.com/",
    "method": "official-site"
   }
  },
@@ -1000,6 +1262,58 @@
   }
  },
  {
+  "name": "Greenfelt",
+  "package": "greenfelt.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Solitaire card games with shared scoreboards. No ads at all.",
+  "official_url": "https://greenfelt.net/freecell",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://greenfelt.net/freecell",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Grimgrains",
+  "package": "grimgrains.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Food",
+  "description": "Illustrated plant-based recipes. Hand-drawn ingredients make it a pleasure to browse.",
+  "official_url": "https://grimgrains.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://grimgrains.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Guitoro",
   "package": "guitoro.web",
   "platform": "web",
@@ -1074,6 +1388,35 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://simedw.com/projects/harness-corp/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "HexGL",
+  "package": "hexgl.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Futuristic 3D racing in the browser. A fast hover racer that runs from a link.",
+  "official_url": "https://hexgl.bkcore.com/play/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://hexgl.bkcore.com/play/",
    "method": "official-site"
   }
  },
@@ -1379,6 +1722,32 @@
   }
  },
  {
+  "name": "Kite (Kagi News)",
+  "package": "kite.kagi.news.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "News",
+  "description": "One daily digest of world news with sources. Read the day once, with sources, and be done.",
+  "official_url": "https://kite.kagi.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://kite.kagi.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Knot Check",
   "package": "knot.check.web",
   "platform": "web",
@@ -1457,6 +1826,59 @@
    "evidence_url": "https://lasergrid.app/",
    "method": "official-site"
   }
+ },
+ {
+  "name": "LibreSpeed",
+  "package": "librespeed.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Internet",
+  "description": "A speed test with no ads. Just the numbers.",
+  "official_url": "https://librespeed.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://librespeed.org/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Lichess",
+  "package": "lichess.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Board",
+  "description": "Chess against people or the computer, with puzzles and lessons. No ads and no account needed.",
+  "official_url": "https://lichess.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://lichess.org/",
+   "method": "official-site"
+  },
+  "sibling": "org.lichess.mobileV2"
  },
  {
   "name": "Linux Command Library",
@@ -1572,6 +1994,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://memes.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "NandGame",
+  "package": "nandgame.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Educational",
+  "description": "Build a computer from logic gates. You wire up a working computer one level at a time.",
+  "official_url": "https://nandgame.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://nandgame.com/",
    "method": "official-site"
   }
  },
@@ -1711,6 +2159,58 @@
   }
  },
  {
+  "name": "Open Infrastructure Map",
+  "package": "open.infrastructure.map.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Internet",
+  "description": "The power lines and telecom masts near you. Find the hidden wiring of your own town.",
+  "official_url": "https://openinframap.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://openinframap.org/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Open Tower Defense",
+  "package": "open.tower.defense.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "Tower defence on a map that grows. Each wave uncovers more land to defend.",
+  "official_url": "https://lorgan3.github.io/open-td/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://lorgan3.github.io/open-td/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Opus 5.6 Anatomy",
   "package": "opus.5.6.anatomy.web",
   "platform": "web",
@@ -1761,6 +2261,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://orb.farm",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "PairDrop",
+  "package": "pairdrop.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Files",
+  "description": "Send files between devices on the same network. Like AirDrop for any phone or computer.",
+  "official_url": "https://pairdrop.net/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://pairdrop.net/",
    "method": "official-site"
   }
  },
@@ -1819,6 +2345,32 @@
   "sibling": "pixelorama.windows"
  },
  {
+  "name": "PlayStrategy",
+  "package": "playstrategy.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Board",
+  "description": "Draughts, mancala, Othello and other board games. Play bots, friends or strangers.",
+  "official_url": "https://playstrategy.org/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://playstrategy.org/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "printmytoy.app",
   "package": "printmytoy.app.web",
   "platform": "web",
@@ -1844,6 +2396,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://printmytoy.app",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Raddle",
+  "package": "raddle.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Puzzle",
+  "description": "Daily word ladder with riddle clues. A word ladder where the clues are the puzzle.",
+  "official_url": "https://raddle.quest/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://raddle.quest/",
    "method": "official-site"
   }
  },
@@ -2142,6 +2720,32 @@
   }
  },
  {
+  "name": "Spliit",
+  "package": "spliit.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Finance",
+  "description": "Split shared expenses with friends, no account. A bill splitter without limits or upsells.",
+  "official_url": "https://spliit.app/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://spliit.app/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Squoosh",
   "package": "squoosh.web",
   "platform": "web",
@@ -2299,6 +2903,32 @@
   }
  },
  {
+  "name": "Subtitle Edit online",
+  "package": "subtitle.edit.online.web",
+  "platform": "web",
+  "category": "Media",
+  "subcategory": "Video",
+  "description": "Fix and retime subtitle files. The well-loved desktop editor, in a tab.",
+  "official_url": "https://www.nikse.dk/subtitleedit/online",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.nikse.dk/subtitleedit/online",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Super Productivity",
   "package": "super.productivity.web",
   "platform": "web",
@@ -2403,6 +3033,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://talus.tersa.tech/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "TestUFO",
+  "package": "testufo.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Monitor",
+  "description": "See your screen refresh and motion blur. Flying saucers show what your monitor can really do.",
+  "official_url": "https://www.testufo.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.testufo.com/",
    "method": "official-site"
   }
  },
@@ -2653,6 +3309,61 @@
   }
  },
  {
+  "name": "Timevault",
+  "package": "timevault.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Security",
+  "description": "Lock a message until a future date. Not even you can open it early.",
+  "official_url": "https://timevault.pages.dev/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://timevault.pages.dev/",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Tiny Little Office",
+  "package": "tiny.little.office.web",
+  "platform": "web",
+  "category": "Productivity",
+  "subcategory": "Office",
+  "description": "Small office suite that lives in your browser. Writer, sheet, slides and drawing with no login.",
+  "official_url": "https://tinylittleoffice.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Fable 5.1"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://tinylittleoffice.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Tiny SFO",
   "package": "tiny.sfo.web",
   "platform": "web",
@@ -2761,6 +3472,61 @@
   }
  },
  {
+  "name": "Universal Paperclips",
+  "package": "universal.paperclips.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Strategy",
+  "description": "Make paperclips until things get strange. Best on a computer.",
+  "official_url": "https://www.decisionproblem.com/paperclips/index2.html",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://www.decisionproblem.com/paperclips/index2.html",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "VDO.Ninja",
+  "package": "vdo.ninja.web",
+  "platform": "web",
+  "category": "Communications",
+  "subcategory": "Phone",
+  "description": "Browser video rooms and camera feeds, no sign-in. Free video calls that can also feed a live stream.",
+  "official_url": "https://vdo.ninja/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "webcam",
+   "microphone"
+  ],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://vdo.ninja/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Voice Composer",
   "package": "voice.composer.web",
   "platform": "web",
@@ -2840,6 +3606,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://www.watched.earth",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "WeatherStar 4000+",
+  "package": "weatherstar.4000.web",
+  "platform": "web",
+  "category": "Lifestyle",
+  "subcategory": "Weather",
+  "description": "US weather the way 1990s cable television showed it, retro screens and all.",
+  "official_url": "https://weatherstar.netbymatt.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://weatherstar.netbymatt.com/",
    "method": "official-site"
   }
  },
@@ -2952,6 +3744,32 @@
   }
  },
  {
+  "name": "Wikitrivia",
+  "package": "wikitrivia.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Educational",
+  "description": "Put historical events in order. Harder than it looks.",
+  "official_url": "https://wikitrivia.tomjwatson.com/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://wikitrivia.tomjwatson.com/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Windows 93",
   "package": "windows.93.web",
   "platform": "web",
@@ -2974,6 +3792,32 @@
   "verification": {
    "checked_at": "2026-12-26",
    "evidence_url": "https://www.windows93.net",
+   "method": "official-site"
+  }
+ },
+ {
+  "name": "Windows answer file generator",
+  "package": "windows.answer.file.generator.web",
+  "platform": "web",
+  "category": "System",
+  "subcategory": "Automate",
+  "description": "Make Windows install itself your way. Skip the setup questions on every new PC.",
+  "official_url": "https://schneegans.de/windows/unattend-generator/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-26",
+   "evidence_url": "https://schneegans.de/windows/unattend-generator/",
    "method": "official-site"
   }
  },

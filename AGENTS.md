@@ -23,6 +23,22 @@ A submission is listed only when it clears all four bars:
 
 There is deliberately no honesty or identity bar: whether a submitter disclosed a relationship to the app cannot be shown either way, because the feedback content cannot be trusted. No bar rests on anything the submission says, including who the submitter claims to be.
 
+### The bar for web apps
+
+The owner's rulings of 2026-12-26 (his words are in DECISIONS.md). They apply to every web app, on top of the promise above. The searches that find web apps follow this section.
+
+1. **Better than what we have.** The question for every new app: is it better than an app we already list, on any platform, in some important way? If not, it is not added.
+2. **One of each kind.** Where several do the same job, only the best is listed: the best chess game, the best card games, the best word games, the best speed test.
+3. **Worth showing someone.** Simple and helpful is fine; simple and boring is not. A game looks great or is really clever. Judge looks from pictures of real play, not a menu.
+4. **No filling shelves.** A thin or empty category stays that way until something good turns up. A search is never given a number to reach.
+5. **Works today, in a browser.** Nothing to install and nothing to host yourself.
+6. **Hardware is a tag, not a refusal.** An app that needs a graphics card, webcam or microphone is listed with that in `needs`.
+7. **Vibe-coded apps are welcome,** new and one-person projects included. They carry `vibe`, and the model in `models`, only where the maker or the project's own history says so.
+8. **Anything on sale is a near miss:** a paid tier, a paid cloud option, credits. A plain donation link is fine. Near misses are kept outside this public repository with the reason, in case the app or the bar changes.
+9. **Descriptions carry no counts** of what an app holds, typed or filled in from data. This rule is for this directory only.
+
+A public submission of a web app clears the four submission bars as well.
+
 ## Deploying
 
 This project follows the fleet's Build and Deploy Principles

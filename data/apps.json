@@ -543,6 +543,55 @@
   "needs": []
  },
  {
+  "name": "A Dark Room",
+  "package": "a.dark.room.web",
+  "slug": "a-dark-room-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/a.dark.room.web.png",
+  "subcategory": "RPG",
+  "description": "Minimalist text adventure that keeps opening up. Starts with one button and turns into something much bigger.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://adarkroom.doublespeakgames.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "A Note",
   "package": "a.note.windows",
   "slug": "a-note-windows",
@@ -4748,6 +4797,55 @@
   "rating_source": null
  },
  {
+  "name": "Back Of Your Hand",
+  "package": "back.of.your.hand.web",
+  "slug": "back-of-your-hand-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/back.of.your.hand.web.png",
+  "subcategory": "Educational",
+  "description": "Find the streets around any place. See how well you really know your own neighbourhood.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://backofyourhand.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Background Removal (Transformers.js)",
   "package": "background.removal.transformers.js.web",
   "slug": "background-removal-transformers-js-web",
@@ -8038,6 +8136,55 @@
   "rating_source": "play"
  },
  {
+  "name": "Cboard",
+  "package": "cboard.web",
+  "slug": "cboard-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/cboard.web.png",
+  "subcategory": "Accessibility",
+  "description": "A talking picture board for people who cannot speak. A speech aid that costs nothing and opens on any tablet.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://app.cboard.io/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "CClauncher",
   "package": "app.cclauncher",
   "slug": "app-cclauncher",
@@ -10457,6 +10604,55 @@
   "rating_source": null
  },
  {
+  "name": "Cover Your Tracks",
+  "package": "cover.your.tracks.web",
+  "slug": "cover-your-tracks-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/cover.your.tracks.web.png",
+  "subcategory": "Privacy",
+  "description": "See how trackers recognise your browser. It tells you in one click that your browser is unique.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://coveryourtracks.eff.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Cppcheck",
   "package": "cppcheck.windows",
   "slug": "cppcheck-windows",
@@ -10843,6 +11039,55 @@
   ],
   "sibling_slug": "craft-anything-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Crosshare",
+  "package": "crosshare.web",
+  "slug": "crosshare-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/crosshare.web.png",
+  "subcategory": "Puzzle",
+  "description": "Solve and make crosswords. Free crosswords, and you can publish your own.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://crosshare.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "CrossWords",
@@ -11695,6 +11940,55 @@
   "rating_source": null
  },
  {
+  "name": "DAREBEE",
+  "package": "darebee.web",
+  "slug": "darebee-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/darebee.web.png",
+  "subcategory": "Health",
+  "description": "Free printable workouts and training plans. A large workout library paid for by donations.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://darebee.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "darktable",
   "package": "darktable.windows",
   "slug": "darktable-windows",
@@ -11809,6 +12103,55 @@
   ],
   "sibling_slug": "darktable-windows",
   "sibling_platform": "windows"
+ },
+ {
+  "name": "Dasher",
+  "package": "dasher.web",
+  "slug": "dasher-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Accessibility",
+  "description": "Type by steering into letters. Writing with only a pointer feels like flying.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://dasher-project.github.io/dasher-web/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "DATA WING",
@@ -14229,6 +14572,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Doodad Pattern Generator",
+  "package": "doodad.pattern.generator.web",
+  "slug": "doodad-pattern-generator-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/doodad.pattern.generator.web.png",
+  "subcategory": "Look",
+  "description": "Make seamless patterns and save them. Shuffle until a wallpaper appears that nobody else has.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://doodad.dev/pattern-generator/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Doodle: Live Wallpapers",
@@ -18929,6 +19321,59 @@
   "rating_source": null
  },
  {
+  "name": "Fingerspelling",
+  "package": "fingerspelling.web",
+  "slug": "fingerspelling-web",
+  "category": "Utilities",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/fingerspelling.web.png",
+  "subcategory": "Language",
+  "description": "Learn the sign alphabet with your webcam. Your hand is the controller and it checks your letters.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://fingerspelling.xyz/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs webcam"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "webcam"
+  ]
+ },
+ {
   "name": "Firefox",
   "package": "org.mozilla.firefox",
   "slug": "org-mozilla-firefox",
@@ -22572,6 +23017,55 @@
   "sibling_platform": "android"
  },
  {
+  "name": "GeoTraceroute",
+  "package": "geotraceroute.web",
+  "slug": "geotraceroute-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/geotraceroute.web.png",
+  "subcategory": "Internet",
+  "description": "Watch your data hop across a globe. Seeing the route to a site cross oceans is a delight.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://geotraceroute.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Gerrymandle",
   "package": "gerrymandle.web",
   "slug": "gerrymandle-web",
@@ -24772,6 +25266,55 @@
   "needs": []
  },
  {
+  "name": "Greenfelt",
+  "package": "greenfelt.web",
+  "slug": "greenfelt-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/greenfelt.web.png",
+  "subcategory": "Puzzle",
+  "description": "Solitaire card games with shared scoreboards. No ads at all.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://greenfelt.net/freecell",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Greenfish Icon Editor Pro",
   "package": "greenfish.icon.editor.pro.windows",
   "slug": "greenfish-icon-editor-pro-windows",
@@ -25147,6 +25690,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Grimgrains",
+  "package": "grimgrains.web",
+  "slug": "grimgrains-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Food",
+  "description": "Illustrated plant-based recipes. Hand-drawn ingredients make it a pleasure to browse.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://grimgrains.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Grit",
@@ -26263,6 +26855,61 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "HexGL",
+  "package": "hexgl.web",
+  "slug": "hexgl-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/hexgl.web.png",
+  "subcategory": "Arcade",
+  "description": "Futuristic 3D racing in the browser. A fast hover racer that runs from a link.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://hexgl.bkcore.com/play/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs graphics card",
+   "needs keyboard"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "graphics card",
+   "keyboard"
+  ]
  },
  {
   "name": "HijackThis",
@@ -30729,6 +31376,55 @@
   "rating_source": "play"
  },
  {
+  "name": "Kite (Kagi News)",
+  "package": "kite.kagi.news.web",
+  "slug": "kite-kagi-news-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/kite.kagi.news.web.png",
+  "subcategory": "News",
+  "description": "One daily digest of world news with sources. Read the day once, with sources, and be done.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://kite.kagi.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "KiTTY",
   "package": "kitty.windows",
   "slug": "kitty-windows",
@@ -32774,6 +33470,55 @@
   "sibling_platform": "windows"
  },
  {
+  "name": "LibreSpeed",
+  "package": "librespeed.web",
+  "slug": "librespeed-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/librespeed.web.png",
+  "subcategory": "Internet",
+  "description": "A speed test with no ads. Just the numbers.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://librespeed.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "LibreSudoku",
   "package": "com.kaajjo.libresudoku",
   "slug": "com-kaajjo-libresudoku",
@@ -33181,6 +33926,10 @@
    {
     "slug": "lichess-ios",
     "platform": "ios"
+   },
+   {
+    "slug": "lichess-web",
+    "platform": "web"
    }
   ],
   "sibling_slug": "lichess-ios",
@@ -33236,6 +33985,71 @@
    {
     "slug": "org-lichess-mobilev2",
     "platform": "android"
+   },
+   {
+    "slug": "lichess-web",
+    "platform": "web"
+   }
+  ],
+  "sibling_slug": "org-lichess-mobilev2",
+  "sibling_platform": "android"
+ },
+ {
+  "name": "Lichess",
+  "package": "lichess.web",
+  "slug": "lichess-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/lichess.web.png",
+  "subcategory": "Board",
+  "description": "Chess against people or the computer, with puzzles and lessons. No ads and no account needed.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://lichess.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": "org.lichess.mobileV2",
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [],
+  "siblings": [
+   {
+    "slug": "org-lichess-mobilev2",
+    "platform": "android"
+   },
+   {
+    "slug": "lichess-ios",
+    "platform": "ios"
    }
   ],
   "sibling_slug": "org-lichess-mobilev2",
@@ -40691,6 +41505,55 @@
   "rating_source": null
  },
  {
+  "name": "NandGame",
+  "package": "nandgame.web",
+  "slug": "nandgame-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/nandgame.web.png",
+  "subcategory": "Educational",
+  "description": "Build a computer from logic gates. You wire up a working computer one level at a time.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://nandgame.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "NAPS2",
   "package": "naps2.windows",
   "slug": "naps2-windows",
@@ -43819,6 +44682,55 @@
   "needs": []
  },
  {
+  "name": "Open Infrastructure Map",
+  "package": "open.infrastructure.map.web",
+  "slug": "open-infrastructure-map-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/open.infrastructure.map.web.png",
+  "subcategory": "Internet",
+  "description": "The power lines and telecom masts near you. Find the hidden wiring of your own town.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://openinframap.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Open Patience",
   "package": "io.github.d_rk.openpatience",
   "slug": "io-github-d-rk-openpatience",
@@ -43907,6 +44819,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "play"
+ },
+ {
+  "name": "Open Tower Defense",
+  "package": "open.tower.defense.web",
+  "slug": "open-tower-defense-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/open.tower.defense.web.png",
+  "subcategory": "Strategy",
+  "description": "Tower defence on a map that grows. Each wave uncovers more land to defend.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://lorgan3.github.io/open-td/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "OpenBoard",
@@ -45805,6 +46766,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "PairDrop",
+  "package": "pairdrop.web",
+  "slug": "pairdrop-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/pairdrop.web.png",
+  "subcategory": "Files",
+  "description": "Send files between devices on the same network. Like AirDrop for any phone or computer.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://pairdrop.net/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Paperback",
@@ -48670,6 +49680,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "PlayStrategy",
+  "package": "playstrategy.web",
+  "slug": "playstrategy-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/playstrategy.web.png",
+  "subcategory": "Board",
+  "description": "Draughts, mancala, Othello and other board games. Play bots, friends or strangers.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://playstrategy.org/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Plutonic",
@@ -52097,6 +53156,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Raddle",
+  "package": "raddle.web",
+  "slug": "raddle-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/raddle.web.png",
+  "subcategory": "Puzzle",
+  "description": "Daily word ladder with riddle clues. A word ladder where the clues are the puzzle.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://raddle.quest/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Radio Garden",
@@ -58296,6 +59404,55 @@
   "rating_source": null
  },
  {
+  "name": "Spliit",
+  "package": "spliit.web",
+  "slug": "spliit-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/spliit.web.png",
+  "subcategory": "Finance",
+  "description": "Split shared expenses with friends, no account. A bill splitter without limits or upsells.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://spliit.app/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Spotube",
   "package": "oss.krtirtho.spotube",
   "slug": "oss-krtirtho-spotube",
@@ -59830,6 +60987,55 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": "appstore"
+ },
+ {
+  "name": "Subtitle Edit online",
+  "package": "subtitle.edit.online.web",
+  "slug": "subtitle-edit-online-web",
+  "category": "Media",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/subtitle.edit.online.web.png",
+  "subcategory": "Video",
+  "description": "Fix and retime subtitle files. The well-loved desktop editor, in a tab.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.nikse.dk/subtitleedit/online",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
  },
  {
   "name": "Sudoku",
@@ -62212,6 +63418,55 @@
   "rating_source": "play"
  },
  {
+  "name": "TestUFO",
+  "package": "testufo.web",
+  "slug": "testufo-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/testufo.web.png",
+  "subcategory": "Monitor",
+  "description": "See your screen refresh and motion blur. Flying saucers show what your monitor can really do.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.testufo.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Texter",
   "package": "texter.windows",
   "slug": "texter-windows",
@@ -63543,6 +64798,111 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "Timevault",
+  "package": "timevault.web",
+  "slug": "timevault-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Security",
+  "description": "Lock a message until a future date. Not even you can open it early.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://timevault.pages.dev/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Tiny Little Office",
+  "package": "tiny.little.office.web",
+  "slug": "tiny-little-office-web",
+  "category": "Productivity",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/tiny.little.office.web.png",
+  "subcategory": "Office",
+  "description": "Small office suite that lives in your browser. Writer, sheet, slides and drawing with no login.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://tinylittleoffice.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.5",
+   "Fable 5.1"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.5",
+   "Fable 5.1"
+  ],
+  "needs": []
  },
  {
   "name": "Tiny SFO",
@@ -65301,6 +66661,55 @@
   "rating_source": "play"
  },
  {
+  "name": "Universal Paperclips",
+  "package": "universal.paperclips.web",
+  "slug": "universal-paperclips-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Strategy",
+  "description": "Make paperclips until things get strange. Best on a computer.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://www.decisionproblem.com/paperclips/index2.html",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Unofficial CheckMK Monitoring",
   "package": "com.checkmk.unofficial_checkmk_monitoring",
   "slug": "com-checkmk-unofficial-checkmk-monitoring",
@@ -65721,6 +67130,61 @@
   "windows11": null,
   "brew_id": null,
   "rating_source": null
+ },
+ {
+  "name": "VDO.Ninja",
+  "package": "vdo.ninja.web",
+  "slug": "vdo-ninja-web",
+  "category": "Communications",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/vdo.ninja.web.png",
+  "subcategory": "Phone",
+  "description": "Browser video rooms and camera feeds, no sign-in. Free video calls that can also feed a live stream.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://vdo.ninja/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "needs webcam",
+   "needs microphone"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": [
+   "webcam",
+   "microphone"
+  ]
  },
  {
   "name": "VectorCraft",
@@ -67794,6 +69258,55 @@
   "rating_source": null
  },
  {
+  "name": "WeatherStar 4000+",
+  "package": "weatherstar.4000.web",
+  "slug": "weatherstar-4000-web",
+  "category": "Lifestyle",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/weatherstar.4000.web.png",
+  "subcategory": "Weather",
+  "description": "US weather the way 1990s cable television showed it, retro screens and all.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://weatherstar.netbymatt.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "WebGCM",
   "package": "webgcm.web",
   "slug": "webgcm-web",
@@ -68447,6 +69960,55 @@
   "sibling_platform": "android"
  },
  {
+  "name": "Wikitrivia",
+  "package": "wikitrivia.web",
+  "slug": "wikitrivia-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/wikitrivia.web.png",
+  "subcategory": "Educational",
+  "description": "Put historical events in order. Harder than it looks.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://wikitrivia.tomjwatson.com/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
   "name": "Winaero Tweaker",
   "package": "winaero.tweaker.windows",
   "slug": "winaero-tweaker-windows",
@@ -68766,6 +70328,55 @@
   },
   "downloads": {
    "official": "https://www.windows93.net",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": false,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": false,
+  "models": [],
+  "needs": []
+ },
+ {
+  "name": "Windows answer file generator",
+  "package": "windows.answer.file.generator.web",
+  "slug": "windows-answer-file-generator-web",
+  "category": "System",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": "assets/icons/windows.answer.file.generator.web.png",
+  "subcategory": "Automate",
+  "description": "Make Windows install itself your way. Skip the setup questions on every new PC.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://schneegans.de/windows/unattend-generator/",
    "alternatives": []
   },
   "rating": null,
