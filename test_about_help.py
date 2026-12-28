@@ -1,10 +1,9 @@
 """Issue #66: the family footer's About and Help land on their own pages.
 
 Checks the generated files only: /about carries the "Who made this"
-block naming Certifiable Media and the "More from Certifiable Media"
-family list (the owner's placement ruling, 2026-12-14, issue #84:
-/about stood under the MemberSpark family standard, MS-LOOK-1, -2,
-until that ruling), /help stands on its own, and the footer, the
+block linking Certifiable Media and the MemberSpark Tools page, with no
+list of other products (the owner's ruling, 2026-12-27, issue #124,
+which replaced the family list of 2026-12-14, issue #84), /help stands on its own, and the footer, the
 header Help link and the sitemap point at them. Run: python3 test_about_help.py
 """
 import pathlib
@@ -35,22 +34,16 @@ check("help.html exists", bool(help_))
 
 check("about: Who made this, in the ruling's words",
       "<h2>Who made this</h2>" in about
-      and "Actually Free is made by Certifiable Media on Vancouver Island, Canada." in about
-      and "Crafted by makers, for makers." in about)
+      and 'Actually Free is made by <a href="https://certifiable.media">Certifiable Media</a> on Vancouver Island, Canada.' in about)
+check("about: points to the MemberSpark Tools page",
+      'Also explore the <a href="https://memberspark.ca/services">Tools on MemberSpark</a>, our non-profit organization.' in about)
 check("about: the red flag svg follows Canada.",
       re.search(r'Canada\.\s*<svg[^>]*viewBox="0 0 36 24"[^>]*>', about) is not None
       and "#d80621" in about)
-check("about: More from Certifiable Media, three-heading groups with links",
-      "More from Certifiable Media" in about
-      and all(h in about for h in ("The Studio", "Games", "Apps"))
-      and all(n in about for n in ("Certifiable Media", "Bitcoin Runner",
-                                   "Island Explorers", "AI Predictions",
-                                   "Meme Desk", "Actually Free",
-                                   "One Inch Scale", "Writers’ Atlas",
-                                   "Clipart Mania!")))
-check("about: the one-line descriptions are the family's",
-      "A directory of genuinely free apps: no ads, no in-app purchases, no subscriptions, ever." in about
-      and "386 classic meme templates, captions included. Free, no sign-up." in about)
+check("about: no list of other products, no makers line",
+      "More from Certifiable Media" not in about
+      and "Crafted by makers" not in about
+      and "Bitcoin Runner" not in about)
 check("help: has a Help heading and points at Suggest",
       "<h1>Help</h1>" in help_ and 'href="/suggest"' in help_)
 

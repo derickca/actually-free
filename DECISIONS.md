@@ -2,6 +2,11 @@
 
 The owner's rulings for this project, in his words. Entries stand under their ruling day, newest first. An entry is added only when the owner rules, and only in the words he ruled in; nothing is entered from a summary or a paraphrase. Each ruling's full record — the question, the options and the check — stands as its own file in docs/decisions/, kept under the Decision Records Policy (agents-policy, docs/decision-records-policy.md).
 
+## 2026-12-27: About carries no list of other products
+
+- The owner: "we can remove the More from Certifiable Media section from About. It's a little bit wrong, it always changes. If we make CM clickable they can go see themselves." (#124; replaces the list from #84.)
+- The owner: "In place of crafted by makers line, let's say: Also explore the Tools on MemberSpark (linked), our non-profit organization."
+
 ## 2026-12-26: the bar for web apps
 
 - "Our bar for adding things in the future will be: is it better than an app we already have in some important way?"

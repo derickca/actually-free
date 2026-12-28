@@ -1435,11 +1435,8 @@ def build_free_bar(forms):
 
 # Actually Free is a Certifiable Media app (the owner's placement
 # ruling, 2026-12-14, issue #84): the "Who made this" words name
-# Certifiable Media, and the properties list below mirrors the
-# family list on certifiable.media's home page (its "Games and
-# Apps" section, certifiablemedia #318). Actually Free also stands
-# as a listing on the MemberSpark Tools page; a listing is not a
-# family claim and carries no branding on this site.
+# Certifiable Media and link to it. No list of other products: it
+# went out of date (the owner's ruling, 2026-12-27, issue #124).
 CANADA_FLAG_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" '
     'width="1.05em" height="0.7em" role="img" aria-label="Canada" '
@@ -1451,46 +1448,9 @@ CANADA_FLAG_SVG = (
     '1.1.9-4.8 3.8.4 1.4-4-.5v3.7h-1.4v-3.7l-4 .5.4-1.4-4.8-3.8 '
     '1.1-.9-1-3.4 2.4.7.5-1.6 2.3 1.7-.8-5 2.2.9z" fill="#d80621"/>'
     '</svg>')
-MORE_FROM_CERTIFIABLE_MEDIA = [
-    ("The Studio", [
-        ("Certifiable Media", "https://certifiable.media",
-         "A Canadian indie studio: films, stories and the shop.")]),
-    ("Games", [
-        ("Bitcoin Runner", "https://bitcoin.certifiable.media",
-         "A pixel-art runner about stacking sats, built with Claude "
-         "as the design partner. Finite levels, real finish lines, "
-         "90-second score attacks."),
-        ("Island Explorers", "https://island.certifiable.media",
-         "Explore Vancouver Island’s gold rushes, 85-million-year-old "
-         "sea monsters, historic wildfires, earthquakes, and 19 live "
-         "scientific datasets.")]),
-    ("Apps", [
-        ("AI Predictions", "https://ai.certifiable.media",
-         "Predictions about the effects of AI on humanity."),
-        ("Meme Desk", "https://memes.certifiable.media",
-         "386 classic meme templates, captions included. Free, "
-         "no sign-up."),
-        ("Actually Free", "/",
-         "A directory of genuinely free apps: no ads, no in-app "
-         "purchases, no subscriptions, ever."),
-        ("One Inch Scale", "https://oneinchscale.com",
-         "Come for the one tiny thing you need. Stay for just one "
-         "more miniature."),
-        ("Writers’ Atlas", "https://writers-atlas.com",
-         "A searchable map of 1034 writing tools, devices, models "
-         "and habits."),
-        ("Clipart Mania!", "https://clipart.certifiable.media",
-         "Coloured pencil cats and dogs in hats — every design free, "
-         "one tap to download.")]),
-]
 
 
 def build_about(forms):
-    groups = "\n".join(
-        f"    <h3>{esc(h)}</h3>\n    <ul>\n" + "\n".join(
-            f'      <li><a href="{esc(u)}">{esc(n)}</a> &mdash; {esc(d)}</li>'
-            for n, u, d in items) + "\n    </ul>"
-        for h, items in MORE_FROM_CERTIFIABLE_MEDIA)
     return f"""<!DOCTYPE html>
 <html lang="en" data-mode="playful" data-theme="default">
 {head("About — Actually Free",
@@ -1509,10 +1469,8 @@ def build_about(forms):
     </div>
     <p><strong>Actually Free</strong> is a hand-curated directory of Android, Windows, Mac, iPhone and web apps that are actually free. Every app is checked before listing: no ads, no purchases, no subscriptions, no trials, no nagging and no surprise bundles. If an app breaks the promise, report it and we'll take a look.</p>
     <h2>Who made this</h2>
-    <p>Actually Free is made by Certifiable Media on Vancouver Island, Canada. {CANADA_FLAG_SVG}</p>
-    <p>Crafted by makers, for makers.</p>
-    <h2>More from Certifiable Media</h2>
-{groups}
+    <p>Actually Free is made by <a href="https://certifiable.media">Certifiable Media</a> on Vancouver Island, Canada. {CANADA_FLAG_SVG}</p>
+    <p>Also explore the <a href="https://memberspark.ca/services">Tools on MemberSpark</a>, our non-profit organization.</p>
   </article>
 </main>
 {site_footer(forms)}
