@@ -71,6 +71,17 @@ check("sitemap lists /about and /help",
       "/about</loc>" in sm and "/help</loc>" in sm)
 check("sw precaches /about and /help",
       '"/about"' in read("sw.js") and '"/help"' in read("sw.js"))
+# Issue #123: the page covers web apps and their tags, not only installs.
+free_page = read("what-is-free.html")
+for label in ("Web apps:", "Vibe:", "Needs:"):
+    check(f"what-is-free explains {label}", f"<strong>{label}</strong>" in free_page)
+check("what-is-free keeps the Free Enough line",
+      "their free tier is the complete product" in free_page)
+check("what-is-free states the bar for web apps",
+      "beats what we already list in some important way" in free_page)
+for old in ("a few hundred apps", "before you install", "caution when installing"):
+    check(f"what-is-free no longer says '{old}'", old not in free_page)
+
 check("what-is-free no longer carries the Help section",
       'id="help"' not in read("what-is-free.html"))
 
