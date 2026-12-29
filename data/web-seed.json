@@ -4318,6 +4318,34 @@
   }
  },
  {
+  "name": "Tollbreaker",
+  "package": "tollbreaker.web",
+  "platform": "web",
+  "category": "Games",
+  "subcategory": "Arcade",
+  "description": "Sci-fi car combat in your browser. Drive an armoured car while your talking co-pilot shoots, through a rainy night city, along Hawaiian cliffs and over prairie dirt.",
+  "official_url": "https://tollbreaker.certifiable.media/",
+  "alt_downloads": [],
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": [],
+  "status": "include",
+  "personal_use": false,
+  "needs_review": false,
+  "review_notes": "",
+  "verification": {
+   "checked_at": "2026-12-28",
+   "evidence_url": "https://tollbreaker.certifiable.media/",
+   "method": "official-site"
+  }
+ },
+ {
   "name": "Tordam",
   "package": "tordam.web",
   "platform": "web",

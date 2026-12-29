@@ -66860,6 +66860,60 @@
   "rating_source": null
  },
  {
+  "name": "Tollbreaker",
+  "package": "tollbreaker.web",
+  "slug": "tollbreaker-web",
+  "category": "Games",
+  "platform": "web",
+  "promises": {
+   "no_ads": true,
+   "no_iap": true,
+   "no_subs": true
+  },
+  "icon_svg": null,
+  "icon": null,
+  "subcategory": "Arcade",
+  "description": "Sci-fi car combat in your browser. Drive an armoured car while your talking co-pilot shoots, through a rainy night city, along Hawaiian cliffs and over prairie dirt.",
+  "stores": {
+   "play": null,
+   "fdroid": false,
+   "izzy": null,
+   "github": null,
+   "openapk": null,
+   "appstore": null
+  },
+  "downloads": {
+   "official": "https://tollbreaker.certifiable.media/",
+   "alternatives": []
+  },
+  "rating": null,
+  "attrs": {
+   "no_account": true
+  },
+  "made_by_us": true,
+  "per_badge": false,
+  "free_enough": false,
+  "free_enough_reason": "",
+  "needs_account": false,
+  "personal_use": false,
+  "tags": [
+   "vibe",
+   "Opus 5.6"
+  ],
+  "needs_review": false,
+  "review_notes": "",
+  "sibling_package": null,
+  "winget_id": null,
+  "windows11": null,
+  "brew_id": null,
+  "rating_source": null,
+  "vibe": true,
+  "models": [
+   "Opus 5.6"
+  ],
+  "needs": []
+ },
+ {
   "name": "Tor Browser",
   "package": "tor.browser.windows",
   "slug": "tor-browser-windows",
