@@ -2584,7 +2584,7 @@
    "no_subs": true
   },
   "icon_svg": null,
-  "icon": null,
+  "icon": "assets/icons/apogee.web.png",
   "subcategory": "Arcade",
   "description": "Fly starfighters over a city, solo or with friends. A space dogfight built in two hours, playable at once.",
   "stores": {
@@ -12087,7 +12087,7 @@
    "no_subs": true
   },
   "icon_svg": null,
-  "icon": null,
+  "icon": "assets/icons/cyberchef.web.png",
   "subcategory": "Dev tools",
   "description": "Encode, decode and transform data. A toolbox developers are glad to be sent.",
   "stores": {
@@ -26038,7 +26038,7 @@
    "no_subs": true
   },
   "icon_svg": null,
-  "icon": null,
+  "icon": "assets/icons/grimgrains.web.png",
   "subcategory": "Food",
   "description": "Illustrated plant-based recipes. Hand-drawn ingredients make it a pleasure to browse.",
   "stores": {
@@ -66431,7 +66431,7 @@
    "no_subs": true
   },
   "icon_svg": null,
-  "icon": null,
+  "icon": "assets/icons/timevault.web.png",
   "subcategory": "Security",
   "description": "Lock a message until a future date. Not even you can open it early.",
   "stores": {
@@ -66871,7 +66871,7 @@
    "no_subs": true
   },
   "icon_svg": null,
-  "icon": null,
+  "icon": "assets/icons/tollbreaker.web.png",
   "subcategory": "Arcade",
   "description": "Sci-fi car combat in your browser. Drive an armoured car while your talking co-pilot shoots, through a rainy night city, along Hawaiian cliffs and over prairie dirt.",
   "stores": {
